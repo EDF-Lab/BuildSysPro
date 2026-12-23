@@ -1,9 +1,9 @@
 Examples
-CombiTimeTable
 ScenarioRT
+TertiaryBuildingScenPlayer
+ScenarioGenericBox
 WaterVaporMozart
 ScenarioAliquote
-InternalGains
 OccupancySchedule
 ScenarioDHW
 StepFunctionMat
@@ -11,3 +11,7 @@ StepFunctionMatPeriodic
 StepFunctionSimpleXY
 ShutterControl
 NightVentilation
+RatesPlayer
+SetpointTempPlayer
+SemaineSched8IntervalsC
+DrawOffScenario

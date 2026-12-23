@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.Zones.HeatTransfer;
+within BuildSysPro.Building.Zones.HeatTransfer;
 model ZoneCrawlSpaceGlazedInternalPartitions
   "Model of parallelepiped zone on crawl space with glazings, in pure thermal modelling, and integrating the internal inertia due to the inner walls"
   extends ZoneCrawlSpaceGlazed;
@@ -78,12 +78,12 @@ equation
       color={191,0,0},
       smooth=Smooth.None));
   annotation (Documentation(info="<html>
-<p><b>Model of parallelepiped glazed zone on crawl space, in pure thermal modelling and integrating the internal inertia due to the inner walls.</b></p>
+<p><b>Model of parallelepiped glazed zone on crawl space, in pure thermal modeling and integrating the internal inertia due to the inner walls.</b></p>
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Parallelepiped single-zone building on crawl space with glazing model, to be connected to a boundary conditions model (left thermal port) and a left realOutput for solar fluxes. By default walls are oriented in the four cardinal points; the orientation modification is represented by the parameter beta. The right thermal port is connected to the inner volume (heat capacity). Floor and ceiling are subject to outside temperatures which are weighted by a coefficient b.</p>
 <p>This model inherits from <a href=\"modelica://BuildSysPro.Building.Zones.HeatTransfer.ZoneCrawlSpaceGlazed\"><code>ZoneCrawlSpaceGlazed</code></a> and superimposes on it internal partition walls of shear walls types (bearing walls) and light partition walls.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>This single zone building model is to be connected to a weather boundary conditions model on the left (outside temperature, sunlight-related data). The right thermal port is connected to the inner volume (heat capacity) and can, if desired, be connected to any model using a thermal port (internal heat gains...).</p>
 <p>The walls parameterization is done via the parameter caracParoi, however it still can be done layer by layer without creating any type of wall.</p>
@@ -99,18 +99,18 @@ equation
 <p>Validated model - Gilles Plessis 02/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Gilles PLESSIS, EDF (2011)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Gilles PLESSIS, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Gilles Plessis 02/2012 : Suppression du modifier <i>each </i>dans la définition des matériaux des parois. Le mot clé each n'a pas à être présent car les matériaux des parois sont définis en temps que vecteur.</p>
-<p>Gilles Plessis 06/2012 : </p>
+<p>Gilles Plessis 02/2012: Deletion of edit <i>each </i>in the definition of wall materials. The each keyword does not have to be present because the wall materials are defined as vectors.</p>
+<p>Gilles Plessis 06/2012: </p>
 <p><ul>
-<li>Intégration du changement de paramétrage des parois. Voir les révisions apportées au modèle de parois</li>
-<li>Protection de composants pour éviter le grand nombre de variables dans la fenêtre des résultats.</li>
+<li>Integration of the change in wall settings. View revisions to the wall model</li>
+<li>Component protection to avoid the large number of variables in the results window.</li>
 </ul></p>
-<p>Gilles Plessis 03/2013 : Modification mineure sur la documentation.</p>
+<p>Gilles Plessis 03/2013: Minor modification to the documentation.</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-200,-100},
             {100,100}}), graphics));
 end ZoneCrawlSpaceGlazedInternalPartitions;

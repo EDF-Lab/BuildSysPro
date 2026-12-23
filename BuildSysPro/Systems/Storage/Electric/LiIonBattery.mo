@@ -1,35 +1,36 @@
-﻿within BuildSysPro.Systems.Storage.Electric;
+within BuildSysPro.Systems.Storage.Electric;
 model LiIonBattery "Lithium-Ion Battery"
 
 public
   parameter Real R_c=0.97 "Coulomb efficiency" annotation (choicesAllMatching=
         true, Dialog(
       compact=true,
-      group="Pertes du système"));
+      group="System losses"));
       parameter Real R_charge=0.9 "Charge efficiency"
                                                      annotation (choicesAllMatching=
         true, Dialog(
       compact=true,
-      group="Pertes du système"));
+      group="System losses"));
 parameter Real R_decharge=0.9 "Discharge efficiency"
                                                     annotation (choicesAllMatching=
         true, Dialog(
       compact=true,
-      group="Pertes du système"));
+      group="System losses"));
 parameter Real C0=30 "No-load consumption of BMS and converters (W)"
                                                                     annotation (choicesAllMatching=
         true, Dialog(
       compact=true,
-      group="Pertes du système"));
+      group="System losses"));
 parameter Real Pdecharge=0.9 "Allowable discharge depth"
                                                         annotation (choicesAllMatching=
         true, Dialog(
       compact=true,
-      group="Caractéristiques de la batterie"));
+      group="Battery characteristics"));
   replaceable parameter BuildSysPro.Utilities.Records.GenericBattery
-    technoBattOnd "Chice of battery inverter couple" annotation (
+    technoBattOnd constrainedby BuildSysPro.Utilities.Records.GenericBattery
+    "Choice of battery inverter couple" annotation (
       choicesAllMatching=true, Dialog(compact=true, group=
-          "Caractéristiques de la batterie"));
+          "Battery characteristics"));
 //auxiliary variables
   Real R_charge_variable(start=1) " Charge efficiency with a power adjustment ";
   Real R_decharge_variable(start=1) " Discharge efficiency with a power adjustment ";
@@ -137,7 +138,7 @@ end if;
           lineColor={255,255,255},
           fillColor={0,0,255},
           fillPattern=FillPattern.Backward,
-          textString="Batterie Li-ion"),
+          textString="Li-ion battery"),
         Text(
           extent={{-150,38},{-102,-8}},
           lineColor={0,0,0},
@@ -165,9 +166,9 @@ end if;
 <p>The currents are limited by the charge and discharge currents admitted by the battery and by the power of the inverter.</p>
 <p>By default, the maximum charge and discharge currents are taken equal to Cmax and 2Cmax respectively (Saft type battery).</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>The input setpoint power must be negative if you want to store it, positive if we want to destock. </p>
 <p>The output power of the battery correponds to the stored power if it is positive, destocked otherwise.</p>
@@ -175,8 +176,8 @@ end if;
 <p>Not validated model - Laura Sudries 02/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Laura SUDRIES, Julien LHERMENAULT, Vincent MAGNAUDEIX, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

@@ -8,7 +8,7 @@ pure function sha
 external "C" sha1 = cryptographicsHash(str)
   annotation (
   Include="#include <cryptographicsHash.c>",
-  IncludeDirectory="modelica://BuildSysPro/Resources/C-Sources");
+  IncludeDirectory="modelica://BuildSysPro/IBPSA/Resources/C-Sources");
 
 annotation (
     Documentation(info="<html>

@@ -1,10 +1,10 @@
-﻿within BuildSysPro.Utilities.Analysis.Examples;
+within BuildSysPro.Utilities.Analysis.Examples;
 model ReadParametersFromFile
   "Demonstrate how to read Real and String parameters in a file"
   extends Modelica.Icons.Example;
 
   parameter String file = Modelica.Utilities.Files.loadResource(
-  "modelica://BuildSysPro/Resources/Documentation/Examples_ReadParametersFromFile.txt")
+  "modelica://BuildSysPro/Resources/Donnees/Examples_ReadParametersFromFile.txt")
     "File on which data is present"
         annotation(Dialog(loadSelector(filter="Text files (*.txt)",
                       caption="Open text file to read parameters of the form \"name = value\"")));
@@ -24,17 +24,17 @@ model ReadParametersFromFile
 <p>Example that shows the usage of functions <a href=\"modelica://Modelica.Utilities.Examples.readRealParameter\">readRealParameter</a> and <a href=\"modelica://BuildSysPro.Utilities.Analysis.readStringParameter\">readStringParameter</a>.<p>
 <p>The example model has 4 parameters of types Real and String, the values of these parameters are read from a file.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Benoît Charrier 12/2015</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Benoit CHARRIER, EDF (2015)<br>
 --------------------------------------------------------------</b></p></html>"));
 end ReadParametersFromFile;

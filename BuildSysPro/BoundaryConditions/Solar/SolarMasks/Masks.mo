@@ -1,8 +1,8 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.SolarMasks;
+within BuildSysPro.BoundaryConditions.Solar.SolarMasks;
 model Masks
   "Base model - Solar incident irradiance and illuminance on a surface considering solar mask"
 
-// Paramètres propres au masque
+// Parameters specific to the mask
 parameter Boolean useEclairement=false
   annotation(choices(choice=true "With calculation of natural lighting",                                    choice=false
         "Without calculation of natural lighting",                                                                                                  radioButtons=true), Dialog(group="Options"));
@@ -118,10 +118,10 @@ else if TypeMasque==1 then
           HauteurSoleil=HauteurSoleil,
           azimut=azimut);
       FacMasqueDir:= A0/(Lf*Hf);
-     //FacMasqueDir:= min(max(0,1-(max(0,Av*tan(HauteurSoleil*Convert)/cos((AzimutSoleil-azimut)*Convert))-Ha)/Hf),1); //Formule RT2012
+     //FacMasqueDir:= min(max(0,1-(max(0,Av*tan(HauteurSoleil*Convert)/cos((AzimutSoleil-azimut)*Convert))-Ha)/Hf),1); //RT2012 formula
   end if;
   FacMasqueDif:=((Dd+Lf+Dg)*(Ha+Hf)+2*Av*(Ha+Hf))/((Dd+Lf+Dg)*(Ha+Hf)+(Dd+Lf+Dg)*Av+2*(Hf+Ha)*Av);
-  //FacMasqueDif:=(2/Modelica.Constants.pi)*atan((Ha+Hf/2)/Av); //Formule RT2012
+  //FacMasqueDif:=(2/Modelica.Constants.pi)*atan((Ha+Hf/2)/Av); //RT2012 formula
 else
   FacMasqueDir:=1;
   FacMasqueDif:=1;
@@ -158,19 +158,19 @@ Following masks are considered:
 <li>Shading devices (near mask)</li>
 <ul>
 <li>Horizontal overhang such as awning</li>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/MasqueHorizontal.bmp\"/></p>
+<p><img src=\"modelica://BuildSysPro/Resources/Images/MasqueHorizontal.png\"/></p>
 <li>Lateral fin</li>
 <li>Both overhang and lateral fin (such as egg crate)</li>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/MasqueIntegral.bmp\"/> </p>
+<p><img src=\"modelica://BuildSysPro/Resources/Images/MasqueIntegral.png\"/> </p>
 </ul>
 <li>Vertical distant masks (such as building)</li>
 </ul>
 <p><u><b>Bibliography</b></u></p>
 <p>ISO 13791 standard</p>
 <p>RT2012 standard for the consideration of vertical distant masks</p>
-<p>Intégration de la protection solaire dans le logiciel PAPTER, M. ABDESSELAM, AIRab Consultant, Fevrier 2000 - Corrections effectuées car modèle incorrect</p>
+<p>Integration of solar protection in the PAPTER software, M. ABDESSELAM, AIRab Consultant, February 2000 - Corrections made because model was incorrect</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>These models are valid only for vertical walls.</p>
 <p>The accumulation of several masks of near types for a same wall is prohibited</p>
@@ -179,16 +179,16 @@ Following masks are considered:
 <p>Non validated model for distant masks - Laura Sudries 05/2015</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>
 ",                                                                           revisions="<html>
-<p>Aurélie Kaemmerlen 04/2013 : Ajout d'une condition sur la hauteur du soleil pour le calcul de la surface ensoleillée. Fait suite à la correction des flux solaires (calcul de l'azimut corrigé - avant il n'était pas déterminé si sinh&lt;=0)</p>
-<p>Laura Sudries, Vincent Magnaudeix 05/2015 : Ajout de la prise en compte des masques lointains verticaux</p>
-<p>Benoît Charrier 05/2015 : Ajout du choix possible de prise en compte ou non des masques lointains verticaux</p>
-<p>Benoît Charrier 05/2015 : Correction sur le facteur d'affaiblissement du rayonnement solaire direct dû à un masque lointain vertical, qui était appliqué par erreur au rayonnement diffus.</p>
+<p>Aurélie Kaemmerlen 04/2013 : Addition of a condition on the solar elevation for the calculation of the sunny surface. Follows the correction of solar fluxes (corrected azimuth calculation - previously it was not determined if sinh&lt;=0)</p>
+<p>Laura Sudries, Vincent Magnaudeix 05/2015 : Addition of consideration for vertical distant masks</p>
+<p>Benoît Charrier 05/2015 : Addition of the option to consider or not vertical distant masks</p>
+<p>Benoît Charrier 05/2015 : Correction of the attenuation factor of direct solar radiation due to a vertical distant mask, which was applied by mistake to diffuse radiation.</p>
 </html>"), Icon(coordinateSystem(
         preserveAspectRatio=false,
         extent={{-100,-60},{100,60}},

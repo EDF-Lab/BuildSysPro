@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.Irradiation;
+within BuildSysPro.BoundaryConditions.Solar.Irradiation;
 model NaturalIlluminance "Natural illuminance transmitted to a zone"
 
 parameter Real S_gr=100 "Total surface of the group (m²)";
@@ -161,20 +161,20 @@ Thus the equivalent luminous flux transmitted to the zone and the global natural
 <p><u><b>Bibliography</b></u></p>
 <p>Method Th-BCE RT 2012</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Laura Sudries 05/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Laura SUDRIES, Vincent MAGNAUDEIX, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>",
         revisions="<html>
-<p>Benoît Charrier 05/2015 : ajout du flux lumineux incident venant du plafond</p>
+<p>Benoît Charrier 05/2015 : added incident luminous flux coming from the ceiling</p>
 </html>"),                                                                    Diagram(coordinateSystem(preserveAspectRatio=false,extent={{-100,-100},
             {100,100}},
         grid={1,1},

@@ -6,7 +6,6 @@ constant Modelica.Units.SI.Angle Ceiling=0 "Tilt for ceiling";
 constant Modelica.Units.SI.Angle Floor=Modelica.Constants.pi "Tilt for floor";
 constant Modelica.Units.SI.Angle Wall=Modelica.Constants.pi/2 "Tilt for wall";
 
-
 annotation(preferredView="info", Documentation(info="<html>
 <p>
 Possible constant values to define the tilt of a surface.

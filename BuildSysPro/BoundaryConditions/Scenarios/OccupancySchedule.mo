@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Scenarios;
+within BuildSysPro.BoundaryConditions.Scenarios;
 block OccupancySchedule "Occupancy Schedule"
   extends Modelica.Blocks.Icons.Block;
 
@@ -136,17 +136,17 @@ algorithm
 <pre>  occupancy = 3600*{7, 12, 14, 19}</pre>
 <p>This indicates that the occupancy is from <code>7:00</code> until <code>12:00</code> and from <code>14:00</code> to <code>19:00</code>. This will be repeated periodically. The parameters <code>startTime and endTime define the periodicity. </code></p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>

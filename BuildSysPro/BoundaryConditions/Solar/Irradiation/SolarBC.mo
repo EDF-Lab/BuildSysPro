@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.Irradiation;
+within BuildSysPro.BoundaryConditions.Solar.Irradiation;
 model SolarBC "Calculation of solar irradiation for a building model"
   // Parameters section
   parameter Modelica.Units.SI.Area[5] SurfacesVitrees
@@ -15,7 +15,7 @@ parameter Integer choix=2 "Formula used" annotation(choices(
     "Surface areas of external walls (Roof, North, South, East, West)"
     annotation (Dialog(group="Wall"));
   parameter Real beta=0
-    "Zone orientation azimut=beta+azimut, (if beta=0 : azimut={N=180,S=0,E=-90,O=90})";
+    "Zone orientation azimuth=beta+azimuth, (if beta=0 : azimuth={N=180,S=0,E=-90,W=90})";
   parameter Real albedo=0.2 "Albedo of the environment";
 
   // Public components
@@ -383,21 +383,21 @@ equation
 </ul>
 <p>The impact of beam incidence on the surface for the direct irradiance is taken into account through the parameters <b>Choix</b> and the model  <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar.Irradiation.DirectTrans\"><code>DirectTrans</code></a>.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 Validated model - Gilles Plessis 03/2013.
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Gilles Plessis 12/2013 : Mise à jour des noms des paramètres SurfaceVitree-&gt;SurfacesVitrees et SurfaceExterieures-&gt;SurfacesExterieures</p>
+<p>Gilles Plessis 12/2013 : Update parameter names SurfaceVitree-&gt;SurfacesVitrees and SurfaceExterieures-&gt;SurfacesExterieures</p>
 <p>Benoît Charrier 05/2017 : Added specific <code>TrDif</code> coefficient for diffuse transmission</p>
 </html>"));
 end SolarBC;

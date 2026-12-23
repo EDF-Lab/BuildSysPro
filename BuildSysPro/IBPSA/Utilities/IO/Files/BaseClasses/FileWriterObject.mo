@@ -14,7 +14,7 @@ extends ExternalObject;
     external"C" fileWriter = fileWriterInit(instanceName, fileName, numColumns, isCombiTimeTable)
     annotation (
       Include="#include <fileWriterInit.c>",
-      IncludeDirectory="modelica://BuildSysPro/Resources/C-Sources");
+      IncludeDirectory="modelica://BuildSysPro/IBPSA/Resources/C-Sources");
 
     annotation(Documentation(info="<html>
 <p>
@@ -33,7 +33,7 @@ c
     input FileWriterObject fileWriter "Pointer to file writer object";
     external "C" fileWriterFree(fileWriter)
     annotation(Include=" #include <fileWriterFree.c>",
-    IncludeDirectory="modelica://BuildSysPro/Resources/C-Sources");
+    IncludeDirectory="modelica://BuildSysPro/IBPSA/Resources/C-Sources");
   annotation(Documentation(info="<html>
 <p>
 Destructor that frees the memory of the object

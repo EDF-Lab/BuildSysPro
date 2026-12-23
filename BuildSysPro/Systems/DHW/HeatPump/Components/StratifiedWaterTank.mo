@@ -1,6 +1,5 @@
-﻿within BuildSysPro.Systems.DHW.HeatPump.Components;
-model StratifiedWaterTank
-  "Stratified water tank"
+within BuildSysPro.Systems.DHW.HeatPump.Components;
+model StratifiedWaterTank "Stratified water tank"
 
   // Initialization
   parameter Modelica.Units.SI.Temperature initialTemperature=10 + 273.15
@@ -28,16 +27,18 @@ model StratifiedWaterTank
   // Auxiliary element
   parameter Modelica.Units.SI.Power auxiliaryPower=1800
     "Fixed heating power of the auxiliary heater [W]";
-
   // Tank unknowns
+
   Modelica.Units.SI.Temperature T_tank[nCells](
     each start=initialTemperature,
-    fixed=true)
+    each fixed=true)
     "Vector containing the water temperature of each layer [K]";
   Modelica.Units.SI.Energy E_stored(start=0)
     "Energy stored in the tank [J]";
   Modelica.Units.SI.Power P_loss(start=0)
     "Power losses [W]";
+  Modelica.Units.SI.Power P_aux(start=0)
+    "Power of the auxiliary heater [W]";
 
   Modelica.Blocks.Interfaces.RealInput m_flow
     "Inlet cold water mass flow rate [kg/s]"
@@ -102,7 +103,7 @@ public
 
   // Thermocline development model
   Integer i_thermocline(start=1);
-  Boolean convection[iHX_top-iHX_bottom+1];
+  Boolean convection[iHX_top-iHX_bottom+1](each start=false, each fixed=true);
 
 algorithm
 
@@ -174,7 +175,11 @@ equation
 
   // Analysis data
   P_loss=sum(heatLoss);
+  P_aux = sum(electricPower);
   E_stored=sum((tankVolume/nCells)*rho_water*cp*(T_tank[i]-T_en_base_tank) for i in 1:nCells);
+
+
+
 
   annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-80,-100},
             {100,140}})),                 Icon(coordinateSystem(extent={{-80,-100},
@@ -201,17 +206,17 @@ equation
 <p>Model of a 1D stratified water tank using inversed gradient mixing coefficient and a power distribution model for MHW condenser tanks.</p>
 <p>Used in <a href=\"BuildSysPro.Systems.DHW.HeatPump.HPWaterHeaterPoly_Stratified\"><code>HPWaterHeaterPoly_Stratified</code></a> model.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Kévin Deutz 08/2017</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Kévin DEUTZ, EDF (2017)<br>
 --------------------------------------------------------------</b></p>
 </html>", revisions="<html>

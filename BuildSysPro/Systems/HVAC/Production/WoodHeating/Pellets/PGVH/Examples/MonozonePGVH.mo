@@ -1,8 +1,8 @@
-﻿within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.PGVH.Examples;
+within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.PGVH.Examples;
 model MonozonePGVH
 
   BuildSysPro.BoundaryConditions.Weather.Meteofile meteofile(pth=
-        Modelica.Utilities.Files.loadResource("modelica://BuildSysPro/Resources/Donnees/Meteos/METEONORM/France/nancy_station.txt"),
+        Modelica.Utilities.Files.loadResource("modelica://BuildSysPro/Resources/Donnees/Meteos/RT2012/H1b.txt"),
       TypeMeteo=2)
     annotation (Placement(transformation(extent={{-90,-8},{-72,10}})));
   Modelica.Blocks.Sources.Constant const(k=293)
@@ -90,19 +90,19 @@ equation
           {-60,-0.8},{-60,-26.5},{-33.0667,-26.5}}, color={0,0,127}));
   annotation (                   Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Hubert Blervaque 07/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hubert BLERVAQUE, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

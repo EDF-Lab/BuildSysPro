@@ -1,8 +1,8 @@
-﻿within BuildSysPro.Systems.HVAC.Production.Boiler;
+within BuildSysPro.Systems.HVAC.Production.Boiler;
 model Boiler
 
   import      Modelica.Units.SI;
-  import BuildSysPro.BaseClasses.Media.OLD_THERMHYGAERO.AirFunctions.Psat;
+  import BuildSysPro.BaseClasses.Media.Psychro.AirFunctions.Psat;
 
   parameter Real PCSI=1.11
     "Ratio gross (high) heating value / net (low) heating value defined according to the fuel";
@@ -20,7 +20,7 @@ model Boiler
   parameter SI.VolumeFlowRate V_flow= 1.02/3600 "Volume of water in the boiler"
                                                                   annotation(Dialog(group = "Parameters provided on ATITA basis"));
   parameter Modelica.Units.SI.Volume Veau(displayUnit="l") = 2.8E-3
-    "Volume d'eau contenue dans la chaudière"
+    "Volume of water contained in the boiler"
     annotation (Dialog(group="Parameters provided on ATITA basis"));
   parameter SI.Mass mSec = 35 "Dry weight"                       annotation(Dialog(group = "Parameters provided on ATITA basis"));
   parameter SI.Power Paux = 24
@@ -53,7 +53,7 @@ model Boiler
   parameter SI.VolumeFlowRate V_flowAir = 6.7E-3 * (Pnom/20000)
     "Pre-purge: nominal flow rate of air (nominal value from [Kemna 2007])"
      annotation(Dialog(tab = "Other parameters",group="Fluids properties"));
-  parameter SI.SpecificHeatCapacity CpA = 1000 "Capacité thermique de l'air"
+  parameter SI.SpecificHeatCapacity CpA = 1000 "Specific heat capacity of air"
      annotation(Dialog(tab = "Other parameters",group="Fluids properties"));
   parameter SI.Density rhoA = 1.2 "Specific heat capacity of air"
      annotation(Dialog(tab = "Other parameters",group="Fluids properties"));
@@ -475,7 +475,7 @@ Documentation(info="<html>
 <p><u><b>Bibliography</b></u></p>
 <p>The model is configurable from certified data accessible in the ATITA basis (rt2012-chauffage.com).</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>This is a detailed dynamic model. Some phenomena are represented in a simple way:</p>
 <ul>
@@ -486,13 +486,13 @@ Documentation(info="<html>
 <p>Validated model - Hubert Blervaque, Sila Filfli 07/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hubert BLERVAQUE, Sila FILFLI, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Benoît Charrier 05/2015 : Suppression des connecteurs T &amp; m_flow.</p>
-<p>Benoît Charrier 01/2016 : Passage du calcul du débit en equation pour compatibilité OpenModelica.</p>
+<p>Benoît Charrier 05/2015 : Deletion of T &amp; m_flow connectors.</p>
+<p>Benoît Charrier 01/2016 : Moved the flow rate calculation to the equation section for OpenModelica compatibility.</p>
 </html>"),
     experiment(StopTime=5000, Interval=600),
     __Dymola_experimentSetupOutput);

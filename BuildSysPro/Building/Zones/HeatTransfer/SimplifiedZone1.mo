@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.Zones.HeatTransfer;
+within BuildSysPro.Building.Zones.HeatTransfer;
 model SimplifiedZone1
   "One-zone simplified model with equivalent building envelope component (wall, floor) and user-defined Uvalue"
 
@@ -55,7 +55,7 @@ parameter Real epsParois=0.7 "Outer walls emissivity in LWR" annotation(Dialog(g
 
 // Initialisation
   parameter Modelica.Units.SI.Temperature Tinit=292.15
-    "Initialisation temperature" annotation (Dialog(tab="Initialisation"));
+    "Temperature initialization" annotation (Dialog(tab="Initialisation"));
 
 // Internal parameters
 protected
@@ -406,23 +406,23 @@ assert(Ubat<Umax and Ubat>Umin,"The value of Ubat depends on selected types of g
           fillColor={170,213,255},
           fillPattern=FillPattern.Solid)}),
     Documentation(info="<html>
-<p><i><b>Linearised and time-invariant model of a single zone considering equivalent building components and a user-defined Uvalue</b></i></p>
+<p><i><b>Linearized and time-invariant model of a single zone considering equivalent building components and a user-defined Uvalue</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>This model allows the representation of Individual House / Collective Housing / Tertiary Building in single zone. The modelling is simplified to consider only an equivalent external wall and an equivalent glazing surface both being independant of the orientation.</p>
+<p>This model allows the representation of Individual House / Collective Housing / Tertiary Building in single zone. The modeling is simplified to consider only an equivalent external wall and an equivalent glazing surface both being independent of the orientation.</p>
 <p>The level of thermal losses represented by Ubat is a parameter of the model. This model leads to a linear time-invariant model that can be reduced.</p>
 <p><b>Geometry</b></p>
-<p>Model of a parallelepiped 0D-1D square section single-zone.  The building height depends on the number of levels (<code>NbNiveau</code>), on total air volume (<code>Vair</code>) and on the living area (<code>SH</code>). Glazing are defined by a total surface.</p>
+<p>Model of a parallelepiped 0D-1D square section single-zone.  The building height depends on the number of levels (<code>NbLevel</code>), on total air volume (<code>Vair</code>) and on the living area (<code>SH</code>). Glazing are defined by a total surface.</p>
 <p><b>Building typology</b></p>
-<p>Constructive system (materials and layers thicknesses) are considered in detail through wall definition <code>caracParoiExt, caracPlancher</code>...</p>
+<p>Constructive system (materials and layers thicknesses) are considered in detail through wall definition <code>charWallExt, charFloor</code>...</p>
 <p>Inertia is adjustable by choosing the constructive mode.</p>
 <p><b>Physics</b></p>
-<p>The external wall describe the ceiling/roof and the external vertical walls. They are subject to short-wave and long-wave radiations (SWR and LWR).</p>
+<p>The external wall describes the ceiling/roof and the external vertical walls. They are subject to short-wave and long-wave radiations (SWR and LWR).</p>
 <p>Long-wave radiations on the glazing and walls outer faces are linearized. </p>
 <p>The calculation of incident and transmitted irradiations is outsourced of this model and is performed by a <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar.Irradiation.SolarBC\">SolarBC</a> model. This calculation is detailed and considers the influence of the walls and glazing orientation. Therefore the non-linear incidence of the angle of incidence for short-wave radiation, is outsourced. The transmitted irradiation through the glazing is absorbed on floor(s) surface.</p>
-<p>The coefficient B defined a boundary condition in term of temperature on the  outer face of the lowest floor.
+<p>The coefficient B defines a boundary condition in term of temperature on the outer face of the lowest floor.
 
 <p><u><b>Bibliography</b></u></p>
-<p>Refer to <a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall\">walls</a> and <a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Window\">glazings</a> modelling assumptions.</p>
+<p>Refer to <a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall\">walls</a> and <a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Window\">glazings</a> modeling assumptions.</p>
 <p> Eui-Jong Kim, Gilles Plessis, Jean-Luc Hubert, Jean-Jacques Roux, 2014.<i>Urban energy simulation: Simplification and reduction of building envelope models</i>. Energy and Buildings 84 p193-202.
 <p><u><b>Instructions for use</b></u></p>
 <p>The irradiation connectors should be connected to a <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar.Irradiation.FLUXzone\">FLUXzone</a> model. The outdoor temperature port must be connected to a weather data reader <a href=\"modelica://BuildSysPro.BoundaryConditions.Weather.Meteofile\">Meteofile</a>.</p>
@@ -432,13 +432,13 @@ assert(Ubat<Umax and Ubat>Umin,"The value of Ubat depends on selected types of g
 <p>Validated model - Gilles Plessis, Hassan Bouia 03/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Gilles PLESSIS, Hassan BOUIA, EDF (2013)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Gilles PLESSIS, Hassan BOUIA, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Gilles Plessis 09/2015 : Ajout d'<code>assert</code> prévenant la non définition de couche isolante.</p>
-<p>Gilles Plessis 03/2016 : Paramètres <code>hs_ext_Plancher</code> et <code>hs_int_Plancher</code> renommés en <code>hs_sub_Plancher</code> et <code>hs_sup_Plancher</code>.</p>
-<p>Benoît Charrier 02/2017 : Deleting useless solar transmission coefficient <code>Tr</code> because of transmitted solar radiation in input.</p>
+<p>Gilles Plessis 09/2015: Addition of<code>assert</code> preventing the non-definition of insulating layer.</p>
+<p>Gilles Plessis 03/2016: Parameters <code>hs_ext_Floor</code> And <code>hs_int_Floor</code> renamed to <code>hs_sub_Floor</code> And <code>hs_sup_Floor</code>.</p>
+<p>Benoît Charrier 02/2017: Deleting useless solar transmission coefficient <code>Tr</code> because of transmitted solar radiation in input.</p>
 </html>"));
 end SimplifiedZone1;

@@ -1,7 +1,7 @@
 within BuildSysPro.BaseClasses.HeatTransfer.Components;
 model MaterialLayer "Material layer"
   parameter BuildSysPro.Utilities.Records.GenericSolid mat "Material"
-    annotation(choicesAllMatching=true,Dialog(enable=(not VariableMatProp)));
+    annotation(choicesAllMatching=true);//,Dialog(enable=(not VariableMatProp)));
   parameter Modelica.Units.SI.Length e=0.05 "Thickness";
   parameter Modelica.Units.SI.Area S=1 "Surface";
   parameter Modelica.Units.SI.Temperature Tinit=293.15 "Initial temperature";
@@ -46,19 +46,19 @@ equation
           lineColor={0,0,255},
           textString="%name")}), Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Hassan Bouia 10/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF<br>
 --------------------------------------------------------------</b></p>
 </html>"));

@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BuildingStock.Utilities.Records.BuildingData.IndividualHousing.BuildingDataMOZART;
+within BuildSysPro.BuildingStock.Utilities.Records.BuildingData.IndividualHousing.BuildingDataMOZART;
 record MozartBBCEffinergie =
     BuildSysPro.BuildingStock.Utilities.Records.BuildingData.IndividualHousing.BuildingDataMOZART.BuildingType
     (
@@ -27,10 +27,10 @@ record MozartBBCEffinergie =
   "Settings of Mozart individual housing BBC (low-ernegy house) Ubât=0.3"
   annotation (Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Site of the building stock library</p>
-<p>Note H-E10-1996-02908-FR</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E10-1996-02908-FR_Catalogue-batiments-types.pdf\">de Montureux, C., François, C., & Lapenu, L. (1996). <i>Catalogue de logements-types</i>, H-E10-1996-02908-FR, EDF-DER.</a></p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Detail of thermal bridge vectors :</p>
 <ul>
@@ -50,8 +50,8 @@ record MozartBBCEffinergie =
 <p>Validated model - Alexandre Hautefeuille, Gilles Plessis, Amy Lindsay 04/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Alexandre HAUTEFEUILLE, Gilles PLESSIS, Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

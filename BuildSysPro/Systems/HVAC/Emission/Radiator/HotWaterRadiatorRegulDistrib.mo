@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Emission.Radiator;
+within BuildSysPro.Systems.HVAC.Emission.Radiator;
 model HotWaterRadiatorRegulDistrib
   "Hot water radiator with control and distribution"
 
@@ -253,7 +253,7 @@ equation
 <p>The radiator is controlled by an input of valve opening (between 0 and 1). The model manages the interface with a distribution system (pipe)</p>
 <p>Control draws a part of distribution system water flow rate, according to the room heating needs.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>Detailed modelling in note : H-E14-2011-01955-FR</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E14-2011-01955-FR_Modelisation_OSMOSYS_assemblages_residentiel.pdf\">Filfli, S. (2011). <i>Modélisation sous OSMOSYS des assemblages de solutions techniques pour le secteur résidentiel</i>, H-E14-2011-01955-FR, EDF R&D.</a></p>
 <p>[NF-047] NF / AERAULIQUE ET THERMIQUES - Radiateurs, convecteurs et panneaux rayonnants de plafonds - Annexe n°9</p>
 <p>[EDF2000] Type 13, Radiateur, Document interne EDF sur la modélisation d'un radiateur à eau, corrigé par M. Raguin</p>
 <p><u><b>Instructions for use</b></u></p>
@@ -264,15 +264,15 @@ equation
 <p>Validated model - Hubert Blervaque, Sila Filfli 07/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hubert BLERVAQUE, Sila FILFLI, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",
 revisions="<html>
-<p>Hubert Blervaque 06/2012 : MAJ de la documentation BuildSysPro.</p>
-<p>Sila Filfli 04/2013 : Ajout d'une vanne thermostatique simple. Le débit varie en fonction du besoin et ne peut dépasser la valeur nominale. Le besoin est représenté par l'ouverture de la vanne avec une régulation entre 0 - fermée et 1 - ouverte (il s'agit du ratio de la puissance demandée par rapport à la puissance nominale).</p>
-<p>Hubert Blervaque 09/2013 : Ajout d'une corrélation par type de radiateur (fonte, aluminium, acier) issue de données constructeur pour faciliter le paramétrage de l'inertie.</p>
-<p>Benoît Charrier 05/2015 : Suppression des connecteurs T &amp; m_flow.</p>
+<p>Hubert Blervaque 06/2012 : Update of BuildSysPro documentation.</p>
+<p>Sila Filfli 04/2013 : Added a simple thermostatic valve. The flow rate varies according to the need and cannot exceed the nominal value. The need is represented by the valve opening with a regulation between 0 - closed and 1 - open (it is the ratio of the requested power to the nominal power).</p>
+<p>Hubert Blervaque 09/2013 : Added a correlation by radiator type (cast iron, aluminum, steel) from manufacturer data to facilitate inertia parameterization.</p>
+<p>Benoît Charrier 05/2015 : Deletion of T &amp; m_flow connectors.</p>
 </html>"));
 end HotWaterRadiatorRegulDistrib;

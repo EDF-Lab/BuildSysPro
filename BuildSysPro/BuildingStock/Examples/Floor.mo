@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BuildingStock.Examples;
+within BuildSysPro.BuildingStock.Examples;
 model Floor
   extends Modelica.Icons.Example;
   BuildSysPro.BuildingStock.CollectiveHousing.CollectiveHousingBuilding.BuildingR2.GenericFloor
@@ -32,19 +32,19 @@ equation
             -100,-100},{100,100}}), graphics), Documentation(info="<html>
 <p><i><b>Use example of the <code>GenericFloor</code> model</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Frédéric Gastiger 01/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Frédéric GASTIGER, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

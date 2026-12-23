@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.SolarMasks;
+within BuildSysPro.BoundaryConditions.Solar.SolarMasks;
 model FLUXsurfMask
   "Solar incident irradiance and illuminance on a surface considering solar mask"
   parameter Boolean useEclairement=false
@@ -121,19 +121,19 @@ Following masks are considered:
 <li>Shading devices (near mask)</li>
 <ul>
 <li>Horizontal overhang such as awning</li>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/MasqueHorizontal.bmp\"/></p>
+<p><img src=\"modelica://BuildSysPro/Resources/Images/MasqueHorizontal.png\"/></p>
 <li>Lateral fin</li>
 <li>Both overhang and lateral fin (such as egg crate)</li>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/MasqueIntegral.bmp\"/> </p>
+<p><img src=\"modelica://BuildSysPro/Resources/Images/MasqueIntegral.png\"/> </p>
 </ul>
 <li>Vertical distant masks (such as building)</li>
 </ul>
 <p><u><b>Bibliography</b></u></p>
 <p>ISO 13791 standard</p>
 <p>RT2012 standard for the consideration of vertical distant masks</p>
-<p>Intégration de la protection solaire dans le logiciel PAPTER, M. ABDESSELAM, AIRab Consultant, Fevrier 2000 - Corrections effectuées car modèle incorrect</p>
+<p>Integration of solar protection in the PAPTER software, M. ABDESSELAM, AIRab Consultant, February 2000 - Corrections made because model was incorrect</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>These models are valid only for vertical walls.</p>
 <p>The accumulation of several masks of near types for a same wall is prohibited</p>
@@ -141,13 +141,13 @@ Following masks are considered:
 <p>Non validated model - Aurélie Kaemmerlen 11/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",
         revisions="<html>
-<p>Benoît Charrier 05/2015 : adaptation du modèle pour l'intégration des masques lointains</p>
+<p>Benoît Charrier 05/2015 : adaptation of the model for the integration of distant masks</p>
 </html>"),
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}}),
         graphics={

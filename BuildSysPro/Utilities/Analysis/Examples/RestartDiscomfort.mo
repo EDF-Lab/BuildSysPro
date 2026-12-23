@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Utilities.Analysis.Examples;
+within BuildSysPro.Utilities.Analysis.Examples;
 model RestartDiscomfort
   "Calculation of discomfort due to restart within the model"
 extends Modelica.Icons.Example;
@@ -120,11 +120,11 @@ equation
       color={0,0,127},
       smooth=Smooth.None));
   connect(PI1.y, ChauffageEtClim.Q_flow) annotation (Line(
-      points={{7,82},{10,82},{10,69.4},{5,69.4}},
+      points={{7,82},{10,82},{10,68},{6,68}},
       color={0,0,127},
       smooth=Smooth.None));
   connect(ChauffageEtClim.port, MISansRelance.T_int) annotation (Line(
-      points={{-15,69.4},{-15,68.7},{-56.4,68.7},{-56.4,40.16}},
+      points={{-14,68},{-14,68.7},{-56.4,68.7},{-56.4,40.16}},
       color={191,0,0},
       smooth=Smooth.None));
   connect(ThermoAmbiance1.port, MIAvecRelance.T_int) annotation (Line(
@@ -140,11 +140,11 @@ equation
       color={0,0,127},
       smooth=Smooth.None));
   connect(ChauffageEtClim1.Q_flow, PI2.y) annotation (Line(
-      points={{-7,-58.6},{1.5,-58.6},{1.5,-54},{13,-54}},
+      points={{-6,-60},{1.5,-60},{1.5,-54},{13,-54}},
       color={0,0,127},
       smooth=Smooth.None));
   connect(ChauffageEtClim1.port, MIAvecRelance.T_int) annotation (Line(
-      points={{-27,-58.6},{-27,-68.3},{-56.4,-68.3},{-56.4,-85.84}},
+      points={{-26,-60},{-26,-68.3},{-56.4,-68.3},{-56.4,-85.84}},
       color={191,0,0},
       smooth=Smooth.None));
   connect(mesureInconfortAvecRelance.Tint, MIAvecRelance.T_int) annotation (
@@ -203,9 +203,9 @@ equation
       points={{-97,-4},{-97,-4.5},{-75.6,-4.5},{-75.6,-76}},
       color={0,0,127},
       smooth=Smooth.None));
-  connect(scenarioRT1.TconsigneChaud, mesureInconfortAvecRelance.TconsigneChauf)
+  connect(mesureInconfortAvecRelance.TconsigneChauf, scenarioRT1.TconsigneChaud)
     annotation (Line(
-      points={{75,-45},{64,-45},{64,-80.6},{129.4,-80.6}},
+      points={{129.4,-80.6},{58,-80.6},{58,-45},{75,-45}},
       color={0,0,127},
       smooth=Smooth.None));
   connect(scenarioRT1.TconsigneRef, mesureInconfortAvecRelance.TconsigneRef)
@@ -250,21 +250,21 @@ equation
           lineThickness=0.5,
           fillColor={128,255,0},
           fillPattern=FillPattern.Solid,
-          textString="Scénario et inconfort sans relance"),
+          textString="Scenario and discomfort without restart"),
         Text(
           extent={{-42,-78},{54,-86}},
           lineColor={0,0,0},
           lineThickness=0.5,
           fillColor={128,255,0},
           fillPattern=FillPattern.Solid,
-          textString="Régulation et chauffage"),
+          textString="Control and heating"),
         Text(
           extent={{-42,56},{54,48}},
           lineColor={0,0,0},
           lineThickness=0.5,
           fillColor={128,255,0},
           fillPattern=FillPattern.Solid,
-          textString="Régulation et chauffage"),
+          textString="Control and heating"),
         Rectangle(
           extent={{56,-40},{198,-102}},
           lineColor={0,0,0},
@@ -277,7 +277,7 @@ equation
           lineThickness=0.5,
           fillColor={128,255,0},
           fillPattern=FillPattern.Solid,
-          textString="Scénario et inconfort avec relance"),
+          textString="Scenario and discomfort with restart"),
         Rectangle(
           extent={{78,34},{212,-34}},
           lineColor={0,0,0},
@@ -290,8 +290,8 @@ equation
           lineThickness=0.5,
           fillColor={128,255,0},
           fillPattern=FillPattern.Solid,
-          textString="Comparaison
-Inconfort")}),
+          textString="Discomfort
+Comparison")}),
     Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,
             100}})),
     experiment(StopTime=3.1536e+007, Interval=3600),
@@ -301,20 +301,20 @@ Inconfort")}),
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>2 buildings are modelled, one having a heating system controlled by a PID and taking into account low temperature setpoints, the other one does not taking low temperature setpoints into account. Thermal discomfort is evaluated in each case.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Simulate then plot blocks <i>inconfortChaud</i> and <i>inconfortFroid</i> outputs describing the difference between thermal discomforts. These values are to be compared to the discomfort values over the year of each system+built couples. </p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Gilles Plessis 06/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Gilles Plessis 03/2012 : Modification du modèle d'inconfort thermique pour prendre en compte les 2 températures de consignes (rafraichissement et chauffage).</p>
+<p>Gilles Plessis 03/2012 : Modified thermal discomfort model to take into account the 2 setpoint temperatures (cooling and heating).</p>
 </html>"));
 end RestartDiscomfort;

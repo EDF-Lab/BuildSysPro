@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.WoodStove.Examples;
+within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.WoodStove.Examples;
 model MozartWoodStove
 
 public
@@ -108,19 +108,19 @@ equation
   annotation (
     Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>"),

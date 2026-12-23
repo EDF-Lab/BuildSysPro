@@ -1,15 +1,17 @@
-﻿within BuildSysPro.BuildingStock.CollectiveHousing.Matisse.MatisseZones;
+within BuildSysPro.BuildingStock.CollectiveHousing.Matisse.MatisseZones;
 model ZoneBathroom
 
   // Choice of RT (French building regulation)
   replaceable parameter
     BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataMATISSE.BuildingType
-    paraMaisonRT "French building regulation to use" annotation (
+    paraMaisonRT
+    constrainedby BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataMATISSE.BuildingType
+    "French building regulation to use" annotation (
       choicesAllMatching=true, Dialog(group="Choice of RT"));
 
   // Orientation of the apartment
 parameter Integer EmplacementAppartement=5
-    "From 1 to 9, define the position of the apartment : 1 to 3 last floor - 4 à 6 intermediate floor - 7 à 9 : ground floor (from west to east)";
+    "From 1 to 9, define the position of the apartment : 1 to 3 last floor - 4 to 6 intermediate floor - 7 to 9 : ground floor (from west to east)";
 
   // Thermal flows
 parameter Boolean GLOEXT=false
@@ -383,7 +385,7 @@ Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
             120}}),
 graphics={
         Bitmap(extent={{69,38},{-69,-38}}, fileName=
-              "modelica://BuildSysPro/Resources/Images/Batiments/Batiments types/Matisse/SDB.png",
+              "modelica://BuildSysPro/Resources/Images/Batiments/Batiments_types/Matisse/SDB.png",
           origin={3,2},
           rotation=180),
         Ellipse(extent={{-52,2},{-24,-26}}, lineColor={0,0,0}),
@@ -453,19 +455,19 @@ graphics={
     Documentation(info="<html>
 <p><i><b>Zone bathroom Matisse</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Parameter <code>paraMaisonRT</code> allows the user to chose a specific French building regulation for the building, so that building envelope parameters (walls, windows, ventilation...) will be automatically filled with data from the choosen record.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Amy Lindsay 04/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

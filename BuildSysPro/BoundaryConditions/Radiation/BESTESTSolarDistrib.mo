@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Radiation;
+within BuildSysPro.BoundaryConditions.Radiation;
 function BESTESTSolarDistrib
   "Computation of solar fractions following the procedure described in BESTEST appendix"
 
@@ -51,7 +51,7 @@ St :=sum(Sp)+sum(Sf);
 
 // B1 calculation- First reflection of the incident short-wave radiation - Hypothesis = everything hit the floor
 for i in 1:np loop
-  B1p[i]:= if i<>2 then 0 else AbsP;  //i=2 représente le plancher
+  B1p[i]:= if i<>2 then 0 else AbsP;  //i=2 represents the floor
 end for;
 for i in 1:nf loop
   B1f_abs[i]:= 0;
@@ -107,17 +107,17 @@ end for;
 </ol>
 <p>Note: This model takes into account what is lost through the windows and sent out of the zone./p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model (BESTEST) - Aurélie Kaemmerlen 09/2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 

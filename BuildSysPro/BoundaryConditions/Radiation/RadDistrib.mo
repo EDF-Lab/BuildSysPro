@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Radiation;
+within BuildSysPro.BoundaryConditions.Radiation;
 partial model RadDistrib
   "Partial model for the construction of radiative distribution models"
 
@@ -64,20 +64,20 @@ Modelica.Blocks.Interfaces.RealOutput                            FLUXFenetres[nf
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This partial model provides as outputs the vectors of heat flows absorbed by the walls and windows according to their number.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model (BESTEST) - Aurélie Kaemmerlen 2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Amy Lindsay 03/2014 : changement des FluxSolOutput en RealOutput pour éviter les confusions : ce modèle sert à la redistribution des flux radiatifs GLO/CLO quels qu'ils soient (apports internes, soleil...)</p>
+<p>Amy Lindsay 03/2014 : changed FluxSolOutput to RealOutput to avoid confusion : this model is used for the redistribution of GLO/CLO radiative fluxes of any kind (internal gains, sun...)</p>
 </html>"));
 end RadDistrib;

@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.HeatExchangers;
+within BuildSysPro.Systems.HVAC.HeatExchangers;
 model Air2AirSimplifiedHeatEx
 
 extends BuildSysPro.BaseClasses.HeatTransfer.Interfaces.Element1D;
@@ -71,17 +71,17 @@ Documentation(info="<html>
 <p>The value of the volume flow can be controlled or fixed throughout the simulation as well as the exchanger efficiency.</p>
 <p>Note: modification of a former exchanger model whose rate was given in vol/h instead of m3/h like in this model.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>The port_a is to be connected to the outdoor temperature and the port_b to inside.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Lou Chesne 10/2011, Aurélie Kaemmerlen 10/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Lou CHESNE, Aurélie KAEMMERLEN, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>

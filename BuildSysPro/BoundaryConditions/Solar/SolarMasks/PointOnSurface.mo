@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.SolarMasks;
+within BuildSysPro.BoundaryConditions.Solar.SolarMasks;
 function PointOnSurface "Function to determine if a point belongs to a surface"
 
   input Modelica.Units.SI.Distance Lf "Surface width";
@@ -22,19 +22,19 @@ end if;
   annotation (Documentation(info="<html>
 <p><i><b> Function to determine if a point belongs to a surface</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Aurélie Kaemmerlen 04/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>

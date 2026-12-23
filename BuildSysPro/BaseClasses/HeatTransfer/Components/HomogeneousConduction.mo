@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BaseClasses.HeatTransfer.Components;
+within BuildSysPro.BaseClasses.HeatTransfer.Components;
 model HomogeneousConduction "1-D thermal conduction for homogeneous medium"
 
   parameter Integer n=1 "Number of states";
@@ -54,23 +54,23 @@ equation
     Diagram(graphics),
     Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Emmanuel Amy de la Bretèque 06/2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Emmanuel AMY DE LA BRETEQUE, EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 </html>",
   revisions="<html>
-<p>Gilles Plessis 03/2011 - Ajout d'une liste déroulante pour le choix des matériaux via l'annotation annotation(choicesAllMatching=true)</p>
+<p>Gilles Plessis 03/2011 - Added a dropdown list for the choice of materials via the annotation annotation(choicesAllMatching=true)</p>
 </html>"));
 end HomogeneousConduction;

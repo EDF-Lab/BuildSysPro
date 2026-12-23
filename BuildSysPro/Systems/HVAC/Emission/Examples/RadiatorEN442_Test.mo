@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Emission.Examples;
+within BuildSysPro.Systems.HVAC.Emission.Examples;
 model RadiatorEN442_Test "Example to test the HotWaterRadiator model"
   extends Modelica.Icons.Example;
   parameter Modelica.Units.SI.EnergyFlowRate Pnom=411;
@@ -50,10 +50,10 @@ equation
     annotation (Line(points={{-20,70},{-5,70},{-5,13}},color={191,0,0}));
   connect(Trad.port, Radiator.Conv)
     annotation (Line(points={{20,70},{1,70},{1,13}},color={191,0,0}));
-  connect(m_flow_inlet.y, Radiator.WaterIn[2]) annotation (Line(points={{-53,4},
-          {-32,4},{-32,11.5},{-11,11.5}}, color={0,0,127}));
-  connect(InletT.y, Radiator.WaterIn[1]) annotation (Line(points={{-57,34},{-34,
-          34},{-34,10.5},{-11,10.5}}, color={0,0,127}));
+  connect(m_flow_inlet.y, Radiator.WaterIn[2]) annotation (Line(points={{-53,4},{-32,4},{-32,11.25},{-11,11.25}},
+                                          color={0,0,127}));
+  connect(InletT.y, Radiator.WaterIn[1]) annotation (Line(points={{-57,34},{-34,34},{-34,10.75},{-11,10.75}},
+                                      color={0,0,127}));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
         coordinateSystem(preserveAspectRatio=false), graphics={Text(
           extent={{-12,4},{102,-90}},
@@ -71,19 +71,19 @@ Weight = 9 kg",
     __Dymola_experimentSetupOutput,
     Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
-<p>Validated model - Gilles Plessis 01/20016</p>
+<p>Validated model - Gilles Plessis 01/2016</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2016)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

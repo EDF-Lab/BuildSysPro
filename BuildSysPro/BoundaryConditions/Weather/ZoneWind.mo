@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Weather;
+within BuildSysPro.BoundaryConditions.Weather;
 model ZoneWind "Wind computation for a zone model"
 
 parameter Boolean ChoixAzimuth=false
@@ -52,7 +52,7 @@ annotation (Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This model calculates the wind speed on four oriented walls of a zone (North, South, East, West by default).</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Model which takes as input the vector <code>V</code> from a weather data reader, with the Universal Time (UTC) as time base to calculate the wind speed on four oriented walls (vertical by default) of a room (North, South, East, West by default).</p>
 <p><code>V</code> contains:</p>
@@ -69,16 +69,16 @@ annotation (Documentation(info="<html>
 <p>Validated model - Amy Lindsay 04/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>",
       revisions="<html>
-<p>Aurélie Kaemmerlen 03/2011 : Ajout de la paramétrisation de la moyenne des flux mesurés (Booléen MoyFlux), du choix des flux en entrée et de l'orientation supplémentaire par rapport au Sud</p>
-<p>Aurélie Kaemmerlen 05/2011 : Vecteur Gh de dimension 9 (anciennement 6) pour ajouter les entrées CoupleFlux, MoyFlux et dt</p>
-<p>Hassan Bouia 03/2013 : simplication du calcul solaire - attention nouvelle dimension du vecteur <b>Gh</b> renommé en <b>G</b></p>
-<p>Aurélie Kaemmerlen 10/2013 : Ajout de sécurités quant au paramétrage entre le vecteur azim et le paramètre beta + équation conditionnelle ajoutée pour s'assurer de azim par défaut si on renseigne beta.</p>
+<p>Aurélie Kaemmerlen 03/2011 : Added parameterization of the average measured fluxes (Boolean MoyFlux), choice of input fluxes, and additional orientation relative to South</p>
+<p>Aurélie Kaemmerlen 05/2011 : Gh vector of dimension 9 (formerly 6) to add input CoupleFlux, MoyFlux, and dt</p>
+<p>Hassan Bouia 03/2013 : simplification of solar calculation - note new dimension of vector <b>Gh</b> renamed to <b>G</b></p>
+<p>Aurélie Kaemmerlen 10/2013 : Added safety checks regarding parameterization between the azim vector and the beta parameter + added conditional equation to ensure default azim if beta is specified.</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=false,extent={{-100,-100},
             {100,100}},
         grid={1,1},

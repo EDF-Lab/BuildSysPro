@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Emission.Radiator;
+within BuildSysPro.Systems.HVAC.Emission.Radiator;
 model HotWaterRadiatorRegul "Hot water radiator with control"
 
   import      Modelica.Units.SI;
@@ -31,7 +31,7 @@ model HotWaterRadiatorRegul "Hot water radiator with control"
 
   SI.MassFlowRate Debit "Water flow rate in radiator";
   SI.Temperature Ta "Temperature of the room";
-  SI.EnergyFlowRate Ptot "Puissance dissipée par le radiateur à la pièce";
+  SI.EnergyFlowRate Ptot "Power dissipated by the radiator to the room";
 
 protected
   parameter Real Crecord[3,2]=[39.8,35.6;  13.8,11.1;  14.0,7.9];
@@ -231,7 +231,7 @@ end for;
         Text(
           extent={{-74,14},{74,-12}},
           lineColor={0,0,255},
-          textString="Norme NF")}),
+          textString="NF Standard")}),
     DymolaStoredErrors,
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
             100}}),
@@ -244,9 +244,9 @@ end for;
 <p>The radiator is discretized in horizontal slices with uniform temperature (water + metal). This discretization is detailed in document \"Type 13 Radiateur\" [EDF2000].</p>
 <p>The model is based on dissipated power calculation from French standard with a power law [NF-047]. According to this standard, radiator parameters are standardized to a rated power for which the gap between mean radiator temperature and mean air temperature is 50°K.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>Detailed modelling in note : H-E14-2011-01955-FR</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E14-2011-01955-FR_Modelisation_OSMOSYS_assemblages_residentiel.pdf\">Filfli, S. (2011). <i>Modélisation sous OSMOSYS des assemblages de solutions techniques pour le secteur résidentiel</i>, H-E14-2011-01955-FR, EDF R&D.</a></p>
 <p>[NF-047] NF / AERAULIQUE ET THERMIQUES - Radiateurs, convecteurs et panneaux rayonnants de plafonds - Annexe n°9</p>
-<p>[EDF2000] Type 13, Radiateur, Document interne EDF sur la modélisation d'un radiateur à eau, corrigé par M. Raguin</p>
+<p>[EDF2000] Type 13, Radiator, EDF internal document on modeling a water radiator, corrected by M. Raguin</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Setting of inertia is simplified thanks to a list of correlations by radiator type (cast iron, aluminium, steel) from manufactures data.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
@@ -258,15 +258,15 @@ end for;
 <p>Validated model - Hubert Blervaque, Sila Filfli 07/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hubert BLERVAQUE, Sila FILFLI, EDF (2011)<br>
 --------------------------------------------------------------</b></p></html>",
 revisions="<html>
-<p>Hubert Blervaque 06/2012 : MAJ de la documentation BuildSysPro.</p>
-<p>Sila Filfli 04/2013 : Ajout d'une vanne thermostatique simple. Le débit varie en fonction du besoin et ne peut dépasser la valeur nominale. Le besoin est représenté par l'ouverture de la vanne avec une régulation entre 0 - fermée et 1 - ouverte (il s'agit du ratio de la puissance demandée par rapport à la puissance nominale).</p>
-<p>Hubert Blervaque 09/2013 : Ajout d'une corrélation par type de radiateur (fonte, aluminium, acier) issue de données constructeur pour faciliter le paramétrage de l'inertie. </p>
-<p>Frédéric Gastiger 03/2015 : Correction d'une erreur sur la valeur de la masse volumique de l'eau (1E-3 au lieu de 1E3).</p>
-<p>Benoît Charrier 05/2015 : Suppression des connecteurs T &amp; m_flow.</p>
+<p>Hubert Blervaque 06/2012 : Update of BuildSysPro documentation.</p>
+<p>Sila Filfli 04/2013 : Added a simple thermostatic valve. The flow rate varies according to the need and cannot exceed the nominal value. The need is represented by the valve opening with a regulation between 0 - closed and 1 - open (it is the ratio of the requested power to the nominal power).</p>
+<p>Hubert Blervaque 09/2013 : Added a correlation by radiator type (cast iron, aluminum, steel) from manufacturer data to facilitate inertia parameterization. </p>
+<p>Frédéric Gastiger 03/2015 : Correction of an error on the value of the density of water (1E-3 instead of 1E3).</p>
+<p>Benoît Charrier 05/2015 : Deletion of T &amp; m_flow connectors.</p>
 </html>"));
 end HotWaterRadiatorRegul;

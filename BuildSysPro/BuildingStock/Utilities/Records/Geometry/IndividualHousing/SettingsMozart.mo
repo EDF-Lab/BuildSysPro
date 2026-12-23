@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BuildingStock.Utilities.Records.Geometry.IndividualHousing;
+within BuildSysPro.BuildingStock.Utilities.Records.Geometry.IndividualHousing;
 record SettingsMozart
 
 // Geometric parameters
@@ -128,24 +128,24 @@ constant Real LongueursPontsCuisine[:] = {0.00,2.50,2.35,2.35,4.05,2.35,2.35,0.0
   annotation (Documentation(info="<html>
 <p><i><b>Record of geometric data for Mozart individual housing.</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Site of the building stock library</p>
-<p>Note H-E10-1996-02908-FR</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E10-1996-02908-FR_Catalogue-batiments-types.pdf\">de Montureux, C., François, C., & Lapenu, L. (1996). <i>Catalogue de logements-types</i>, H-E10-1996-02908-FR, EDF-DER.</a></p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Alexandre Hautefeuille, Gilles Plessis, Amy Lindsay 04/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Alexandre HAUTEFEUILLE, Gilles PLESSIS, Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Benoît Charrier 11/2014 : Correction d'erreurs sur les surfaces de murs (<code>Surf_MurOuestSejour et Surf_MurNordCuisine).</code></p>
+<p>Benoît Charrier 11/2014 : Error correction on wall surfaces (<code>Surf_MurOuestSejour and Surf_MurNordCuisine).</code></p>
 <p>Stéphanie Froidurot - 10/2020 : Add internal doors</p>
 </html>"));
 end SettingsMozart;

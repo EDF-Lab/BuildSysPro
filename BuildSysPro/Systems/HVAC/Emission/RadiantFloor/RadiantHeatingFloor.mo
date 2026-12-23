@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Emission.RadiantFloor;
+within BuildSysPro.Systems.HVAC.Emission.RadiantFloor;
 model RadiantHeatingFloor
   "Elementary building block of a heating floor - without convective elements"
 
@@ -12,7 +12,8 @@ parameter Integer TypeChauffage=1 "Heating floor type" annotation(choices(choice
   parameter BuildSysPro.Utilities.Types.InitCond InitType=BuildSysPro.Utilities.Types.InitCond.SteadyState;
 
   replaceable parameter BuildSysPro.Utilities.Data.WallData.RecentFloor
-    caracParoi "Wall characteristics" annotation (
+    caracParoi constrainedby BuildSysPro.Utilities.Data.WallData.RecentFloor
+    "Wall characteristics" annotation (
       choicesAllMatching=true, Dialog(group="Wall type"));
    parameter Integer nP=1
     "Number of the layer whose upper boundary is the site of power injection - must be between 2 layers!!!";
@@ -185,26 +186,26 @@ Documentation(info="<html>
 <p>From a wall model with n homogeneous layers in pure thermal (1D spatial discretization of the heat equation), this model integrates an intermediate node capable of providing a thermal heat flow depending on temperature and water flow in the case of a water floor, or depending on electric power in the case of an electric radiant floor.</p>
 <p><b>This model was integrated into the wall model of the library that should be used for connexions with indoor and outdoor air nodes to a thermal area.</b></p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>This model is to be used as elementary building block for a discretization of an active wall surface, such as a heating floor (default setting).</p>
 <p>Surface nodes allow to connect directly incident flows on the surface (eg. Solar fluxes).</p>
 <p>External nodes allow to connect temperatures of the environment, however by adding convective exchanges.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Hubert Blervaque 06/2012 </p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hubert BLERVAQUE, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>",
       revisions="<html>
-<p>Gilles Plessis 06/2012 : Modification du paramétrage du modèle pour ne rentrer qu'une composition de paroi (au lieu de n, m, mat et e) et une position de la couche chauffante &amp; suppression de la convection : utiliser le modèle de Paroi intégrant ce choix de paroi active.</p>
-<p>Aurélie Kaemmerlen 07/2012 : Fusion des modèles de paroi active à eau et de plancher électrique</p>
-<p>Sila Filfli 07/2012 : Correction de la formule donnant la surface des tuyaux (surfaceT)</p>
+<p>Gilles Plessis 06/2012 : Modification of model parameterization to enter only a wall composition (instead of n, m, mat and e) and a position of the heating layer &amp; deletion of convection: use the Wall model integrating this choice of active wall.</p>
+<p>Aurélie Kaemmerlen 07/2012 : Merger of active water wall and electric floor models</p>
+<p>Sila Filfli 07/2012 : Correction of the formula giving the pipe surface area (surfaceT)</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=true,  extent={{-100,-100},{100,
             100}}),     graphics),

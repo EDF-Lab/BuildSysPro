@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BuildingStock.CollectiveHousing.CollectiveHousingBuilding.BuildingR2;
+within BuildSysPro.BuildingStock.CollectiveHousing.CollectiveHousingBuilding.BuildingR2;
 model GenericFloor
 
   // Housings
@@ -112,19 +112,23 @@ model GenericFloor
   // Homogeneization of housing construction date
  replaceable parameter
     BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataGAUGUIN.BuildingType
-    paraMaisonRT_Gauguin "French building regulation used for Gauguin"
+    paraMaisonRT_Gauguin constrainedby BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataGAUGUIN.BuildingType
+    "French building regulation used for Gauguin"
     annotation (choicesAllMatching=true, Dialog(group="Overall parameters"));
  replaceable parameter
     BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataPICASSO.BuildingType
-    paraMaisonRT_Picasso "French building regulation used for Picasso"
+    paraMaisonRT_Picasso constrainedby BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataPICASSO.BuildingType
+    "French building regulation used for Picasso"
     annotation (choicesAllMatching=true, Dialog(group="Overall parameters"));
  replaceable parameter
     BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataMATISSE.BuildingType
-    paraMaisonRT_Matisse "French building regulation used for Matisse"
+    paraMaisonRT_Matisse constrainedby BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataMATISSE.BuildingType
+    "French building regulation used for Matisse"
     annotation (choicesAllMatching=true, Dialog(group="Overall parameters"));
   replaceable parameter
     BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataUNHEATEDROOM.BuildingType
-    paraMaisonRT_LNC "French building regulation used for unheated room"
+    paraMaisonRT_LNC constrainedby BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataUNHEATEDROOM.BuildingType
+    "French building regulation used for unheated room"
     annotation (choicesAllMatching=true, Dialog(group=
           "Overall parameters"));
   // Advanced parameters
@@ -461,20 +465,21 @@ equation
 <p>Height under ceiling : 2.5m.</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Site of building stock library</p>
-<p>Notes H-E10-1996-02908-FR and H-E13-2014-00591-FR</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E10-1996-02908-FR_Catalogue-batiments-types.pdf\">de Montureux, C., François, C., & Lapenu, L. (1996). <i>Catalogue de logements-types</i>, H-E10-1996-02908-FR, EDF-DER.</a></p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E13-2014-00591-FR_Modelisation_d_un_batiment_collectif_type_sous_Modelica.pdf\">Gastiger, F. (2014). <i>Modélisation d'un bâtiment collectif type sous Modelica</i>, H-E13-2014-00591-FR, EDF R&D.</a></p>
 <p><u><b>Instructions for use</b></u></p>
 <p>This model is a generic floor for complete collective housing assembly (Gauguin, Matisse, Picasso apartments and unheated rooms).</p>
 <p>Parameter <code>PositionEtage</code> allows the user to chose the floor position.</p>
 <p>Parameters <code>paraMaisonRT</code> allow the user to chose a specific French building regulation for each type of apartment, so that building envelope parameters (walls, windows, ventilation...) will be automatically filled with data from choosen records.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Frédéric Gastiger 01/2014</p>
-<p>See note H-E13-2014-00591-FR for validation</p>
+<p>See validation in: <a href=\"modelica://BuildSysPro/Resources/Documentation/H-E13-2014-00591-FR_Modelisation_d_un_batiment_collectif_type_sous_Modelica.pdf\">Gastiger, F. (2014). <i>Modélisation d'un bâtiment collectif type sous Modelica</i>, H-E13-2014-00591-FR, EDF R&D.</a></p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Frédéric GASTIGER, EDF (2014)<br>
 --------------------------------------------------------------</b></p></html>"));
 end GenericFloor;

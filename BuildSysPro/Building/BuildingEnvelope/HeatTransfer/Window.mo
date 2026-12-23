@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.BuildingEnvelope.HeatTransfer;
+within BuildSysPro.Building.BuildingEnvelope.HeatTransfer;
 model Window "Generic window model"
   // Glazing options
 parameter Boolean useVolet=false  annotation(Dialog(group="Options",compact=true),choices(choice=true
@@ -78,7 +78,7 @@ parameter Real rideaux=0.85
     "Presence of curtains: = 0.85 if yes and = 1 if not"
     annotation (Dialog(tab="Type of glazing",enable=useReduction,group="Parameters"));
 parameter Real ombrages=0.85
-    "Obstacles shading (vegetation, neighborhood): = 0.85 if yes et = 1 if not"
+    "Obstacles shading (vegetation, neighborhood): = 0.85 if yes and = 1 if not"
     annotation (Dialog(tab="Type of glazing",enable=useReduction,group="Parameters"));
 parameter Real r1=1
     "Reduction factor for direct radiation if useReduction = false"
@@ -199,14 +199,14 @@ public
     GLO_ciel=GLOext) if GLOext
                              annotation (Placement(transformation(
           extent={{-70,-98},{-50,-78}})));
-protected
+
 Modelica.Blocks.Math.Add Transmission(k1=1, k2=1)                  annotation (Placement(transformation(extent={{48,62},
             {68,82}})));
 public
 Modelica.Blocks.Math.Add AbsFenExt(                          k1=S, k2=S)
                                                                    annotation (Placement(transformation(extent={{-38,-6},
             {-58,14}})));
-protected
+
   BuildSysPro.BaseClasses.HeatTransfer.Sources.PrescribedHeatFlow
     prescribedCLOAbsExt annotation (Placement(transformation(
         extent={{7,-7},{-7,7}},
@@ -221,12 +221,10 @@ protected
         rotation=180,
         origin={50,10})));
 
-  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor
-    echange_int(G=hs_int*S)
-    annotation (Placement(transformation(extent={{40,-70},{60,-50}})));
-  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor
-    echange_ext(G=hs_ext*S) annotation (Placement(transformation(extent=
-           {{-70,-70},{-50,-50}})));
+  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor convection_int(G=hs_int*
+        S) annotation (Placement(transformation(extent={{40,-70},{60,-50}})));
+  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor convection_ext(G=hs_ext*
+        S) annotation (Placement(transformation(extent={{-70,-70},{-50,-50}})));
 
 Modelica.Blocks.Math.Gain FluxDirectTr(k=S)                        annotation (Placement(transformation(extent={{12,72},
             {26,86}})));
@@ -241,7 +239,7 @@ Modelica.Blocks.Math.Gain FluxDiffusTr(k=S)                        annotation (P
         extent={{-8,6},{8,-6}},
         rotation=90,
         origin={-24,-52})));
-  BuildSysPro.Building.AirFlow.HeatTransfer.WindowNaturalVentilation
+  replaceable BuildSysPro.Building.AirFlow.HeatTransfer.WindowNaturalVentilation
     fenetreVentilationNaturelle(Hfenetre=H, Sfenetre=(if useReduction then
         R_ouv_max else 1)*S) if useOuverture
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
@@ -349,11 +347,11 @@ equation
   else
     G_internal=k*S;
   end if;
-  connect(T_ext, echange_ext.port_a) annotation (Line(
+  connect(T_ext, convection_ext.port_a) annotation (Line(
       points={{-90,-30},{-90,-60},{-69,-60}},
       color={191,0,0},
       smooth=Smooth.None));
-  connect(echange_ext.port_b, Ts_ext) annotation (Line(
+  connect(convection_ext.port_b, Ts_ext) annotation (Line(
       points={{-51,-60},{-30,-60},{-30,-30}},
       color={255,0,0},
       smooth=Smooth.None));
@@ -371,11 +369,11 @@ equation
       color={255,0,0},
       smooth=Smooth.None));
 
-  connect(echange_int.port_b, T_int) annotation (Line(
+  connect(convection_int.port_b, T_int) annotation (Line(
       points={{59,-60},{90,-60},{90,-30}},
       color={255,0,0},
       smooth=Smooth.None));
-  connect(Ts_int, echange_int.port_a) annotation (Line(
+  connect(Ts_int, convection_int.port_a) annotation (Line(
       points={{30,-30},{30,-60},{41,-60}},
       color={255,0,0},
       smooth=Smooth.None));
@@ -433,7 +431,7 @@ equation
       color={0,0,127},
       smooth=Smooth.None));
   connect(FluxDiffusTr.y, CLOTr2[1]) annotation (Line(
-      points={{26.7,57},{40.35,57},{40.35,26.6667},{80,26.6667}},
+      points={{26.7,57},{40.35,57},{40.35,33.3333},{80,33.3333}},
       color={0,0,127},
       smooth=Smooth.None));
   connect(FluxDirectTr.y, CLOTr2[2]) annotation (Line(
@@ -441,8 +439,8 @@ equation
       color={0,0,127},
       smooth=Smooth.None));
   connect(FluxIncExt[3], CLOTr2[3]) annotation (Line(
-      points={{-100,53.3333},{-56,53.3333},{-56,54},{-10,54},{-10,53.3333},{80,
-          53.3333}},
+      points={{-100,46.6667},{-56,46.6667},{-56,54},{-10,54},{-10,46.6667},{80,
+          46.6667}},
       color={255,192,1},
       smooth=Smooth.None));
   connect(FluxIncExt, transDirect.FluxIncExt) annotation (Line(
@@ -580,23 +578,23 @@ equation
 <li>LW (long wavelength) radiations with the external environment can be taken into account by connecting this model to a sky temperature and by specifying surface tilt.</li>
 <li>The direct transmitted irradiance is calculated based on the angle of incidence according to the Fauconnier formula (French building regulation RT and Cardonnel formulas available)</li>
 </ul>
-<p>Regarding the rolling shutters, the assumptions are :</p>
+<p>Regarding the rolling shutters, the assumptions are:</p>
 <ul>
 <li>No solar flux transmitted by the part obscured by the shutters</li>
 <li>Absorbed flux unchanged (PVC absorbency similar to that of glass)</li>
-<li>If the shutter is not completely closed (<code>fermeture_volet</code> &lt; 95&#37;), unchanged thermal resistance</li>
+<li>If the shutter is not completely closed (<code>closing_shutter</code> &lt; 95'), unchanged thermal resistance</li>
 <li>If the shutter is fully closed, increased thermal resistance of an additional thermal resistance, evaluated at 0.2 m&sup2;K / W (PVC thickness of 12 mm approx)</li>
 </ul>
 <p>When the window is open, the conductive heat transfer through the glass is not considered anymore, and instead of that an air renewal by natural ventilation is computed (refer to <a href=\"modelica://BuildSysPro.Building.AirFlow.HeatTransfer.WindowNaturalVentilation\"><code>WindowNaturalVentilation</code></a>). In addition, the absence of glazing results in a suppression of direct and diffuse transmission factors.</p>
-<p>Reduction coefficients of direct and diffuse fluxes may also be considered (<code>useReduction=True</code>), based on :</p>
+<p>Reduction coefficients of direct and diffuse fluxes may also be considered (<code>useReduction=True</code>), based on:</p>
 <ul>
-<li>type of windows/ window doors (the &#37; of frame is deduced from that)</li>
+<li>type of windows/window doors (the &#37; of frame is deduced from that)</li>
 <li>coefficient representing the decrease in fluxes through net curtains</li>
 <li>coefficient representing the decrease in fluxes due to window position (inner or outer)</li>
 <li>coefficient representing the decrease in fluxes through curtains</li>
 <li>coefficient representing the decrease in fluxes due to shadows (NB: there is also a model that can calculate precisely the surface fluxes on a vertical wall in case of eaves: <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar.SolarMasks.FLUXsurfMask\"><code>FLUXsurfMask</code></a>)</li>
 </ul>
-<p>Concerning the calculation of natural lighting, the global and diffuse light transmission factors that must be filled correspond to <code>TLW</code>, <code>TLw_dif</code>, <code>TLsw</code> and <code>TLsw_dif</code> which are calculated precisely in the EN 410 norm. However, it is possible to find tabulated values in the document <i>Valeurs tabulées des caractéristiques des parois vitrées et des correctifs associés aux baies (Tabulated values of glass walls features and patches associated with windows</i>) from CSTB. Thus, by default :</p>
+<p>Concerning the calculation of natural lighting, the global and diffuse light transmission factors that must be filled correspond to <code>TLW</code>, <code>TLw_dif</code>, <code>TLsw</code> and <code>TLsw_dif</code> which are calculated precisely in the EN 410 norm. However, it is possible to find tabulated values ​​in the document <i>Tabulated values ​​of glass walls features and patches associated with windows</i>) from CSTB. Thus, by default:</p>
 <ul>
 <li>For double glazing without sunscreen: <code>TLW</code> = 0.5, <code>TLW dif</code> = 0</li>
 <li>For double glazing with opaque and dark sunscreen on the outside: <code>TLsw</code> = 0, <code>TLsw_dif</code> = 0</li>
@@ -604,8 +602,8 @@ equation
 </ul>
 <p><u><b>Bibliography</b></u></p>
 <p>TF1 CLIM2000</p>
-<p>CSTB. 2005. Guide réglementaire RT 2005. Règle d'application Th-Bât Th-U 3/5 Parois vitrées.</p>
-<p>Natural lighting : Règles Th-L - Caractérisation du facteur de transmission lumineuse des parois du bâtiment - CSTB Mars 2012, Valeurs tabulées des parois vitrées - CSTB Mars 2012</p>
+<p>CSTB. 2005. Regulatory guide RT 2005. Th-Bât Th-U application rule 3/5 Glass walls.</p>
+<p>Natural lighting: Th-L rules - Characterization of the light transmission factor of building walls - CSTB March 2012, Tabulated values ​​of glass walls - CSTB March 2012</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>The thermal ports <code>T_ext</code> and <code>T_int</code> must be connected to temperature nodes (connect <code>T_ext</code> to <code>T_dry</code> of <a href=\"modelica://BuildSysPro.BoundaryConditions.Weather.Meteofile\"><code>Meteofile</code></a>).</p>
 <p>The external incident flows <code>FLUX</code> can come from <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar\"><code>BoundaryConditions.Solar</code></a> models which are the link between walls and weather readers.</p>
@@ -615,7 +613,7 @@ equation
 <ul>
 <li>The coefficient <code>k</code> represents the conductivity of the glazing without consideration of convective exchanges (different from Uglazing usually used).</li>
 <li>The coefficient <code>hs_ext</code> of convective transfer with outside default value is the value of the combined coefficient integrating LW convective and radiative exchanges.</li>
-<li>If LWR with the environment are considered, the <code>hs_ext</code> value must be changed - <i>By default 16W / m&sup2;.K can be taken since the radiative share is estimated to 5,13W / m&sup2;.K outside, which corresponds to an environment temperature of 10 °C</i></li>
+<li>If LWR with the environment are considered, the <code>hs_ext</code> value must be changed - <i>By default 16W / m&sup2;.K can be taken since the radiative share is estimated to 5.13W / m&sup2;.K outside, which corresponds to an environment temperature of 10 °C</i></li>
 </ul>
 <p>For the calculation of illuminance, it is needed to clarify whether there are upstream masks because then the consideration of shadows caused by the architecture is done in the mask model.</p>
 <p><u><b>Validations</b></u></p>
@@ -623,59 +621,59 @@ equation
 <p>Validated model - Aurélie Kaemmerlen 12/2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Aurélie KAEMMERLEN, EDF (2010)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Aurélie KAEMMERLEN, EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Aurélie Kaemmerlen 02/2011 : Ajout du choix de considérer ou non des flux (GLO et CLO) sur la face interne via le booléen RadInterne</p>
-<p>Aurélie Kaemmerlen 05/2011 : </p>
+<p>Aurélie Kaemmerlen 02/2011: Added the choice of whether or not to consider flows (GLO and CLO) on the internal face via the RadInterne boolean</p>
+<p>Aurélie Kaemmerlen 05/2011: </p>
 <ul>
-<li>Ajout du choix de sortir soit le flux global CLO transmis, soit les flux CLO direct et le diffus, qui sont transmis par le vitrage via le booléen DifDirOut</li>
-<li>Modification du nom du connecteur CLOabs changé en FluxAbsInt</li>
+<li>Added the choice to output either the transmitted global CLO flow, or the direct and diffuse CLO flows, which are transmitted by the glazing via the DifDirOut boolean</li>
+<li>Modification of the name of the CLOabs connector changed to FluxAbsInt</li>
 </ul>
-<p><br>Aurélie Kaemmerlen 06/2011 : Remplacement de la fonction PondTransDirect par un modèle plus complet possédant plusieurs formules de pondération du rayonnement direct. Il faudra l'étendre à l'absorption si besoin</p>
-<p>Aurélie Kaemmerlen 10/2011 : Ajout des échanges avec l'environnement (ciel et sol) </p>
+<p><br>Aurélie Kaemmerlen 06/2011: Replacement of the PondTransDirect function by a more complete model with several direct radiation weighting formulas. It will be necessary to extend it for absorption if necessary</p>
+<p>Aurélie Kaemmerlen 10/2011: Addition of exchanges with the environment (sky and ground) </p>
 <ul>
-<li>Un nouveau booléen a été ajouté pour permettre de considérer ou non ces deux échanges</li>
-<li>L'inclinaison et l'émissivité en GLO du vitrage ont ainsi été ajoutées pour caractériser ces échanges</li>
+<li>A new boolean has been added to allow these two exchanges to be considered or not</li>
+<li>The inclination and emissivity in GLO of the glazing were thus added to characterize these exchanges</li>
 </ul>
-<p><br>Aurélie Kaemmerlen 10/2012 - Ajout d'une pondération linéaire en cosi</p>
-<p>Frédéric Gastiger 03/2014 : ajout de la possibilité de commander un volet (fermeture_volet qui varie entre 0 et 1 - 1 quand le volet est fermé, 0 quand le volet est ouvert), avec la résistance thermique supplémentaire que cela engendre.</p>
-<p>Amy Lindsay 03/2014 : - ajout de la possibilité d'ouvrir la fenêtre (true quand la fenêtre est ouverte, false quand elle est fermée) avec le débit de ventilation naturelle que cela engendre.</p>
-<p>- ajout des coefficients de réduction des flux diffus/direct en fonction du type de fenêtre / porte fenêtre, de la présence de voilages, rideaux etc. issus des stages de Raphaelle Mrejen (2012) et Alexandre Hautefeuille (2013)</p>
-<p>- changement des FluxSolInput en RealInput pour les flux absorbés intérieur pour éviter les confusions (ces flux absorbés en GLO ou en CLO peuvent non seulement provenir du soleil, mais aussi d'autres sources radiative)</p>
-<p>Gilles Plessis 03/2014 : Simplification du modèle.</p>
-<p>Amy Lindsay 04/2014 : Prise en compte du fait qu'avec la fenêtre ouverte, la part non vitrée de l'ouverture n'impose plus de facteurs de transmission du direct et du diffus.</p>
-<p>Frédéric Gastiger 04/2015 : Correction d'une erreur dans le calcul du flux direct transmis à travers une fenêtre ouverte.</p>
-<p>Laura Sudries, Vincent Magnaudeix 05/2015 : Prise en compte des flux lumineux incidents sur la baie pour calculer les flux lumineux transmis à travers la baie considérée (direct, diffus, réfléchi par le sol). Equations issues de la RT2012.</p>
-<p>Benoît Charrier 01/2016 : Ajout de la prise en compte de l'absorption variable en fonction de l'angle d'incidence.</p>
+<p><br>Aurélie Kaemmerlen 10/2012 - Addition of a linear weighting in cosi</p>
+<p>Frédéric Gastiger 03/2014: addition of the possibility of controlling a shutter (closure_shutter which varies between 0 and 1 - 1 when the shutter is closed, 0 when the shutter is open), with the additional thermal resistance that this generates.</p>
+<p>Amy Lindsay 03/2014: - added the possibility of opening the window (true when the window is open, false when it is closed) with the natural ventilation flow that this generates.</p>
+<p>- addition of diffuse/direct flow reduction coefficients depending on the type of window/window door, the presence of net curtains, curtains, etc. from the workshops of Raphaelle Mrejen (2012) and Alexandre Hautefeuille (2013)</p>
+<p>- change of FluxSolInput to RealInput for internal absorbed fluxes to avoid confusion (these fluxes absorbed in GLO or CLO can not only come from the sun, but also from other radiative sources)</p>
+<p>Gilles Plessis 03/2014: Simplification of the model.</p>
+<p>Amy Lindsay 04/2014: Taking into account the fact that with the window open, the non-glazed part of the opening no longer imposes direct and diffuse transmission factors.</p>
+<p>Frédéric Gastiger 04/2015: Correction of an error in the calculation of the direct flow transmitted through an open window.</p>
+<p>Laura Sudries, Vincent Magnaudeix 05/2015: Taking into account the light fluxes incident on the bay to calculate the light fluxes transmitted through the bay considered (direct, diffuse, reflected by the ground). Equations from RT2012.</p>
+<p>Benoît Charrier 01/2016: Added consideration of variable absorption depending on the angle of incidence.</p>
 </html>"),      Placement(transformation(extent={{46,-50},{66,-30}})),
 Documentation(info="<HTML>
 <p>
-Modèle de paroi éclairée assemblé à partir du modèle ParoiComplete et d'EclairementTouteSurface. 
-Il reprend le TF1 de CLIM2000 à la différence près que le coefficient d'échange intégré au modèle permet de modéliser : 
+Illuminated wall model assembled from the ParoiComplete model and IlluminationTouteSurface. 
+It uses TF1 from CLIM2000 with the difference that the exchange coefficient integrated into the model makes it possible to model: 
 <p>
-- soit un échange global entre la température de surface et une ambiance, 
+- either a global exchange between the surface temperature and an atmosphere, 
 <p>
-- soit uniquement un échange convectif vers l'air extérieur ; le noeud de surface reste disponible pour connecter un modèle d'échange radiatif (par exemple avec le ciel et le sol environnant);
+- either only a convective exchange towards the outside air; the surface node remains available to connect a radiative exchange model (for example with the surrounding sky and ground);
  
 <p>
-Rm. L'entrée relative au flux solaire a vocation à être connectée au bloc météo générique ; elle contient les informations suivantes (dans l'ordre et pour mémoire) : 
+Rm. The input relating to the solar flux is intended to be connected to the generic weather block; it contains the following information (in order and for the record): 
 <p>
-- flux solaire diffus horizontal, 
+- horizontal diffuse solar flux, 
 <p>
-- flux solaire direct normal, 
+- normal direct solar flux, 
 <p>
 - latitude, 
 <p>
 - longitude, 
 <p>
-- TU à t0 (date du début de la simulation),
+- TU at t0 (simulation start date),
 <p>
-- quantième jour à t0
+- date day at t0
  </p>
-EAB  avril 2010
+EAB April 2010
  </HTML>
 "),
 Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,100}}),

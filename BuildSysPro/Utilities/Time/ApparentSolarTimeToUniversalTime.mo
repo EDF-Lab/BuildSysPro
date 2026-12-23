@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Utilities.Time;
+within BuildSysPro.Utilities.Time;
 function ApparentSolarTimeToUniversalTime
   "Calculation of Universal Time (UT in hours) according to solar time RST"
 
@@ -19,23 +19,23 @@ algorithm
   annotation (
     Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated function - Aurélie Kaemmerlen 02/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KEMMERLEN, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",
         revisions="<html>
-<p>Hassan Bouia 03/2013 - Modification des fonctions temps et remplacement de d0 par t0</p>
+<p>Hassan Bouia 03/2013 - Modification of time functions and replacement of d0 by t0</p>
 </html>"));
 end ApparentSolarTimeToUniversalTime;

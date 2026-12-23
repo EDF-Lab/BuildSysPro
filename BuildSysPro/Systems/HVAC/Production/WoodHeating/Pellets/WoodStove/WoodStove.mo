@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.WoodStove;
+within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.WoodStove;
 model WoodStove
 
   Modelica.Blocks.Interfaces.RealInput T_consigne
@@ -500,21 +500,21 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Complete model for PGS wood pellet stove. Maximum combustion power of PGS is 6,5 kW.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - EIFER 08/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EIFER (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",
   revisions="<html>
-<p>H. Blervaque 09/2013 : Remplacement du contr&ocirc;le gradué par un contr&ocirc;leur PI car cela poser d'une part des problème de convergence et d'autre part ce type de régulation a été remplacé par un contr&ocirc;le plus souple (type PI) dans les équipements. Repositionnement des ic&ocirc;nes des variables d'entrées/sorties</p>
+<p>H. Blervaque 09/2013 : Replacement of the graduated control with a PI controller because it caused convergence issues and this type of regulation was replaced by a smoother control (PI type) in equipment. Repositioning of input/output variable icons</p>
 </html>"));
 end WoodStove;

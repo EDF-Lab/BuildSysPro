@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.Utilities;
+within BuildSysPro.BoundaryConditions.Solar.Utilities;
 function CosI "Cosine of the angle of incidence"
   input Modelica.Units.NonSI.Angle_deg azimut "Surface azimuth in degree";
   input Modelica.Units.NonSI.Angle_deg incl "Surface tilt in degree";
@@ -14,7 +14,7 @@ protected
   Real n=sin(s)*cos(g);
 algorithm
   //cosi:=max(0,l*CosDir[1]+m*CosDir[2]+n*CosDir[3]);
-  cosi:=max(0,{l,m,n}*CosDir);
+  cosi:=min(1, max(0, {l,m,n}*CosDir));
 
   annotation (Documentation(info="<html>
 <p><i><b>Function computing the cosine (cosI) of the angle of incidence at (t0 + t)</b></i></p>
@@ -28,20 +28,20 @@ algorithm
 <li>n=sin(s)*cos(g)</li>
 </ul>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated function - Hassan BOUIA 03/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hassan BOUIA, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Hassan Bouia 03/2013 : Simplification de l'écriture et adaptation au nouveau modèle MeteoFile</p>
+<p>Hassan Bouia 03/2013 : Writing simplification and adaptation to the new MeteoFile model</p>
 </html>"));
 end CosI;

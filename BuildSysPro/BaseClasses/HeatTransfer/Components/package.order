@@ -1,6 +1,8 @@
 HomogeneousConduction
+HomogeneousConductionPCM
 HomogeneousNLayersWall
 MaterialLayer
+MaterialLayer_DynProp
 Material
 Wall
 ThermalConductor
@@ -15,4 +17,5 @@ BodyRadiation
 ExtLWR
 LinearExtLWR
 HeatCapacitor
+HeatCapacitorPCM
 RadiationTemperature

@@ -1,9 +1,5 @@
-﻿within BuildSysPro.Utilities.Data;
+within BuildSysPro.Utilities.Data;
 package WallData "Library of wall data"
-
-
-
-
 
   annotation (Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
@@ -21,12 +17,12 @@ package WallData "Library of wall data"
 <p><u><b>Instructions for use</b></u></p>
 <p>Create new wall records based on <a href=\"BuildSysPro.Utilities.Records.GenericWall\">GenericWall</a> then use it, or use directly one of the records declared in this package to define the composition of the walls.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Gilles Plessis 06/2012</p>
   <p><b>-----------------------------------------------------------------------<br>
   Licensed by EDF under a 3-clause BSD-license<br>
-  Copyright &copy; EDF2009 - 2024<br>
+  Copyright &copy; EDF 2009 - 2026<br>
   This Modelica package is <u>free</u> software and the use is completely at <u>your own risk</u>; it can be redistributed and/or modified under the terms of 3-clause BSD-license.<br>
   For license conditions (including the disclaimer of warranty) see <a href=\"modelica://BuildSysPro.UsersGuide.License\">BuildSysPro.UsersGuide.License</a>.<br>
   -----------------------------------------------------------------------</b></p>

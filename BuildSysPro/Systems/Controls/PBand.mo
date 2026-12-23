@@ -96,23 +96,23 @@ algorithm
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>It returns a value that varies proportionally with the difference X - X_ref (setpoint). The signal is saturated at Ymin and Ymax in extreme conditions.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
-<p><u><b>Instruction for use</b></u></p>
+<p>None</p>
+<p><u><b>Statement for use</b></u></p>
 <p>The model setup is:</p>
 <ol>
-<li>Ymin et Ymax, saturation values (eg. 0 and 1 to obtain a gain).</li>
+<li>Ymin and Ymax, saturation values ​​(eg. 0 and 1 to obtain a gain).</li>
 <li>Value of the Range, i.e. half bandwidth size</li>
 </ol>
-<p><b>Note :</b> For Range &gt; 0, the proportional band will be decreasing. For an increasing function, all you need is Range &lt; 0, leaving other values unchanged.</p>
+<p><b>Note :</b> For Range &gt; 0, the proportional band will be decreasing. For an increasing function, all you need is Range &lt; 0, leaving other values ​​unchanged.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : EDF<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: EDF<br>
 --------------------------------------------------------------</b></p>
 </html>"));
 end PBand;

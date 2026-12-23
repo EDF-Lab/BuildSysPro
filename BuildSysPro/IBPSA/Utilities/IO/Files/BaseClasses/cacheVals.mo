@@ -7,7 +7,7 @@ function cacheVals
 
     external "C" cacheVals(ID, varVals, size(varVals,1))
     annotation(Include=" #include \"jsonWriterInit.h\"",
-    IncludeDirectory="modelica://BuildSysPro/Resources/C-Sources");
+    IncludeDirectory="modelica://BuildSysPro/IBPSA/Resources/C-Sources");
 
   annotation (Documentation(revisions="<html>
 <ul>

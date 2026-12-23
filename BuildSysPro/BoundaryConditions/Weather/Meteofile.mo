@@ -85,10 +85,10 @@ parameter Integer option[:]=fill(1, table_column_number)
 protected
 parameter Boolean ChoixEst=if TypeMeteo==4 then DonneesPerso.Est else true;
   Real ps;
-  Real DIFH;
-  Real DIRN;
-  Real DIRH;
-  Real GLOH;
+  Real DIFH(start=0, fixed=false);
+  Real DIRN(start=0, fixed=false);
+  Real DIRH(start=0, fixed=false);
+  Real GLOH(start=0, fixed=false);
   Real T_ciel;
   Real t0;
   Real CosDir[3];
@@ -132,7 +132,7 @@ equation
 
 // Wind connector
  connect(combiTimeTable.y[8], V[1]) annotation (Line(
-      points={{-37,30},{-30,30},{-30,-68.5},{100,-68.5}},
+      points={{-37,30},{-30,30},{-30,-73},{100,-73}},
       color={0,0,127},
       smooth=Smooth.None));
 
@@ -302,10 +302,10 @@ equation
     Documentation(info="<html>
 <p><i><b>Weather data reader providing meteorological boundary conditions</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>This model reads weather data files. The files are contained in the directory <u>file://BuildSysPro\\Resources\\Donnees\\Meteos</u>.</p>
+<p>This model reads weather data files. The files are contained in the directory <u>BuildSysPro/Resources/Donnees/Meteos</u>.</p>
 <p>The data format must be compliant with specifications described below (see table).</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>This model reads a data file containing the following columns:</p>
 <table cellspacing=\"2\" cellpadding=\"0\" border=\"1\"><tr>
@@ -325,7 +325,7 @@ equation
 </table></p>
 <p>By default weather file can be given either in universal time (UTC - h0 = 0) or in local time (TL - h0 = Time zone). The scenarios should be consistent with the time given in the weather file - there is no change to summer time.</p>
 <p>The weather data are repeated periodically. By default, a one year period is used (see advanced parameter <b>Tbouclage</b>). So that one can start simulations on heating season: for example, from October 1 (start time 23587200s) to May 1 (stop time 41904000s). The advanced parameter <b>Tbouclage</b> allows to loop from a longer period so that a data file larger than a year can be used.</p>
-<p><b>Default settings - link to the content of the folder <u>file://BuildSysPro\\Resources\\Donnees\\Meteos</b></u> </p>
+<p><b>Default settings - link to the content of the folder <u>BuildSysPro/Resources/Donnees/Meteos</b></u> </p>
 <ol>
 <li>Irradiation data are DIRN and DIFH</li>
 <li>The beginning of the files is at 0:00 on January 1</li>
@@ -387,8 +387,8 @@ equation
 <p>Validated model - Aur&eacute;lie Kaemmerlen 2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aur&eacute;lie KAEMMERLEN, EDF (2010)<br>
 --------------------------------------------------------------</b></p></html>",
     revisions="<html>

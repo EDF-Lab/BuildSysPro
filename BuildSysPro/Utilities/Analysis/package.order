@@ -1,8 +1,11 @@
 Examples
 ThDiscomfort
+DiscomfortLevels
+DiscomfortLevelsBus
+ConsByRatesLevels
+PowerHeatingCooling
 DHWDiscomfort
 DHWQueue
 DetectChange
 TimeIntegral
-Simulation2CSV
 readStringParameter

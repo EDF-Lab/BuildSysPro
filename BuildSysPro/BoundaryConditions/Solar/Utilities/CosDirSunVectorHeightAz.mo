@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.Utilities;
+within BuildSysPro.BoundaryConditions.Solar.Utilities;
 function CosDirSunVectorHeightAz
   "Compute the sun's direction cosine, the solar elevation and azimuth angle"
 
@@ -41,7 +41,7 @@ algorithm
   annotation (Documentation(info="<html>
         <p><i><b>Function returning the sun's direction cosine, the solar elevation and azimuth angle</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>Function computing the sun's direction cosine (CosDir[3]), the solar elevation and azimuth angle (Haut and Az) à (t0+t) according to latitude and longitude.</p>
+<p>Function computing the sun's direction cosine (CosDir[3]), the solar elevation and azimuth angle (Haut and Az) at (t0+t) according to latitude and longitude.</p>
 <ul>
 <li>CosDir[1]=sin(phi)*sin(delta)+cos(phi)*cos(delta)*cos(HA) (=sinh)</li>
 <li>CosDir[2]=cos(delta)*sin(HA)</li>
@@ -55,27 +55,26 @@ algorithm
 </ul>
 <p>Where:</p>
 <ul>
-<li>phi : latitude converted in radians</li>
-<li>delta : Sun's declination in radians</li>
-<li>HA : hour angle in radians</li>
+<li>phi: latitude converted into radians</li>
+<li>delta: Sun's declination in radians</li>
+<li>HA: hour angle in radians</li>
 </ul>
 <p>The year is supposed to be not bisextile.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>H. BOUIA, \"Amélioration du temps de calcul dans BuildSysPro par traitements numériques optimisés de la conduction et des calculs solaires\", Note H-E14-2013-00715-FR, 03/2013. </p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated function - Hassan BOUIA 03/2013.  </p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Hassan BOUIA, EDF (2013)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Hassan BOUIA, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Aurélie Kaemmerlen 11/2013 : Modification du calcul (cosAz*0.999) pour éviter une discontinuité dûe au calcul de l'arcosinus de Modelica</p>
-<p>Benoît Charrier 01/2016 : Correction d'une erreur dans le calcul du quantième : remplacement de la ligne <code>Real d=mod((t+t0)/86400,365);</code> par <code>Real d=mod((t+t0)/86400,365)+1;</code>.</p>
+<p>Aurélie Kaemmerlen 11/2013: Modified calculation (cosAz*0.999) to avoid a discontinuity due to the calculation of the arccosine in Modelica</p>
+<p>Benoît Charrier 01/2016: Correction of an error in the calculation of the day of the year: replaced the line <code>Real d=mod((t+t0)/86400.365);</code> by <code>Real d=mod((t+t0)/86400,365)+1;</code>.</p>
 </html>"));
 end CosDirSunVectorHeightAz;

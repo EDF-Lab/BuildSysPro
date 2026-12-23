@@ -51,7 +51,7 @@ protected
     external"C" writeLine(id, string, isMetaData)
       annotation (
         Include="#include \"fileWriterStructure.h\"",
-        IncludeDirectory="modelica://BuildSysPro/Resources/C-Sources");
+        IncludeDirectory="modelica://BuildSysPro/IBPSA/Resources/C-Sources");
   end writeLine;
 
 initial equation

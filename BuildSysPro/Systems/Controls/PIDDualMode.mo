@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.Controls;
+within BuildSysPro.Systems.Controls;
 model PIDDualMode
   "Heating and cooling regulation with constant or prescribed setpoints"
 
@@ -275,30 +275,30 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Simple model of a heating and cooling system with fixed or prescribed temperature setpoints.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>The temperature setpoints for heating and cooling can be defined either :</p>
+<p>The temperature setpoints for heating and cooling can be defined either:</p>
 <ul>
-<li>as fixed parameters if <code>use_T_input=false</code> (by default) : respectively <code>T_heat_sp</code> and <code>T_cool_sp</code></li>
+<li>as fixed parameters if <code>use_T_input=false</code> (by default): respectively <code>T_heat_sp</code> and <code>T_cool_sp</code></li>
 <li>as RealInput if <code>use_T_input=true</code> : the connectors <code>T_heat_input</code> and <code>T_cool_input</code> shall be connected to blocks that generate the signal for respectively heating and cooling temperature setpoint</li>
 </ul>
 <p>These temperature setpoints are stated in &deg;C.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>Of course, this model should not be used if <code>T_heat_sp</code> &gt; <code>T_cool_sp</code> or <code>T_heat_sp_input</code> &gt; <code>T_cool_sp_input</code>.</p>
+<p>Of course, this model should not be used if <code>T_heat_sp</code> &gt; <code>T_cool_sp</code> gold <code>T_heat_sp_input</code> &gt; <code>T_cool_sp_input</code>.</p>
 <p>Safeguards should be added to prevent bug.</p>
 <p><u><b>Validations</b></u></p>
-<p>Validations through comparaison with PIDFixedDualMode and PIDPrescribedSingleMode and simulations within MERUBBI project - Mathias Bouquerel 01/2017<p>
+<p>Validations through comparison with PIDFixedDualMode and PIDPrescribedSingleMode and simulations within MERUBBI project - Mathias Bouquerel 01/2017<p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Mathias BOUQUEREL, EDF (2017)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Mathias BOUQUEREL, EDF (2017)<br>
 --------------------------------------------------------------</b></p>
 </html>",
   revisions="<html>
-<p>Mathias Bouquerel 05/2017 :</p>
+<p>Mathias Bouquerel 05/2017:</p>
 <ul>
-<li>The RealInput and parameters for temperature setpoints are renammed as <code>T_heat_XX</code> and <code>T_cool_XX</code> for which are easier to understand.</li>
+<li>The RealInput and parameters for temperature setpoints are renamed as <code>T_heat_XX</code> and <code>T_cool_XX</code> for which are easier to understand.</li>
 <li>The boolean <code>use_power_integrators</code> can be used to add or not integrators on the heating and cooling power signals.</li>
 </ul>
 </html>"));

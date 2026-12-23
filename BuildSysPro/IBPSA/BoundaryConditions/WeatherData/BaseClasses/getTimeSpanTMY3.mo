@@ -11,7 +11,7 @@ impure function getTimeSpanTMY3
 external "C" getTimeSpan(filNam, tabNam, timeSpan)
   annotation (
   Include="#include <getTimeSpan.c>",
-  IncludeDirectory="modelica://BuildSysPro/Resources/C-Sources");
+  IncludeDirectory="modelica://BuildSysPro/IBPSA/Resources/C-Sources");
 
   annotation (Documentation(info="<html>
 <p>

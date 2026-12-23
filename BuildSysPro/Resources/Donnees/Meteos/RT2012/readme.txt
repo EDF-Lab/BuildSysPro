@@ -1,7 +1,7 @@
 *******************************************
 **  RT2012 Weather Data for BuildSysPro  **
 *******************************************
-(https://www.rt-batiment.fr/batiments-neufs/reglementation-thermique-2012/donnees-meteorologiques.html)
+(https://rt-re-batiment.developpement-durable.gouv.fr/documents-parus-au-journal-officiel-et-en-acces-a13.html)
 
 - Public data
 - Typical Meteorological Years (representative of a typical year, designed according to the NF EN ISO 15927-4)
@@ -15,12 +15,12 @@ The columns are :
 	Time(s)
 	FDIRN(W/m2) - direct normal solar irradiance
 	FDIFH(W/m2) - diffuse horizontal solar irradiance
-	Tdry(°C) - dry air temperature
-	Tdew(°C) - dew point temperature
-	Tsky(°C) - sky temperature
+	Tdry(Â°C) - dry air temperature
+	Tdew(Â°C) - dew point temperature
+	Tsky(Â°C) - sky temperature
 	Patm(Pa) - atmospheric pressure
 	RH(0..1) - relative humidity
 	WindSpeed(m/s) - wind speed
-	WindDir(°) - wind direction
-	Lat(°) - latitude
-	Lon(°) - longitude
+	WindDir(Â°) - wind direction
+	Lat(Â°) - latitude
+	Lon(Â°) - longitude

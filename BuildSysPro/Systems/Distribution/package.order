@@ -1,10 +1,15 @@
+StorageTankFloatingSection
 DistributionPipe
 HydraulicPipe
 CapacitiveHydraulicPipe
 ThreeWayValveFlow
 ThreeWayValveTemperature
 ThreeWayValveAndPump
+ThermostaticValve
 WaterCirculator
 Pump_fct
 PumpElecCons
 Fan
+Junction2Input
+Junction1Input
+Examples

@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Emission.ElectricHeater;
+within BuildSysPro.Systems.HVAC.Emission.ElectricHeater;
 model JouleHeatingPIControlled "Electric convector with PI control"
 
   parameter Modelica.Units.SI.Power Pnom=1500 "Nominal power of the convector"
@@ -77,24 +77,24 @@ equation
 <li>Unit heating considered via a 1st order filter of 60s.</li>
 </ul>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <ul>
 <li>Setpoint temperature and measured temperature must be with the same unit: °C or K</li>
 <li>The power to be injected into the building is Pelec.</li>
 </ul>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Model validated in its default operating conditions - Bernard Clémençon 06/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Bernard CLEMENCON, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Gilles Plessis 03/2014 : Modification des filtres du premier ordre issus initialement de LinearSystems2 vers Modelica.Block.Continuous. Evite l'appel à des bibliothèques externes lorsque ca n'est pas nécessaire.</p>
+<p>Gilles Plessis 03/2014 : Modification of first-order filters initially from LinearSystems2 to Modelica.Block.Continuous. Avoids calling external libraries when not necessary.</p>
 </html>"),
     Icon(graphics={Bitmap(extent={{-98,-98},{98,98}}, fileName="modelica://BuildSysPro/Resources/Images/convecteur.gif")}));
 end JouleHeatingPIControlled;

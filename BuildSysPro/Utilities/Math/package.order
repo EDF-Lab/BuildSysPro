@@ -1,14 +1,12 @@
+Solvers
 Addn
-IGCD
-findValue
 LeastSquares
 f_Pow
 f_Quadratic
-regStep
-FindMultiExtremum
 RealExpression
 IntegerExpression
 RoundingToNDecimalPlaces
 f_ratio_moderation
+tempInterpol1
 Umax
 Upre

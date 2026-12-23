@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.Distribution;
+within BuildSysPro.Systems.Distribution;
 function Pump_fct
   "Model of oriented pumps to calculate the consumption of air-conditioned buildings"
 
@@ -14,38 +14,38 @@ function Pump_fct
 
 // Weighting coefficients //FFLP = C0 + C1. PLR + C2. PLR 2 + C3.PLR3"
 
-  input Real C0=0.350712                                                                                    annotation (Dialog(tab="Paramètres", group="Coefficients de régression des performances à charges partielles"));
+  input Real C0=0.350712                                                                                    annotation (Dialog(tab="Parameters", group="Regression coefficients for part-load performance"));
 
-  input Real C1=0.3085                                                                                     annotation (Dialog(tab="Paramètres", group="Coefficients de régression des performances à charges partielles"));
+  input Real C1=0.3085                                                                                     annotation (Dialog(tab="Parameters", group="Regression coefficients for part-load performance"));
 
-  input Real C2=-0.541370                                                                                  annotation (Dialog(tab="Paramètres", group="Coefficients de régression des performances à charges partielles"));
+  input Real C2=-0.541370                                                                                  annotation (Dialog(tab="Parameters", group="Regression coefficients for part-load performance"));
 
-  input Real C3=0.8810                                                                                  annotation (Dialog(tab="Paramètres", group="Coefficients de régression des performances à charges partielles"));
+  input Real C3=0.8810                                                                                  annotation (Dialog(tab="Parameters", group="Regression coefficients for part-load performance"));
 
 // Nominal characteristics
 
   input Modelica.Units.SI.Efficiency etaM=0.85 "Motor efficiency"
-    annotation (Dialog(tab="Paramètres", group="Caractéristiques nominales"));
+    annotation (Dialog(tab="Parameters", group="Nominal characteristics"));
 
   input Modelica.Units.SI.VolumeFlowRate Vrat=0.0063
     "Nominal volume flow"
-    annotation (Dialog(tab="Paramètres", group="Caractéristiques nominales"));
+    annotation (Dialog(tab="Parameters", group="Nominal characteristics"));
 
   input Modelica.Units.SI.Power Wprat=1119 "Total nominal power"
-    annotation (Dialog(tab="Paramètres", group="Caractéristiques nominales"));
+    annotation (Dialog(tab="Parameters", group="Nominal characteristics"));
 
   input Modelica.Units.SI.Pressure DPrat=89700
     "Nominal pressure difference"
-    annotation (Dialog(tab="Paramètres", group="Caractéristiques nominales"));
+    annotation (Dialog(tab="Parameters", group="Nominal characteristics"));
 
 // Fluid characteristics
   input Modelica.Units.SI.SpecificHeatCapacity CpLiq=4180
     "Heat capacity"
-    annotation (Dialog(tab="Paramètres", group="Caractéristiques du fluide"));
+    annotation (Dialog(tab="Parameters", group="Fluid characteristics"));
   input Modelica.Units.SI.Density rhoLiq=998 "Density of fluid"
-    annotation (Dialog(tab="Paramètres", group="Caractéristiques du fluide"));
+    annotation (Dialog(tab="Parameters", group="Fluid characteristics"));
 
-  input Real fmloss "Transmitted energy to fluid" annotation (Dialog(tab="Paramètres", group="Caractéristiques nominales"));
+  input Real fmloss "Transmitted energy to fluid" annotation (Dialog(tab="Parameters", group="Nominal characteristics"));
  // OUTPUT VARIABLES
 
   output Modelica.Units.NonSI.Temperature_degC Ts
@@ -84,19 +84,19 @@ algorithm
 
   annotation (Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Sila Filfli - 01/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Sila FILFLI, EDF (2011)<br>
 --------------------------------------------------------------</b></p></html>"));
 end Pump_fct;

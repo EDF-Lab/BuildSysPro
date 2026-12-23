@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Utilities.Math;
+within BuildSysPro.Utilities.Math;
 model RoundingToNDecimalPlaces
 
 parameter Integer n=1 "Rounded to n decimal places";
@@ -39,23 +39,23 @@ equation
   annotation (Diagram(graphics), Documentation(info="<html>
 <p><i><b>Model to round a real to n decimal places</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
-<p>Validated model - Bernard Clemençon 06/2012</p>
+<p>Validated model - Bernard Clémençon 06/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Bernard CLEMENCON, EDF (2012)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Bernard CLEMENCON, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>",
   revisions="<html>
-<p>Aurélie Kaemmerlen 07/2012 - généralisation du modèle à n chiffres après la virgule</p>
+<p>Aurélie Kaemmerlen 07/2012 - generalization of the model to n decimal places</p>
 </html>"));
 end RoundingToNDecimalPlaces;

@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.Zones.HeatTransfer;
+within BuildSysPro.Building.Zones.HeatTransfer;
 model DetailedMonozone
   "Single zone detailed model with adjustable inertia and average thermal transmission coefficient (Ubat, W/K.m²)"
 
@@ -685,12 +685,12 @@ end if;
 <p>Validated model - Gilles Plessis, Hassan Bouia 03/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, Hassan BOUIA, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Gilles Plessis 02/2014 : Modification de l'absorptivité extérieur du plafond/toit de 0 à AbsParois.</p>
-<p>Gilles Plessis 09/2015 : Ajout d'<code>assert</code> prévenant la non définition de couche isolante.</p>
+<p>Gilles Plessis 02/2014 : Modification of the external absorptivity of the ceiling/roof from 0 to AbsParois.</p>
+<p>Gilles Plessis 09/2015 : Added `assert` to prevent non-definition of insulating layer.</p>
 </html>"));
 end DetailedMonozone;

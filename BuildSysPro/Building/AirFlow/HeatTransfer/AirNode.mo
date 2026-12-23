@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.AirFlow.HeatTransfer;
+within BuildSysPro.Building.AirFlow.HeatTransfer;
 model AirNode "Air node"
 
   parameter Modelica.Units.SI.Volume V "Air node volume [m3]";
@@ -8,7 +8,7 @@ model AirNode "Air node"
   constant Modelica.Units.SI.Density rho=1.24 "Air density [kg/m3]";
 
   BaseClasses.HeatTransfer.Components.HeatCapacitor VolAir(C=Cv*rho*V, T(start=
-          Tair, displayUnit="degC")) annotation (Placement(transformation(
+          Tair, fixed=true, displayUnit="degC")) annotation (Placement(transformation(
           extent={{-20,24},{0,44}}, rotation=0)));
   BaseClasses.HeatTransfer.Interfaces.HeatPort_a port_a annotation (Placement(
         transformation(extent={{-8,-54},{6,-40}}, rotation=0),
@@ -40,17 +40,17 @@ equation
 <p>This model is used to represent the thermal inertia of an air node in pure thermal modelling, meaning that no mass flow rate is considered explicitelly.</p>
 <p>This model can be used to represent a room or even multiple homogeneous thermal zone (same temperature setpoint, same boundary conditions...</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF<br>
 --------------------------------------------------------------</b></p>
 </html>

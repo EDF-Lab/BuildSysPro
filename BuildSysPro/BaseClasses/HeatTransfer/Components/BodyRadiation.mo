@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BaseClasses.HeatTransfer.Components;
+within BuildSysPro.BaseClasses.HeatTransfer.Components;
 model BodyRadiation "Lumped thermal element for radiation heat transfer"
   extends BaseClasses.HeatTransfer.Interfaces.Element1D;
   parameter Boolean Gr_as_input=false  "Prescribed Net radiation conductance between two surface"   annotation(Evaluate=true, HideResult=true, choices(choice=false "Fixed",
@@ -108,19 +108,19 @@ equation
        e1: Emission value of inner cylinder (0..1)
        e2: Emission value of outer cylinder (0..1)</pre>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Initial model : <a href=\"Modelica.Thermal.HeatTransfer.Components.BodyRadiation\">BodyRadiation</a>, Anton Haumer, Copyright © Modelica Association, Michael Tiller and DLR.<br>
 --------------------------------------------------------------</b></p>
 </html>", revisions="<html>
-<p>Stéphanie Froidurot 07/2019 : Ajout de la possibilité de choisir entre Gr paramètre ou input.</p>
+<p>Stéphanie Froidurot 07/2019 : Added the possibility to choose between Gr parameter or input.</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,
             -100},{100,100}}), graphics={

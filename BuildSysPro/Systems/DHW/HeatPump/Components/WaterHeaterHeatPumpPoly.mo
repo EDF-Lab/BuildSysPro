@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.DHW.HeatPump.Components;
+within BuildSysPro.Systems.DHW.HeatPump.Components;
 model WaterHeaterHeatPumpPoly
   "Polynomial model of air-source heat pump for water heating"
 
@@ -8,7 +8,7 @@ model WaterHeaterHeatPumpPoly
   parameter Modelica.Units.SI.Time t_heating=25750
     "Heat-up time at 7°C external air for 10->55°C in tank [s]";
   parameter Modelica.Units.SI.Volume V_tank=0.2
-    "Heat-up time at 7°C external air for 10->55°C in tank [m3]";
+    "Tank volume [m3]";
    parameter Real n_inverter=0.95 "Inverter compressor efficiency";
 
    // Reference Model specifications
@@ -20,7 +20,7 @@ protected
   constant Modelica.Units.SI.Time t_heating_ref=25750
     "Atlantic heat-up time at 7°C external air for 10->55°C in tank [s]";
   constant Modelica.Units.SI.Volume V_tank_ref=0.2
-    "Heat-up time at 7°C external air for 10->55°C in tank [m3]";
+    "Reference tank volume [m3]";
 
 parameter Real[10] Pe_poly_coefs={3.83165093e+04,  -4.34394686e+01,   3.26439628e-02,
         -8.95488047e+01,   4.10985298e-02,  -1.76706502e+02,
@@ -138,10 +138,10 @@ equation
 <li>13cm3 variable speed compressor</li>
 <li>Mantle heat exchanger condenser</li></ul></p>
 <p><u><b>Bibliography</b></u></p>
-<p>See K. R. Deutz PhD Thesis 04/2018</p>
-<p><a href=\"modelica://BuildSysPro/Resources/Documentation/Modeling%20and%20Experimental%20Study%20of%20a%20Heat%20Pump%20Water%20Heater%20Cycle.pdf\">Modeling and Experimental Study of a Heat Pump Water Heater Cycle</a> - Purdue Conference - K. R. Deutz 2016</p>
-<p><a href=\"modelica://BuildSysPro/Resources/Documentation/Second%20Order%20Polynomial%20Regression%20for%20a%20standard%20Heat%20Pump%20Water%20Heater%20thermal%20Capacity%20Control%20Algorithm.pdf\">Second Order Polynomial Regression for a standard Heat Pump Water Heater thermal Capacity Control Algorithm</a> - K. R. Deutz 2017</p>
-<p>Detailed and dynamic air source heat pump water heater model : combining a zonal tank model approach with a grey box heat pump model - Applied Energy - K. R. Deutz 2018</p>
+<p>Deutz, K. R. (2018). Optimization of the operating cycle of a residential thermodynamic water heater (Doctoral dissertation, Université de Lyon).</p>
+<p>Deutz, K. R., Cauret, O., Rullière, R., & Haberschill, P. (2016). Modeling and experimental study of a heat pump water heater cycle.</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/Second_Order_Polynomial_Regression_for_a_standard_Heat_Pump_Water_Heater_thermal_Capacity_Control_Algorithm.pdf\">Deutz, K. R., Chen, N., Coince, A.-S., & Cauret, O. (2017). <i>Second Order Polynomial Regression for a standard Heat Pump Water Heater thermal Capacity Control Algorithm</i>, EDF R&D.</a></p>
+<p>Deutz, K. R., Charles, G. L., Cauret, O., Rullière, R., & Haberschill, P. (2018). Detailed and dynamic variable speed air source heat pump water heater model: Combining a zonal tank model approach with a grey box heat pump model. International Journal of Refrigeration, 92, 55-69.</p>
 <p><u><b>Instructions for use</b></u></p>
 <p><ol><li>Take constructor catalogue and fill in the required parameters</li>
 <li>Couple with a tank model for the water temperature</li>
@@ -160,8 +160,8 @@ equation
 <p>Validated model - Kévin Deutz 08/2017</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Kévin DEUTZ, EDF (2017)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

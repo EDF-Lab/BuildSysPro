@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BaseClasses.HeatTransfer.Interfaces;
+within BuildSysPro.BaseClasses.HeatTransfer.Interfaces;
 partial model Element1D
   "Partial heat transfer element with two HeatPort connectors that does not store energy"
 
@@ -19,15 +19,15 @@ equation
 <p>This partial model contains the basic connectors and variables to allow heat transfer models to be created that <b>do not store energy</b>, This model defines and includes equations for the temperature drop across the element, <b>dT</b>, and the heat flow rate through the element from port_a to port_b, <b>Q_flow</b>.</p>
 <p>By extending this model, it is possible to write simple constitutive equations for many types of heat transfer components.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Initial model : <a href=\"Modelica.Thermal.HeatTransfer.Interfaces.Element1D\">Element1D</a>, Anton Haumer, Copyright © Modelica Association, Michael Tiller and DLR.<br>
 --------------------------------------------------------------</b></p>
 </html>"),

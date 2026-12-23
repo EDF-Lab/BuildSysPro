@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Utilities.Analysis;
+within BuildSysPro.Utilities.Analysis;
 model DHWQueue "Domestic hot water drawing queue"
 
   parameter Modelica.Units.SI.Time MaxDelay=7200
@@ -244,17 +244,17 @@ For each complete delayed drawing in the queue then<br>
 <li>Number of drawings processed within more than 60 minutes</li></ul></p>
 <p>Then percentage indicators <code>PercNoDelay</code>, <code>PercWithin30Min</code>, <code>PercWithin60Min</code>, <code>PercMoreThan60Min</code> are calculated from the counters above.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>The model is not able to deal with multiple drawings at the same time. When a new drawing is detected, the previous one is considered as closing.</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Benoît Charrier 09/16</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Benoît CHARRIER, EDF (2016)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

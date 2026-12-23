@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.Irradiation;
+within BuildSysPro.BoundaryConditions.Solar.Irradiation;
 block DirectAbs
   "Compute the direct solar irradiation absorbed by a glazing surface"
 extends Modelica.Blocks.Icons.Block;
@@ -10,7 +10,7 @@ parameter Integer choix=2 "Formula used" annotation(choices(
         choice=4 "Table formula",
         choice=5 "Weighting factor of cos i"));
 parameter Real AbsDir "Direct window absorptance at normal incidence";
-parameter Real table[10,2] = [0,0.441;10,0.444;20,0.438;30,0.429;40,0.418;50,0.396;60,0.348;70,0.256;80,0.122;90,0]; //exemple of table to interpolate
+parameter Real table[10,2] = [0,0.441;10,0.444;20,0.438;30,0.429;40,0.418;50,0.396;60,0.348;70,0.256;80,0.122;90,0]; //example of table to interpolate
 
   BuildSysPro.BoundaryConditions.Solar.Interfaces.SolarFluxInput FluxIncExt[3]
     "Input connector for solar irradiation 1-Diffuse, 2-Direct, 3-Cos i"
@@ -21,17 +21,17 @@ parameter Real table[10,2] = [0,0.441;10,0.444;20,0.438;30,0.429;40,0.418;50,0.3
         transformation(extent={{80,-20},{120,20}}), iconTransformation(extent={
             {100,-8},{120,12}})));
 
-// Variables internes
+// Internal variables
 protected
 Real cosi;
 Real inc=acos(min(1., cosi))*180./Modelica.Constants.pi;
 Real PondAbsDir;
-// Coefficients calculés pour la formule de Fauconnier
+// Coefficients calculated for the Fauconnier formula
 parameter Real a0 = 0.0016 - 0.0619*AbsDir - 0.0368*AbsDir^2;
 parameter Real a1 = -0.007 + 1.65*AbsDir - 0.443*AbsDir^2;
 parameter Real a2 = 0.005 - 0.5849*AbsDir + 0.4835*AbsDir^2;
 
-// Coefficients calculés pour la formule de la RT
+// Coefficients calculated for the RT formula
 parameter Real alpha30 = -8.5884e-4 + 1.0869*AbsDir - (6.1151e-2)*AbsDir^2;
 parameter Real alpha60 = -1.7566e-3 + 1.2352*AbsDir - (2.7231e-1)*AbsDir^2;
 parameter Real d1 = 6.4646*AbsDir - 11.7745*alpha30 + 9.4645*alpha60;
@@ -47,15 +47,14 @@ elseif choix ==2 then
   // RT
   PondAbsDir := if noEvent(cosi>0) then d1*cosi + d2*cosi^2 + d3*cosi^3 else 0;
 elseif choix ==3 then
- // Formule de Cardonnel
+ // Cardonnel formula
   PondAbsDir := if noEvent(cosi>0) then (if noEvent(cosi>0.8) then AbsDir else AbsDir*2.5*cosi*(1-0.625*cosi)) else 0;
 elseif choix ==4 then
  // Table formula
-  PondAbsDir :=ObsoleteModelica4.Math.tempInterpol1(
-            inc,
-            table,
-            2);
-            //Modelica.Math.Vectors.interpolate
+  PondAbsDir := Modelica.Math.Vectors.interpolate(
+            table[:,1],
+            table[:,2], inc, 1);
+
 else
   PondAbsDir := if noEvent(cosi>0) then cosi*AbsDir else 0;
 end if;
@@ -93,24 +92,24 @@ end if;
     Documentation(info="<html>
 <p><i><b> Compute the direct solar irradiation transmited through a glazing surface considering the incidence angle</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Relations from RT2000 (french building regulation), Fauconnier, Cardonnel [1983] and proportional weighting of cos i.</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>This model returns the direct irradiation according to the incident irradiation. This information is provided through the <b>FLUX</b> input connector and could be calculated by a solar preprocessing (e.g. <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar.Irradiation.FLUXsurf\"><code>FLUXSurf</code></a> model)</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model (excel sheet comparison) - Aurélie Kaemmerlen 06/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>", revisions="<html>
-<p>Aur&eacute;lie Kaemmerlen 06/2012 - Correction de la formule de Fauconnier qui &eacute;tait instable num&eacute;riquement lorsque cosi &eacute;tait proche de 0 (division par cosi) + s&eacute;curisation pour que la pond&eacute;ration soit toujours positive + changement de la formule par d&eacute;faut</p>
-<p>Aur&eacute;lie Kaemmerlen 10/2012 - Ajout d&apos;une pond&eacute;ration lin&eacute;aire en cosi</p>
-<p>Kods Grissa Nacib 12/2024 - Ajout d&apos;un nouveau chois pour prendre en compte les valeurs tabul&eacute;es</p>
+<p>Aur&eacute;lie Kaemmerlen 06/2012 - Correction of the Fauconnier formula which was numerically unstable when cosi was close to 0 (division by cosi) + securing so that the weighting is always positive + change of the default formula</p>
+<p>Aur&eacute;lie Kaemmerlen 10/2012 - Addition of a linear weighting in cosi</p>
+<p>Kods Grissa Nacib 12/2024 - Addition of a new choice to take tabulated values into account</p>
 </html>"));
 end DirectAbs;

@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.WoodBoiler.Examples;
+within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.WoodBoiler.Examples;
 model MozartWoodBoiler
 
   Modelica.Units.NonSI.Time_day day=time/24/3600;
@@ -178,22 +178,22 @@ equation
     experiment(StopTime=3.1e+007, Interval=600),
     __Dymola_experimentSetupOutput,
     Documentation(revisions="<html>
-<p>Benoît Charrier 05/2015 : Suppression des connecteurs T &amp; m_flow.</p>
+<p>Benoît Charrier 05/2015 : Deletion of T and m_flow connectors.</p>
 </html>", info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

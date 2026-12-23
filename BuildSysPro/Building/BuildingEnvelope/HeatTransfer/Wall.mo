@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.BuildingEnvelope.HeatTransfer;
+within BuildSysPro.Building.BuildingEnvelope.HeatTransfer;
 model Wall
   "Generic wall model - conventional, resistive or water-based heating wall"
 
@@ -34,6 +34,7 @@ model Wall
     annotation (Dialog(group="General properties of the wall"));
   replaceable parameter BuildSysPro.Utilities.Records.GenericWall caracParoi
     "Wall composition"
+    constrainedby BuildSysPro.Utilities.Records.GenericWall
     annotation (choicesAllMatching=true, Dialog(group="General properties of the wall"));
   parameter SI.CoefficientOfHeatTransfer hs_ext=25
     "Global or convective surface exchange coefficient on the outer face depending on the selected mode (GLOext)"
@@ -151,12 +152,12 @@ model Wall
     GLO_env=GLOext,
     GLO_ciel=GLOext) if GLOext
     annotation (Placement(transformation(extent={{-70,-70},{-50,-50}})));
-  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor Echange_a(
-    G=hs_ext*S)
-    annotation (Placement(transformation(extent={{-70,-40},{-50,-20}}, rotation=0)));
-  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor Echange_b(
-    G=hs_int*S)
-    annotation (Placement(transformation(extent={{56,-40},{76,-20}}, rotation=0)));
+  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor convection_ext(G=hs_ext*
+        S) annotation (Placement(transformation(extent={{-70,-40},{-50,-20}},
+          rotation=0)));
+  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor convection_int(G=hs_int*
+        S) annotation (Placement(transformation(extent={{56,-40},{76,-20}},
+          rotation=0)));
 
   // Conduction heat transfer through the wall
   BuildSysPro.BaseClasses.HeatTransfer.Components.HomogeneousNLayersWall ParoiNCouchesHomogenes(
@@ -255,7 +256,7 @@ end if;
       color={0,0,127},
       smooth=Smooth.None));
   connect(add.u2, FluxIncExt[1]) annotation (Line(
-      points={{-73.4,66.8},{-100,66.8},{-100,58.3333}},
+      points={{-73.4,66.8},{-100,66.8},{-100,64.6667}},
       color={0,0,127},
       smooth=Smooth.None));
   connect(add.y, AbsMurExt.u) annotation (Line(
@@ -300,23 +301,23 @@ end if;
       points={{-51,-60},{-30,-60},{-30,-30}},
       color={255,0,0},
       smooth=Smooth.None));
-  connect(Echange_a.port_b, Ts_ext) annotation (Line(
+  connect(convection_ext.port_b, Ts_ext) annotation (Line(
       points={{-51,-30},{-30,-30}},
       color={255,0,0},
       smooth=Smooth.None));
-  connect(T_ext, Echange_a.port_a) annotation (Line(
+  connect(T_ext, convection_ext.port_a) annotation (Line(
       points={{-90,-30},{-69,-30}},
       color={191,0,0},
       smooth=Smooth.None));
-  connect(Echange_b.port_b, T_int) annotation (Line(
+  connect(convection_int.port_b, T_int) annotation (Line(
       points={{75,-30},{90,-30}},
       color={255,0,0},
       smooth=Smooth.None));
-  connect(Echange_b.port_a, Ts_int) annotation (Line(
+  connect(convection_int.port_a, Ts_int) annotation (Line(
       points={{57,-30},{40,-30}},
       color={191,0,0},
       smooth=Smooth.None));
-    annotation (Dialog(enable=BoolActiveEau, tab="Heating wall Parameters", group="Layers between the outside and the heating coil integrated in the wall"),
+    annotation (Dialog(tab="Heating wall Parameters", group="Layers between the outside and the heating coil integrated in the wall"),
       Diagram(coordinateSystem(preserveAspectRatio=false,extent={{-100,-100},{
             100,100}}),        graphics={Text(
           extent={{-6,-4},{6,-16}},
@@ -382,40 +383,40 @@ end if;
 <p>Validated model - Aurélie Kaemmerlen 12/2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 </html>",
       revisions="<html>
 <p>Aurélie Kaemmerlen 02/2011 : </p>
 <ul>
-<li>Ajout du choix de considérer ou non des flux absorbés (CLO ou GLO) sur les 2 faces via 2 booléens RadInterne et RadExterne</li>
-<li>Ajout d'une liste déroulante pour le choix des matériaux via l'annotation (choicesAllMatching=true)</li>
+<li>Addition of the choice to consider or not absorbed fluxes (CLO or GLO) on the 2 faces via 2 booleans RadInterne and RadExterne</li>
+<li>Addition of a drop-down list for the choice of materials via the annotation (choicesAllMatching=true)</li>
 </ul>
 <p><br>Aurélie Kaemmerlen 05/2011 : </p>
 <ul>
-<li>paramétrage en paroi interne possible, paroi qui peut avoir un flux (GLO ou CLO) absorbé incident</li>
-<li>Modification du nom du connecteur CLOabs changé en FluxAbsInt</li>
+<li>internal wall parameterization possible, wall that can have an incident absorbed flux (GLO or CLO)</li>
+<li>Modification of the name of the CLOabs connector changed to FluxAbsInt</li>
 </ul>
-<p><br>Aurélie Kaemmerlen 10/2011 : augmentation du nombre de maille par couches par défaut (4 au lieu de 2) + Ajout des échanges avec l'environnement (Ciel et Sol)</p>
+<p><br>Aurélie Kaemmerlen 10/2011 : increase in the number of meshes per layer by default (4 instead of 2) + Addition of exchanges with the environment (Sky and Ground)</p>
 <ul>
-<li>Un nouveau booléen a été ajouté pour permettre de considérer ou non ces deux échanges</li>
-<li>L'inclinaison et l'émissivité en GLO de la paroi ont ainsi été ajoutées pour caractériser ces échanges</li>
+<li>A new boolean has been added to allow whether or not to consider these two exchanges</li>
+<li>The inclination and emissivity in GLO of the wall have thus been added to characterize these exchanges</li>
 </ul>
 <p><br>Aurélie Kaemmerlen 07/2012 :</p>
 <ul>
-<li>Iintégration des coefficients convectifs directement dans ce modèle pour faciliter l'intégration d'éléments actifs dans la paroi</li>
-<li>Hubert Blervaque 06/2012 : Intégration de l'option permettant d'en faire un plancher chauffant à eau, Modification des paramètres par défaut pour hs et hint (5.88 au lieu de 1)</li>
-<li>Vincent Magnaudeix 03/2012 (non validé) : intégration du modèle partiel de plancher chauffant électrique.</li>
-<li>Gilles Plessis 06/2012 : Insertion du record ParoiGenerique pour le paramètrage des caractéristiques de la paroi sous une forme &quot;replaceable&quot;, Protection des composants internes pour éviter le trop grand nombre de variables lors de l'exploitation des résultats de simulation.</li>
-<li>Remarque GP : Le &quot;modifier&quot; replaceable est obligatoire pour autoriser la taille variable de ParoiGenerique (Erreur dans le check d'un modèle utilisant la paroi). Il permet aussi d'envisager l'utilisation de matériaux à changement de phase dans les couches de parois.</li>
+<li>integration of convective coefficients directly in this model to facilitate the integration of active elements in the wall</li>
+<li>Hubert Blervaque 06/2012: Integration of the option allowing to make it a water heating floor, Modification of the default parameters for hs and hint (5.88 instead of 1)</li>
+<li>Vincent Magnaudeix 03/2012 (not validated): integration of the partial model of electric heating floor.</li>
+<li>Gilles Plessis 06/2012 : Insertion of the GenericWall record for the parameterization of the characteristics of the wall in a \"replaceable\" form, Protection of internal components to avoid too many variables when exploiting the simulation results.</li>
+<li>Note GP: The \"replaceable\" modifier is mandatory to allow the variable size of GenericWall (Error in the check of a model using the wall). It also allows to consider the use of phase change materials in the wall layers.</li>
 </ul>
-<p><br>Aurélie Kaemmerlen 10/2012 : Correction de l'inversion depuis la dernière version des hs_int et hs_ext</p>
-<p>Aurélie Kaemmerlen 09/2013 : Changement des hs par défaut (correspondent désormais à ceux de surfaces verticales)</p>
-<p>Aurélie Kaemmerlen 12/2013 : Modification de la valeur par défaut de l'émissivité : 0.9 (béton) au lieu de 0.6</p>
-<p>Amy Lindsay 03/2014 : changement des FluxSolInput en RealInput pour les flux absorbés extérieur et intérieur pour éviter les confusions (ces flux absorbés en GLO ou en CLO peuvent non seulement provenir du soleil, mais aussi d'autres sources radiatives ; de plus, le flux solaire est déjà absorbé via le FLUX[3])</p>
-<p>Hassan Bouia 04/2014 : au vu des changements de ParoiNCouchesHomogenes, pour décrire une ParoiNEW, il n'est plus possible d'écrire l'égalité des records caracParoi=caracParoi; il faut étendre cette définition (caracParoi(n=caracParoi.n, m=caracParoi.m, mat=caracParoi.mat, e=caracParoi.e, positionIsolant=caracParoi.positionIsolant)).</p>
+<p><br>Aurélie Kaemmerlen 10/2012 : Correction of the inversion since the last version of hs_int and hs_ext</p>
+<p>Aurélie Kaemmerlen 09/2013 : Change of the default hs (now correspond to those of vertical surfaces)</p>
+<p>Aurélie Kaemmerlen 12/2013 : Modification of the default value of emissivity: 0.9 (concrete) instead of 0.6</p>
+<p>Amy Lindsay 03/2014 : change of FluxSolInput to RealInput for external and internal absorbed fluxes to avoid confusion (these absorbed fluxes in GLO or CLO can come not only from the sun, but also from other radiative sources; moreover, the solar flux is already absorbed via FLUX[3])</p>
+<p>Hassan Bouia 04/2014 : in view of the changes in HomogeneousNLayersWall, to describe a ParoiNEW, it is no longer possible to write the equality of records caracParoi=caracParoi; this definition must be extended (caracParoi(n=caracParoi.n, m=caracParoi.m, mat=caracParoi.mat, e=caracParoi.e, positionIsolant=caracParoi.positionIsolant)).</p>
 <p>Mathias Bouquerel 07/2019 : the calculation of the wall U-value is added (takes into account the wall composition and heat transfer coefficients).</p>
 </html>"));
 end Wall;

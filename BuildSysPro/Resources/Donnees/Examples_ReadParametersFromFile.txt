@@ -1,0 +1,6 @@
+// Building data
+
+S=100
+G=3
+V=250
+Meteo=H1a.txt

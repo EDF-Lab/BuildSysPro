@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.AirFlow.HeatTransfer;
+within BuildSysPro.Building.AirFlow.HeatTransfer;
 model DoorEnthalpy "Enthalpy transfer through a door"
 
 extends BaseClasses.HeatTransfer.Interfaces.Element1D;
@@ -17,17 +17,17 @@ Documentation(info="<HTML>
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Adaptation of TF121 model from CLIM2000.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>Reference temperature : 273.15 K</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 </HTML>

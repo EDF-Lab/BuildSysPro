@@ -1,10 +1,12 @@
-﻿within BuildSysPro.BuildingStock.IndividualHousing.Mozart.MozartZones;
+within BuildSysPro.BuildingStock.IndividualHousing.Mozart.MozartZones;
 model ZoneKitchen
 
   // Choice of RT (French building regulation)
   replaceable parameter
     BuildSysPro.BuildingStock.Utilities.Records.BuildingData.IndividualHousing.BuildingDataMOZART.BuildingType
-    paraMaisonRT "French building regulation to use" annotation (
+    paraMaisonRT
+    constrainedby BuildSysPro.BuildingStock.Utilities.Records.BuildingData.IndividualHousing.BuildingDataMOZART.BuildingType
+    "French building regulation to use" annotation (
       choicesAllMatching=true, Dialog(group="Choice of RT"));
 
   // Thermal flows
@@ -53,7 +55,7 @@ parameter Real rideaux=0.85
     "Presence of curtains: = 0.85 if yes and = 1 if not"
     annotation (Dialog(tab="Windows",enable=useReduction,group="Parameters"));
 parameter Real ombrages=0.85
-    "Obstacles shading (vegetation, neighborhood): = 0.85 if yes et = 1 if not"
+    "Obstacles shading (vegetation, neighborhood): = 0.85 if yes and = 1 if not"
     annotation (Dialog(tab="Windows",enable=useReduction,group="Parameters"));
 parameter Real r1=paraMaisonRT.transmissionMenuiserieFenetres
     "Reduction factor for direct radiation if useReduction = false"
@@ -428,7 +430,7 @@ connect(fermetureVolets[1], VitrageNord.fermeture_volet) annotation (
 annotation (Placement(transformation(extent={{-12,-50},{8,-25}})),
 Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,120}}),
 graphics={
-        Bitmap(extent={{92,72},{-92,-72}}, fileName="modelica://BuildSysPro/Resources/Images/Batiments/Batiments types/Mozart/Cuisine.png",
+        Bitmap(extent={{92,72},{-92,-72}}, fileName="modelica://BuildSysPro/Resources/Images/Batiments/Batiments_types/Mozart/Cuisine.png",
           origin={-6,0},
           rotation=180),
         Ellipse(extent={{12,68},{40,40}},   lineColor={0,0,0}),
@@ -498,19 +500,19 @@ graphics={
     Documentation(info="<html>
 <p><i><b>Zone kitchen Mozart</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Parameter <code>paraMaisonRT</code> allows the user to chose a specific French building regulation for the building, so that building envelope parameters (walls, windows, ventilation...) will be automatically filled with data from the choosen record.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Alexandre Hautefeuille, Gilles Plessis, Amy Lindsay 04/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Alexandre HAUTEFEUILLE, Gilles PLESSIS, Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>", revisions="<html>

@@ -1,5 +1,0 @@
-convertClass("BuildSysPro.Systems.HVAC.Components.CharacteristicEquation","BuildSysPro.Systems.HVAC.Emission.ElectricHeater.Components.CharacteristicEquation");
-convertClass("BuildSysPro.Systems.HVAC.Components.BasedCharacteristicEquation","BuildSysPro.Systems.HVAC.Emission.ElectricHeater.Components.BasedCharacteristicEquation");
-convertClass("BuildSysPro.Systems.HVAC.Components.BasedCharacteristicEquation1","BuildSysPro.Systems.HVAC.Emission.ElectricHeater.Components.BasedCharacteristicEquation1");
-convertClass("BuildSysPro.Systems.HVAC.Components.BasedCharacteristicEquation2","BuildSysPro.Systems.HVAC.Emission.ElectricHeater.Components.BasedCharacteristicEquation2");
-convertClass("BuildSysPro.BaseClasses.Fluid.Interfaces.Fluiddipole","BuildSysPro.BaseClasses.Fluid.Interfaces.TwoPortTransport");

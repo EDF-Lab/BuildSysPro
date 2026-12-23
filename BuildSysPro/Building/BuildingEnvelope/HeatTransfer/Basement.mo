@@ -26,36 +26,38 @@ public
   Modelica.Thermal.HeatTransfer.Components.HeatCapacitor NoeudAir(
     C=1.2*720*Volume,
     der_T(fixed=true),
-    T(fixed=false, start=281.15)) annotation (Placement(transformation(
+    T(fixed=false, start=281.15)) "Air node" annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={-10,6})));
   Modelica.Thermal.HeatTransfer.Components.ThermalConductor Gplancher(G=hc_plancher*Splancher)
-    annotation (Placement(transformation(
+    "Floor thermal conductor" annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={-10,-36})));
   Modelica.Thermal.HeatTransfer.Components.ThermalConductor Glateral(G=hc_lat*Slaterale)
-    annotation (Placement(transformation(
+    "Lateral thermal conductor" annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={16,-10})));
   Modelica.Thermal.HeatTransfer.Sources.PrescribedTemperature TsolLat
+    "Lateral soil temperature"
                            annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=180,
         origin={74,-10})));
   Modelica.Thermal.HeatTransfer.Sources.PrescribedTemperature TsolPlancher
+    "Floor soil temperature"
                            annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=180,
         origin={70,-82})));
   Modelica.Thermal.HeatTransfer.Components.ThermalConductor Rvt(G=0.34*TauRVT*Volume)
-    annotation (Placement(transformation(
+    "Air renewal" annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={-44,10})));
-  Modelica.Thermal.HeatTransfer.Components.ThermalConductor PorteGarage(G=Ugarage*Sgarage) annotation (Placement(transformation(
+  Modelica.Thermal.HeatTransfer.Components.ThermalConductor PorteGarage(G=Ugarage*Sgarage) "Garage door" annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={-70,10})));
@@ -252,17 +254,17 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Model of a buried basement.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Hassan Bouia 09/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hassan BOUIA, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

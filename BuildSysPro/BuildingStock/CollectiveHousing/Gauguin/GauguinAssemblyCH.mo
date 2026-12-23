@@ -1,11 +1,14 @@
-﻿within BuildSysPro.BuildingStock.CollectiveHousing.Gauguin;
+within BuildSysPro.BuildingStock.CollectiveHousing.Gauguin;
 model GauguinAssemblyCH
   "Gauguin apartment for complete collective housing assembly"
 
 // Public parameters
-replaceable parameter
+  replaceable parameter
     BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataGAUGUIN.BuildingType
-    paraMaisonRT "French building regulation to use"   annotation(choicesAllMatching=true, Dialog(group="Overall parameters"));
+    paraMaisonRT
+    constrainedby BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataGAUGUIN.BuildingType
+    "French building regulation to use"
+    annotation (choicesAllMatching=true, Dialog(group="Overall parameters"));
 parameter Boolean GLOEXT=false
     "Integration of LW radiation (infrared) toward the environment and the sky"
     annotation(Dialog(tab="Advanced parameters"), choices(radioButtons=true));
@@ -28,42 +31,42 @@ parameter Integer PositionEtage=2 "Floor position"
 
 protected
   parameter Modelica.Units.SI.CoefficientOfHeatTransfer HE=if GLOEXT == false
-       then paraMaisonRT.Hsext else paraMaisonRT.Hsext - 5.15;
+       then paraMaisonRT.hsExtVert else paraMaisonRT.hsExtVert - 5.15;
   parameter Boolean DifDir_out=false;
   parameter Modelica.Units.SI.ThermalConductance Gpontsthermiques=if
       PositionEtage == 1 then paraMaisonRT.PontsTh_Generique + paraMaisonRT.PontsTh_Bas
        elseif PositionEtage == 2 then paraMaisonRT.PontsTh_Generique else
       paraMaisonRT.PontsTh_Generique + paraMaisonRT.PontsTh_Haut;
-  parameter Real ValeurQVconstant=paraMaisonRT.TauxRenouvAir*
+  parameter Real ValeurQVconstant=paraMaisonRT.renouvAir*
       BuildSysPro.BuildingStock.Utilities.Records.Geometry.CollectiveHousing.SettingsGauguin.VolumeGauguin
     "Default value if the air change rate is constant (m^3/h)"                         annotation (Dialog(group="Overall parameters"), enable=not QVin);
 
 // Horizontal walls
 protected
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall ParoiSousCombles(
-    caracParoi=paraMaisonRT.ParoiSousCombles,
-    hs_ext=paraMaisonRT.HsParoiSousCombles,
+    caracParoi=paraMaisonRT.PlafondImmeuble,
+    hs_ext=paraMaisonRT.hsIntHorHaut,
     Tp=Tp,
     InitType=InitType,
     ParoiInterne=false,
     RadInterne=false,
     GLOext=GLOEXT,
-    hs_int=paraMaisonRT.Hsint,
-    S=BuildSysPro.BuildingStock.Utilities.Records.Geometry.CollectiveHousing.SettingsGauguin.Surf_ParoiSousCombles)
- if PositionEtage == 3
+    hs_int=paraMaisonRT.hsIntVert,
+    S=BuildSysPro.BuildingStock.Utilities.Records.Geometry.CollectiveHousing.SettingsGauguin.Surf_PlafondHaut) if
+    PositionEtage == 3
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=-90,
         origin={10,66})));
 
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall PlancherBas(
-    caracParoi=paraMaisonRT.PlancherBas,
+    caracParoi=paraMaisonRT.PlancherImmeuble,
     ParoiInterne=true,
-    hs_ext=paraMaisonRT.HsPlancherBas,
+    hs_ext=paraMaisonRT.hsIntHorBas,
     Tp=Tp,
     InitType=InitType,
     S=BuildSysPro.BuildingStock.Utilities.Records.Geometry.CollectiveHousing.SettingsGauguin.Surf_PlancherBas,
-    hs_int=paraMaisonRT.Hsint,
+    hs_int=paraMaisonRT.hsIntVert,
     RadInterne=true) if PositionEtage == 1         annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
@@ -72,13 +75,13 @@ protected
 
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall PlancherInterm(
     ParoiInterne=true,
-    hs_ext=paraMaisonRT.HsPlancherBas,
+    hs_ext=paraMaisonRT.hsIntHorBas,
     Tp=Tp,
     InitType=InitType,
-    hs_int=paraMaisonRT.Hsint,
+    hs_int=paraMaisonRT.hsIntVert,
     RadInterne=true,
     S=BuildSysPro.BuildingStock.Utilities.Records.Geometry.CollectiveHousing.SettingsGauguin.Surf_PlancherInt,
-    caracParoi=paraMaisonRT.PlancherInterm) if PositionEtage >= 2
+    caracParoi=paraMaisonRT.PlancherMitoyen) if PositionEtage >= 2
                                                    annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
@@ -89,7 +92,7 @@ protected
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall MurNord(
     caracParoi=paraMaisonRT.MurExt,
     hs_ext=HE,
-    hs_int=paraMaisonRT.Hsint,
+    hs_int=paraMaisonRT.hsIntVert,
     Tp=Tp,
     InitType=InitType,
     GLOext=GLOEXT,
@@ -103,7 +106,7 @@ protected
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall MurOuest(
     caracParoi=paraMaisonRT.MurExt,
     hs_ext=HE,
-    hs_int=paraMaisonRT.Hsint,
+    hs_int=paraMaisonRT.hsIntVert,
     Tp=Tp,
     InitType=InitType,
     GLOext=GLOEXT,
@@ -115,8 +118,8 @@ protected
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall Porte(
     ParoiInterne=true,
     caracParoi=paraMaisonRT.Porte,
-    hs_ext=paraMaisonRT.Hsint,
-    hs_int=paraMaisonRT.Hsint,
+    hs_ext=paraMaisonRT.hsIntVert,
+    hs_int=paraMaisonRT.hsIntVert,
     Tp=Tp,
     InitType=InitType,
     GLOext=false,
@@ -125,8 +128,8 @@ protected
 
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall MurEstCage(
     ParoiInterne=true,
-    hs_ext=paraMaisonRT.Hsint,
-    hs_int=paraMaisonRT.Hsint,
+    hs_ext=paraMaisonRT.hsIntVert,
+    hs_int=paraMaisonRT.hsIntVert,
     Tp=Tp,
     InitType=InitType,
     RadInterne=false,
@@ -136,9 +139,9 @@ protected
 
   // Internal vertical walls
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall Cloisons(
-    hs_int=paraMaisonRT.Hsint,
+    hs_int=paraMaisonRT.hsIntVert,
     ParoiInterne=true,
-    hs_ext=paraMaisonRT.Hsint,
+    hs_ext=paraMaisonRT.hsIntVert,
     caracParoi=paraMaisonRT.Cloisons,
     Tp=Tp,
     S=BuildSysPro.BuildingStock.Utilities.Records.Geometry.CollectiveHousing.SettingsGauguin.Surf_Cloison)
@@ -151,8 +154,8 @@ protected
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Window VitrageNord(
     S=BuildSysPro.BuildingStock.Utilities.Records.Geometry.CollectiveHousing.SettingsGauguin.Surf_VitrageNord,
     hs_ext=HE,
-    hs_int=paraMaisonRT.Hsint,
-    k=1/(1/paraMaisonRT.UvitrageAF - 1/HE - 1/paraMaisonRT.Hsint),
+    hs_int=paraMaisonRT.hsIntVert,
+    k=1/(1/paraMaisonRT.UvitrageAF - 1/HE - 1/paraMaisonRT.hsIntVert),
     GLOext=GLOEXT,
     RadInterne=false,
     DifDirOut=false)
@@ -167,7 +170,7 @@ protected
         origin={34,42})));
   // Components for LW/SW radiations
 public
-  BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a T_sky   if GLOEXT
+  BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a T_sky if   GLOEXT
      == true annotation (Placement(transformation(extent={{-100,40},{-80,60}}),
         iconTransformation(extent={{-100,40},{-80,60}})));
 
@@ -204,9 +207,9 @@ public
 
 protected
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall PortesInt(
-    hs_int=paraMaisonRT.Hsint,
+    hs_int=paraMaisonRT.hsIntVert,
     ParoiInterne=true,
-    hs_ext=paraMaisonRT.Hsint,
+    hs_ext=paraMaisonRT.hsIntVert,
     Tp=Tp,
     S=BuildSysPro.BuildingStock.Utilities.Records.Geometry.CollectiveHousing.SettingsGauguin.Surf_PorteSeparations,
     caracParoi=paraMaisonRT.PorteInt) annotation (choicesAllMatching=
@@ -218,7 +221,7 @@ protected
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall MurSud(
     caracParoi=paraMaisonRT.MurExt,
     hs_ext=HE,
-    hs_int=paraMaisonRT.Hsint,
+    hs_int=paraMaisonRT.hsIntVert,
     Tp=Tp,
     InitType=InitType,
     GLOext=GLOEXT,
@@ -231,8 +234,8 @@ protected
         origin={-42,-2})));
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Window VitrageSud(
     hs_ext=HE,
-    hs_int=paraMaisonRT.Hsint,
-    k=1/(1/paraMaisonRT.UvitrageAF - 1/HE - 1/paraMaisonRT.Hsint),
+    hs_int=paraMaisonRT.hsIntVert,
+    k=1/(1/paraMaisonRT.UvitrageAF - 1/HE - 1/paraMaisonRT.hsIntVert),
     GLOext=GLOEXT,
     RadInterne=false,
     DifDirOut=false,
@@ -240,8 +243,8 @@ protected
     annotation (Placement(transformation(extent={{-52,-68},{-32,-48}})));
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall MurEstPalier(
     ParoiInterne=true,
-    hs_ext=paraMaisonRT.Hsint,
-    hs_int=paraMaisonRT.Hsint,
+    hs_ext=paraMaisonRT.hsIntVert,
+    hs_int=paraMaisonRT.hsIntVert,
     Tp=Tp,
     InitType=InitType,
     RadInterne=false,
@@ -251,9 +254,9 @@ protected
 
 protected
   BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall Refends(
-    hs_int=paraMaisonRT.Hsint,
+    hs_int=paraMaisonRT.hsIntVert,
     ParoiInterne=true,
-    hs_ext=paraMaisonRT.Hsint,
+    hs_ext=paraMaisonRT.hsIntVert,
     Tp=Tp,
     S=BuildSysPro.BuildingStock.Utilities.Records.Geometry.CollectiveHousing.SettingsGauguin.Surf_Refends,
     caracParoi=paraMaisonRT.Refends) annotation (choicesAllMatching=
@@ -482,7 +485,7 @@ annotation (Placement(transformation(extent={{-12,-50},{8,-25}})),
 Icon(coordinateSystem(preserveAspectRatio=false,
           extent={{-100,-100},{100,100}}), graphics={Bitmap(extent={{100,100},{
               -100,-100}},      fileName=
-              "modelica://BuildSysPro/Resources/Images/Batiments/Batiments types/Gauguin/Gauguin.png",
+              "modelica://BuildSysPro/Resources/Images/Batiments/Batiments_types/Gauguin/Gauguin.png",
           origin={0,0},
           rotation=180),
         Ellipse(
@@ -498,7 +501,8 @@ Icon(coordinateSystem(preserveAspectRatio=false,
 <p>Height under ceiling : 2.5m.</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Site of building stock library</p>
-<p>Notes H-E10-1996-02908-FR and H-E13-2014-00591-FR</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E10-1996-02908-FR_Catalogue-batiments-types.pdf\">de Montureux, C., François, C., & Lapenu, L. (1996). <i>Catalogue de logements-types</i>, H-E10-1996-02908-FR, EDF-DER.</a></p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E13-2014-00591-FR_Modelisation_d_un_batiment_collectif_type_sous_Modelica.pdf\">Gastiger, F. (2014). <i>Modélisation d'un bâtiment collectif type sous Modelica</i>, H-E13-2014-00591-FR, EDF R&D.</a></p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Wall and glazing surfaces come from <a href=\"BuildSysPro.BuildingStock.Utilities.Records.Geometry.CollectiveHousing.SettingsGauguin\"><code>SettingsGauguin</code></a> record.</p>
 <p>To change a surface value, prefer to modify it in the record rather than in the assembly.</p>
@@ -510,14 +514,14 @@ Icon(coordinateSystem(preserveAspectRatio=false,
 <li><code>beta</code> : allows to choose the orientation of the apartment, by default if beta=0, windows will be on north/south</li>
 <li><code>PositionEtage</code> : 1 if ground floor, 2 if intermediat floore, 3 if last floor. it is possible to assembly a n floor building with a numbering such as : 1 - 2 - .... - 2 - 3</li></ul>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
-<p>Validated model - Frédéric Gastiger 01/2014</p>
-<p>See note H-E13-2014-00591-FR for validation</p>
+<p>Validated model - Hasan Sayegh 01/2026</p>
+<p>See validation in <a href=\"modelica://BuildSysPro/Resources/Documentation/H-E13-2014-00591-FR_Modelisation_d_un_batiment_collectif_type_sous_Modelica.pdf\">Gastiger, F. (2014). <i>Modélisation d'un bâtiment collectif type sous Modelica</i>, H-E13-2014-00591-FR, EDF R&D.</a></p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Frédéric GASTIGER, EDF (2014)<br>
 --------------------------------------------------------------</b></p></html>"));
 end GauguinAssemblyCH;

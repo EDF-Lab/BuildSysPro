@@ -1,10 +1,10 @@
-﻿within BuildSysPro.BoundaryConditions.Weather;
+within BuildSysPro.BoundaryConditions.Weather;
 model ColdWaterTempReader "Cold water temperature reader"
 
   parameter String pth=Modelica.Utilities.Files.loadResource("modelica://BuildSysPro/Resources/Donnees/Meteos/RT2012/eau_froide_H1a.txt")
     "Path to the meteo file" annotation (Dialog(__Dymola_loadSelector(
           filter="Text files (*.txt);;Text files (*.prn);;Matlab files (*.mat)",
-          caption="Ouverture du fichier météo")));
+          caption="Opening the weather file")));
 
   BaseClasses.HeatTransfer.Interfaces.HeatPort_b T_cold
     "Cold water temperature [K]" annotation (Placement(transformation(extent=
@@ -57,7 +57,7 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This model allows you to read text file indicating the cold water temperature in the pipes.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <h4>Content of file columns</h4>
 <table cellspacing=\"0\" cellpadding=\"0\" border=\"1\"><tr>
@@ -76,11 +76,11 @@ equation
 <p>Validated model - Amy Lindsay 04/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Amy LINDSAY, EDF (2013)<br>
 --------------------------------------------------------------</b></p></html>",
         revisions="<html>
-<p>Gilles Plessis 09/2015 : Utilisation de la fonction <code>Modelica.Utilities.Files.loadResource</code> pour le chargement de fichiers, pour une meilleure compatibilité avec le standard Modelica.</p>
+<p>Gilles Plessis 09/2015 : Use of the <code>Modelica.Utilities.Files.loadResource</code> function for loading files, for better compatibility with the Modelica standard.</p>
 </html>"));
 end ColdWaterTempReader;

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 20 655 225" preserveAspectRatio="xMidYMid meet">
+  <!-- Corps principal du split mural intérieur -->
+  <path d="M 45 32 
+           Q 345 24 645 32 
+           Q 665 34 665 56 
+           L 660 140 
+           Q 655 162 625 166 
+           L 65 166 
+           Q 35 162 30 140 
+           L 25 56 
+           Q 25 34 45 32 Z" 
+        fill="#FFFFFF" stroke="#0062A8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Grille supérieure d'aspiration -->
+  <line x1="75" y1="44" x2="615" y2="44" stroke="#0062A8" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="95" y1="54" x2="595" y2="54" stroke="#334155" stroke-width="4.5" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Bandeau esthétique horizontal monoline -->
+  <path d="M 30 120 Q 345 124 660 120" fill="none" stroke="#0062A8" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Volet inférieur d'insufflation (louver) entrouvert -->
+  <path d="M 55 152 Q 345 156 635 152 L 630 165 Q 345 169 60 165 Z" fill="#FFFFFF" stroke="#0062A8" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 75 158 Q 345 162 615 158" fill="none" stroke="#78BE20" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Signature BuildSysPro : Trame de données / signal (points et tirets) -->
+  <g id="signature-trame">
+    <line x1="68" y1="90" x2="135" y2="90" stroke="#78BE20" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="150" cy="90" r="5" fill="#78BE20"/>
+    <circle cx="166" cy="90" r="5" fill="#78BE20"/>
+    <line x1="182" y1="90" x2="220" y2="90" stroke="#78BE20" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="236" cy="90" r="5" fill="#0062A8"/>
+  </g>
+
+  <!-- Écran de régulation / Afficheur digital LED -->
+  <g id="display-panel">
+    <rect x="515" y="74" width="105" height="42" rx="8" fill="#FFFFFF" stroke="#0062A8" stroke-width="6" stroke-linejoin="round"/>
+    <text x="532" y="104" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#78BE20">21°</text>
+    <circle cx="598" cy="88" r="5" fill="#78BE20"/>
+    <circle cx="598" cy="102" r="5" fill="#0062A8"/>
+  </g>
+
+  <!-- Ondes monoline de soufflage thermique vers le bas -->
+  <g id="airflow-waves">
+    <path d="M 130 178 C 120 195 135 212 125 230" fill="none" stroke="#EF4444" stroke-width="7" stroke-linecap="round" stroke-dasharray="10 8"/>
+    <path d="M 195 178 C 182 200 205 218 192 235" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round"/>
+    
+    <path d="M 275 180 C 270 203 290 216 280 235" fill="none" stroke="#78BE20" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 355 180 C 360 203 340 216 350 235" fill="none" stroke="#78BE20" stroke-width="8" stroke-linecap="round"/>
+    
+    <path d="M 435 178 C 448 200 425 218 438 235" fill="none" stroke="#0062A8" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 500 178 C 510 195 495 212 505 230" fill="none" stroke="#0062A8" stroke-width="7" stroke-linecap="round" stroke-dasharray="10 8"/>
+  </g>
+</svg>

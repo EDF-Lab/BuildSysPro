@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Production.WoodHeating.Logs;
+within BuildSysPro.Systems.HVAC.Production.WoodHeating.Logs;
 block LogStoveController
 
   Modelica.Blocks.Interfaces.RealInput m_b "Actual mass of wood in the stove"
@@ -125,17 +125,17 @@ end if;
 <p>The user can decide to use a &quot;forced going&quot; mode when he's in the house</p>
 <p>The two outputs are the time of the start phase and the combustion rate</p>
 <p><u><b>Bibliography</b></u></p>
-<p>detailled model is the note :H-E14-2011-01955-FR</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E14-2011-01955-FR_Modelisation_OSMOSYS_assemblages_residentiel.pdf\">Filfli, S. (2011). <i>Modélisation sous OSMOSYS des assemblages de solutions techniques pour le secteur résidentiel</i>, H-E14-2011-01955-FR, EDF R&D.</a></p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - EIFER 09/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

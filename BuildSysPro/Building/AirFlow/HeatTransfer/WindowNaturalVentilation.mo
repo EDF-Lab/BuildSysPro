@@ -1,11 +1,12 @@
-﻿within BuildSysPro.Building.AirFlow.HeatTransfer;
+within BuildSysPro.Building.AirFlow.HeatTransfer;
 model WindowNaturalVentilation
 
   parameter Modelica.Units.SI.Area Sfenetre=1.5 "Average surface of a window"
     annotation (Dialog(group="Windows description"));
   parameter Modelica.Units.SI.Height Hfenetre=1.25 "Average height of a window"
     annotation (Dialog(group="Windows description"));
-parameter Real NbFenetres = 1 "Number of open windows"   annotation(Dialog(group="Windows description"));
+  parameter Integer NbFenetres = 1 "Number of open windows"
+    annotation(Dialog(group="Windows description"));
 
 public
   Modelica.Blocks.Interfaces.RealInput                               T_ext
@@ -126,10 +127,10 @@ equation
 <p>Calculation of renewal air flow by windows opening based on the following equation:</p>
 <p>air_flow = 3600 x 0.5 x Swindow x (0.001 x Vwind^2 + 0.0035 x Hwindow x abs(Tint - Text) + 0.01)^(1/2)</p>
 <p><u><b>Bibliography</b></u></p>
-<p>Calculation method TH-BCE RT 2012 (french building regulation) section 7.15 Calcul des débits d'air entrant liés à l'ouverture des baies</p>
-<p>Model TF N°151 of Clim 2000. FICHE DESCRIPTIVE DU TYPE FORMEL N° 151 - Pertes liées à l'ouverture d'une fenêtre (Clim 2000)</p>
+<p>Calculation method TH-BCE RT 2012 (french building regulation) section 7.15 Calculation of incoming air flow rates related to the opening of windows</p>
+<p>Model TF N°151 of Clim 2000. FICHE DESCRIPTIVE DU TYPE FORMEL N° 151 - Losses related to the opening of a window (Clim 2000)</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>This model considers only the flow rate drives by the difference of temperature and the wind, it does not take into account pressure considerations.</p>
 <p>No consideration of wind direction.</p>
@@ -137,11 +138,11 @@ equation
 <p>Validated model compared to Clim2000 - Vincent Magnaudeix 06/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Vincent MAGNAUDEIX, EDF (2013))<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Amy Lindsay 04/2014 : transformation de la vitesse du vent en vitesse normale à la fenêtre, pour ne pas prendre en compte la même vitesse de vent sur toutes les façades</p>
+<p>Amy Lindsay 04/2014: transformation of wind speed into normal speed at the window, to not take into account the same wind speed on all facades</p>
 </html>"));
 end WindowNaturalVentilation;

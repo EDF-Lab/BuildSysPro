@@ -58,20 +58,20 @@ equation
     Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This model uses a simple equation to determine the electrical efficiency of the PV panel according to the temperature:</p>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/eta_T.png\" alt=\"eta_T=eta_STC+mu_T*(T_cell-T_STC)\"/></p>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/mu_T.png\" alt=\"mu_T\"/> is the temperature coefficient on the power (of the order of -0.5&#37;/K) and STC means Standard Testing Conditions.</p>
+<p align=\"center\">&eta;<sub>T</sub> = &eta;<sub>STC</sub> + &mu;<sub>T</sub>&middot;(<i>T</i><sub>cell</sub> - <i>T</i><sub>STC</sub>)</p>
+<p>&mu;<sub>T</sub> is the temperature coefficient on the power (of the order of -0.5&#37;/K) and STC means Standard Testing Conditions.</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Solar Engineering of Thermal processes, Duffie &amp; Beckmann, Wiley, 2006, p. 757</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Amy Lindsay 03/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Amy LINDSAY, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

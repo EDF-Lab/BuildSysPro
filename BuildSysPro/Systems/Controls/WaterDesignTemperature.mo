@@ -1,9 +1,9 @@
-﻿within BuildSysPro.Systems.Controls;
+within BuildSysPro.Systems.Controls;
 model WaterDesignTemperature
 
   parameter Boolean RegTOR = true "On/Off control ?";
   parameter Real table[:,2]=[-20, 60; -7, 52; 0, 43; 7, 37; 20, 20]
-    "Table of water design curve : exterior temperature (°C) in 1st row and system output temperature (°C) in 2nd row";
+    "Table of water design curve: exterior temperature (°C) in 1st row and system output temperature (°C) in 2nd row";
 
   parameter Modelica.Units.SI.TemperatureDifference THyst=1
     "Upper and lower tolerance compared with the setpoint"
@@ -81,22 +81,22 @@ equation
 <p>On/Off control model for a heat generator, according to the hydraulic circuit temperature.</p>
 <p>The number of points of the water design curve has to be chosen based on the need (system output water temperature depending on exterior temperature, 3 temperature points minimum).</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Hubert Blervaque, Sila Filfli 02/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Hubert BLERVAQUE, Sila FILFLI, EDF (2013)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Hubert BLERVAQUE, Sila FILFLI, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",
     revisions="<html>
-<p>Hubert Blervaque 09/2013 : Ajout d'une option permetttant d'utilier la régulation tout-ou-rien, sinon les connecteurs associés sont occultés.</p>
-<p>Benoît Charrier 05/2015 : Suppression des connecteurs T &amp; m_flow.</p>
+<p>Hubert Blervaque 09/2013: Added an option allowing the use of all-or-nothing regulation, otherwise the associated connectors are hidden.</p>
+<p>Benoît Charrier 05/2015: Removal of T &amp; m_flow.</p>
 </html>"));
 end WaterDesignTemperature;

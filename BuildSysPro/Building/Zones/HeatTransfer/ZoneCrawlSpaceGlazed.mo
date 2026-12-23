@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.Zones.HeatTransfer;
+within BuildSysPro.Building.Zones.HeatTransfer;
 model ZoneCrawlSpaceGlazed
   "Model of zone on crawl space with glazing, in pure thermal modelling"
 
@@ -227,12 +227,12 @@ equation
       thickness=0.5,
       smooth=Smooth.None));
 annotation (Documentation(info="<html>
-<p><b>Model of parallelepiped glazed zone on crawl space, in pure thermal modelling</b></p>
+<p><b>Model of parallelepiped glazed zone on crawl space, in pure thermal modeling</b></p>
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Parallelepiped single-zone building on crawl space with glazing model, to be connected to a boundary conditions model (left thermal port) and a left realOutput for solar fluxes. By default walls are oriented in the four cardinal points; the orientation modification is represented by the parameter beta. The right thermal port is connected to the inner volume (heat capacity). Floor and ceiling are subject to outside temperatures which are weighted by a coefficient b.</p>
 <p>This model inherits from <a href=\"modelica://BuildSysPro.Building.Zones.HeatTransfer.ZoneCrawlSpace\"><code>ZoneCrawlSpace</code></a> and superimposes on it glazings.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>This single zone building model is to be connected to a weather boundary conditions model on the left (outside temperature, sunlight-related data). The right thermal port is connected to the inner volume (heat capacity) and can, if desired, be connected to any model using a thermal port (internal heat gains...).</p>
 <p>The walls parameterization is done via the parameter caracParoi, however it still can be done layer by layer without creating any type of wall.</p>
@@ -248,18 +248,18 @@ annotation (Documentation(info="<html>
 <p>Validated model - Ludovic Darnaud 07/2010 </p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Ludovic DARNAUD, EDF (2010)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Ludovic DARNAUD, EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 </html>",
       revisions="<html>
-<p>Gilles Plessis 02/2011: Changement du modèle de coefficient B pour vérifier la conservation d'énergie + Ajout d'une liste déroulante pour le choix des matériaux via l'annotation annotation(choicesAllMatching=true)</p>
-<p>Aurélie Kaemmerlen 03/2011 : Remplacement des modèles de ParoiEclairee et FenetreSimple par ParoiRad et FenetreRad avec externalisation du calcul des flux solaires incidents + Modèle mis en extends du cas sans vitres (ZoneVideSanitaire)</p>
-<p>Gilles Plessis 06/2012 : </p>
+<p>Gilles Plessis 02/2011: Change of the coefficient B model to check energy conservation + Addition of a drop-down list for the choice of materials via the annotation annotation(choicesAllMatching=true)</p>
+<p>Aurélie Kaemmerlen 03/2011: Replacement of the ParoiEclairee and FenetreSimple models by ParoiRad and FenetreRad with outsourcing of the calculation of incident solar fluxes + Model extended to the case without windows (ZoneVideSanitaire)</p>
+<p>Gilles Plessis 06/2012: </p>
 <p><ul>
-<li>Intégration du changement de paramétrage des parois. Voir les révisions apportées au modèle de parois</li>
-<li>Protection de composants pour éviter le grand nombre de variables dans la fenêtre des résultats.</li>
+<li>Integration of the change in wall settings. View revisions to the wall model</li>
+<li>Component protection to avoid the large number of variables in the results window.</li>
 </ul></p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-200,
             -100},{100,100}}),

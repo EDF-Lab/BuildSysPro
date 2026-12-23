@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.Irradiation;
+within BuildSysPro.BoundaryConditions.Solar.Irradiation;
 model LightTransCoeff
   "Calculation of direct and global light transmittance throught a window"
 
@@ -145,31 +145,31 @@ end if;
             Documentation(info="<html>
 <p><i><b>Computation of direct and global light transmittance trought a window with or without shading</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>The global and diffuse light transmittance TLW, TLw_dif, TLsw and TLsw_dif should be specify according to EN 410 standard.</p>
-<p>However, it is possible to find values in the document \"Valeurs tabulées des caractéristiques des parois vitrées et des correctifs associés aux baies\" from CSTB.</p>
+<p>The global and diffuse light transmittance TLW, TLw_dif, TLsw and TLsw_dif should be specified according to EN 410 standard.</p>
+<p>However, it is possible to find values ​​in the document \"Tabulated values ​​of the characteristics of the glass walls and the fixes associated with the bays\" from CSTB.</p>
 <p>Thus, by default:</p>
 <ul>
 <li>for double glazing without sun protection: TLw=0.5, TLw_dif=0</li>
 <li>for double glazing with opaque and dark sun protection on the outside: TLsw=0, TLsw_dif=0</li>
 <li>for double glazing with non-opaque and clear sun protection on the outside: TLsw=0.09, TLsw_dif=0.03</li>
 </ul>
-<p>The output vector corresponds to the set of 4 minimum light transmittance values to compute transmitted illuminance.
+<p>The output vector corresponds to the set of 4 minimum light transmittance values ​​to compute transmitted illuminance.
 It corresponds to: Tli_sp, Tlid_sp, Tli_ap and Tlid_ap, used in direct, diffuse and reflected transmitted illuminance equations in the computation method Th-BCE 2012.</p>
 
 <p><u><b>Bibliography</b></u></p>
-<p>Règles Th-L - Caractérisation du facteur de transmission lumineuse des parois du bâtiment - CSTB March 2012.</p>
-<p>Valeurs tabulées des parois vitrées - CSTB March 2012.</p>
+<p>Th-L Rules - Characterization of the light transmission factor of building walls - CSTB March 2012.</p>
+<p>Tabulated values ​​of glazed walls - CSTB March 2012.</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>near shading must be specify ahead because then the consideration of architecture shading is done according to the type of mask.</p>
+<p>near shading must be specified ahead because then the consideration of architecture shading is done according to the type of mask.</p>
 <p><u><b>Validations</b></u></p>
-<p>Non validated model - Laura Sudries 05/2014</p>
+<p>Unvalidated model - Laura Sudries 05/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Laura SUDRIES, Vincent MAGNAUDEIX, EDF (2014)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Laura SUDRIES, Vincent MAGNAUDEIX, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>
 "), Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}}),

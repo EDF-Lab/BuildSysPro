@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.BuildingEnvelope.HeatTransfer;
+within BuildSysPro.Building.BuildingEnvelope.HeatTransfer;
 model DoubleGlazingWindow "Double glazing with as only parameters U, tau and g"
 
 //// Model parameters to fill
@@ -85,7 +85,7 @@ parameter Real rideaux=0.85
     "Presence of curtains: = 0.85 if yes and = 1 if not"
     annotation (Dialog(tab="Type of glazing",enable=useReduction,group="Parameters"));
 parameter Real ombrages=0.85
-    "Obstacles shading (vegetation, neighborhood): = 0.85 if yes et = 1 if not"
+    "Obstacles shading (vegetation, neighborhood): = 0.85 if yes and = 1 if not"
     annotation (Dialog(tab="Type of glazing",enable=useReduction,group="Parameters"));
 parameter Real r1=1 "Reduction factor for the direct if useReduction = false"
     annotation (Dialog(tab="Type of glazing",enable=not useReduction,group="Reduction factors if useReduction = false"));
@@ -101,7 +101,7 @@ parameter Boolean DifDirOut=false
 parameter Boolean GLOext=false
     "Consideration of LW radiation toward the environment and the sky" annotation(Dialog(tab="Advanced parameters",compact=true),choices(choice=true "yes", choice=false "no", radioButtons=true));
 
-  BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Window fenetreRad(
+replaceable BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Window fenetreRad(
     S=S,
     k=k,
     hs_ext=hs_ext,
@@ -206,7 +206,7 @@ public
   parameter Real e=0.35
     "Thickness of the vertical wall in which the glazing is integrated" annotation(Dialog(enable=useEclairement,group="Illumination parameters"));
   parameter Real azimut=0
-    "Surface azimut (orientation compared to the south) - S=0°, E=-90°, W=90°, N=180°"    annotation(Dialog(enable=useEclairement,group="Illumination parameters"));
+    "Azimuth surface (orientation compared to the south) - S=0°, E=-90°, W=90°, N=180°"    annotation(Dialog(enable=useEclairement,group="Illumination parameters"));
   parameter Boolean MasqueProche=false
     "True if mask model used upstream, false if not" annotation(Dialog(enable=useEclairement,group="Illumination parameters"));
   parameter Boolean Protection=false
@@ -317,9 +317,9 @@ equation
           thickness=1)}),             Diagram(coordinateSystem(
           preserveAspectRatio=false, extent={{-100,-100},{100,100}})),
     Documentation(info="<html>
-<p>Double glazing model based on the <a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Window\"><code>Window</code></a> model but with simplified settings including the characterization of glazing properties according to the three following parameters:</p>
+<p>Double glazing model based on the <a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Window\"><code>window</code></a> model but with simplified settings including the characterization of glazing properties according to the three following parameters:</p>
 <ul>
-<li><i>U</i> (thermal conductivity of the glazing)</li>
+<li><i>u</i> (thermal conductivity of the glazing)</li>
 <li><img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-tau0.png\" alt=\"tau_0\"/> (energy transmission of solar energy)</li>
 <li><i>g</i> (solar factor)</li>
 </ul>
@@ -336,7 +336,7 @@ equation
 <li>If the shutter is not completely closed (Coeff_Fermeture &lt;95&#37;), unchanged thermal resistance</li>
 <li>If the shutter is fully closed, increased thermal resistance of an additional thermal resistance, evaluated at 0.2 m&sup2;K / W (PVC thickness of 12 mm approx.)</li>
 </ul>
-<p>When the window is open, there is \"broke\" of the conductance through the glass, and instead of that a debit of air renewal by natural ventilation is computed (refer to <a href=\"modelica://BuildSysPro.Building.AirFlow.HeatTransfer.WindowNaturalVentilation\"><code>WindowNaturalVentilation</code></a>). </p>
+<p>When the window is open, there is \"broke\" of the conductance through the glass, and instead of that a flow of air renewal by natural ventilation is computed (refer to <a href=\"modelica://BuildSysPro.Building.AirFlow.HeatTransfer.WindowNaturalVentilation\"><code>WindowNaturalVentilation</code></a>). </p>
 <p>Reduction coefficients of direct and diffuse fluxes may also be considered (if <code>useReduction=True</code>), based on:</p>
 <ul>
 <li>Type of window / French window (the &#37; of frame is deduced from that)</li>
@@ -347,19 +347,19 @@ equation
 </ul>
 <p>In addition, it is assumed that:</p>
 <ul>
-<li>The glazing coefficient <code>U</code> is given by the manufacturer for <code>heEN673</code> = 25 W / m&sup2;K and <code>hi</code> = 7.7 W / m&sup2;K (standard EN673)</li>
-<li>The absorption and transmission coefficients are calculated for <code>heEN410</code> = 23 W/m&sup2;.K et <code>hi</code> = 7,7 W/m&sup2;.K (standard EN673)</li>
-<li>Outer glass properties are considered to be identical to inner glass ones (<img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-alpha.png\" alt=\"alpha\"/>, <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-tau.png\" alt=\"tau\"/> et <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-o2Vygno2.png\" alt=\"rho\"/>)</li>
+<li>The glazing coefficient <code>U</code> is given by the manufacturer for <code>heEN673</code> = 25 W / m&sup2;K and <code>hi</code> = 7.7 W / m&sup2;K (EN673 standard)</li>
+<li>The absorption and transmission coefficients are calculated for <code>heEN410</code> = 23 W/m&sup2;.K and <code>hi</code> = 7.7 W/m&sup2;.K (EN673 standard)</li>
+<li>Outer glass properties are considered to be identical to inner glass ones (<img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-alpha.png\" alt=\"alpha\"/>, <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-tau.png\" alt=\"tau\"/> And <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-o2Vygno2.png\" alt=\"rho\"/>)</li>
 <li>The glass absorption and reflection coefficients are considered independent of the direction</li>
 <li>The coefficients for the diffuse radiation are derived from Cadiergues formulas</li>
 <li>The glazing direct transmissivity is calculated based on the angle of incidence according to the French building regulation (RT) formulas</li>
 </ul>
 <p>The Window model needs to know the surface transmission coefficient <code>k</code> of the glazing and coefficients of transmission and direct and diffuse absorption (<code>TRDIR</code>, <code>TrDif</code>, <code>AbsDir</code> and <code>AbsDif</code>).</p>
-<p><i>k</i> is defined directly depending on <code>U</code> according to the standard EN673: <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-FvfBsv4U.png\" alt=\"1/k = 1/U - 1/he - 1/hi\"/> where <code>he</code> = 25 and <code>hi</code> = 7.7 W/m&sup2;.K </p>
+<p><i>k</i> is defined directly depending on <code>u</code> according to the standard EN673: <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-FvfBsv4U.png\" alt=\"1/k = 1/U - 1/he - 1/hi\"/> where <code>Hey</code> = 25 years <code>hi</code> = 7.7 W/m&sup2;.K </p>
 <p>Then, knowing that <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-D2vKnZ8U.png\" alt=\"g=tau_0+q_i\"/>, where <code>qi</code> is the factor of thermal retransmission towards the inside of the glazing.</p>
-<p>And that <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-8MhqSdry.png\" alt=\"q_i=(2*alpha/he+alpha/k)/(1/he+1/hi+1/k)\"/> where <code>he</code> = 23 and <code>hi</code> =7.7 W/m&sup2;.K (standard EN410). The direct absorption coefficient of the solar energy outside of the glass is considered identical to the one inside.</p>
+<p>And that <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-8MhqSdry.png\" alt=\"q_i=(2*alpha/he+alpha/k)/(1/he+1/hi+1/k)\"/> where <code>Hey</code> = 23 years <code>hi</code> =7.7 W/m&sup2;.K (EN410 standard). The direct absorption coefficient of the solar energy outside of the glass is considered identical to the one inside.</p>
 <p>The glass absorption coefficient <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-alpha.png\" alt=\"alpha\"/> is: <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-nP3B5gfM.png\" alt=\"alpha=q_i*(1/he+1/hi+1/k)/(2/he+1/k)\"/> </p>
-<p>Coefficients of absorption and transmission by double glazing (<img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-alpha0.png\" alt=\"alpha_0\"/> et <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-tau0.png\" alt=\"tau_0\"/>) of the direct radiation at normal incidence are then determined considering the laws of reflection and transmission in a double glazing with <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-alpha.png\" alt=\"alpha\"/>, <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-tau.png\" alt=\"tau\"/> and <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-o2Vygno2.png\" alt=\"rho\"/> glass properties</p>
+<p>Coefficients of absorption and transmission by double glazing (<img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-alpha0.png\" alt=\"alpha_0\"/> And <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-tau0.png\" alt=\"tau_0\"/>) of the direct radiation at normal incidence are then determined considering the laws of reflection and transmission in a double glazing with <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-alpha.png\" alt=\"alpha\"/>, <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-tau.png\" alt=\"tau\"/> and <img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-o2Vygno2.png\" alt=\"rho\"/> glass properties</p>
 <p><img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-m3qW2Cwk.png\" alt=\"tau_0=tau^2/(1-rho^2)\"/></p>
 <p><img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-STEihD6L.png\"/></p>
 <p><img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-QsKZWFtl.png\"/></p>
@@ -372,20 +372,20 @@ equation
 <p>Then Cadiergues relations are used for the diffuse radiation</p>
 <p><img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-RUGaOnGV.png\"/></p>
 <p><img src=\"modelica://BuildSysPro/Resources/Images/equations/equationsDVitrage/equation-2SHxA04v.png\"/></p>
-<p>Concerning the calculation of natural lighting, global and diffuse light transmission factors that must be filled correspond to <code>TLW</code>, <code>TLw_dif</code>, <code>TLsw</code> and <code>TLsw_dif</code> which are calculated precisely in the EN 410 standard. However, it is possible to find tabulated values in the document <i>Valeurs tabulées des caractéristiques des parois vitrées et des correctifs associés aux baies (Tabulated values of glass walls features and patches associated with windows)</i> from CSTB. Thus, by default:</p>
+<p>Concerning the calculation of natural lighting, global and diffuse light transmission factors that must be filled corresponds to <code>TLW</code>, <code>TLw_dif</code>, <code>TLsw</code> and <code>TLsw_dif</code> which are calculated precisely in the EN 410 standard. However, it is possible to find tabulated values ​​in the document <i>Tabulated values ​​of glass walls features and patches associated with windows</i> from CSTB. Thus, by default:</p>
 <ul>
 <li>For double glazing without sunscreen: <code>TLW</code> = 0.5, <code>TLW dif</code> = 0</li>
 <li>For double glazing with opaque and dark sunscreen on the outside: <code>TLsw</code> = 0, <code>TLsw_dif</code> = 0</li>
 <li>For double glazing with non-opaque and clear sunscreen on the outside: <code>TLsw</code> = 0.09, <code>TLsw_dif</code> = 0.03</li>
 </ul>
-<p><u><b>Bibliography</b></u> </p>
-<p>Normes EN410 et EN673</p>
-<p>R. Cadiergues, 1978, <i>L'absorption du rayonnement par les vitrages et son calcul</i>. 1-Les vitrages non réfléchissants, Promoclim E, Etudes Thermique et Aérauliques, Tome 9 E, n°1</p>
-<p>R. Cadiergues, 1978, <i>Un mode simple de calcul des flux à travers les vitrages</i>. 1-Les vitrages non traités, Promoclim E, Etudes Thermique et Aérauliques, Tome 9 E, n°1</p>
-<p>Eclairement naturel : Règles Th-L - Caractérisation du facteur de transmission lumineuse des parois du bâtiment - CSTB Mars 2012, Valeurs tabulées des parois vitrées - CSTB Mars 2012</p>
+<p><u><b>Bibliography</b></u></p>
+<p>EN410 and EN673 standards</p>
+<p>R. Cadiergues, 1978, <i>Absorption of radiation by glazing and its calculation</i>. 1-Non-reflective glazing, Promoclim E, Thermal and Aeraulic Studies, Volume 9 E, n°1</p>
+<p>R. Cadiergues, 1978, <i>A simple way to calculate flows through glazing</i>. 1-Untreated glazing, Promoclim E, Thermal and Aeraulic Studies, Volume 9 E, n°1</p>
+<p>Natural lighting: Th-L rules - Characterization of the light transmission factor of building walls - CSTB March 2012, Tabulated values ​​of glass walls - CSTB March 2012</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>The thermal ports <code>T_ext</code> and <code>T_int</code> must be connected to temperature nodes (connect <code>T_ext</code> to <code>T_dry</code> of <a href=\"modelica://BuildSysPro.BoundaryConditions.Weather.Meteofile\"><code>Meteofile</code></a>).</p>
-<p>The external incident flows <code>FLUX</code> can come from the <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar\"><code>BoundaryConditions.Solar</code></a> models which are the link between walls and weather readers.</p>
+<p>The external incident flows <code>FLOW</code> can come from the <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar\"><code>BoundaryConditions.Solar</code></a> models which are the link between walls and weather readers.</p>
 <p>The internal incident flows <code>FluxAbsInt</code> can come from occupants, heating systems but also from the redistribution of solar flux within a room (models from <a href=\"modelica://BuildSysPro.BoundaryConditions.Radiation\"><code>BoundaryConditions.Radiation</code></a>).</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>The following precautions should be considered:</p>
@@ -399,27 +399,27 @@ equation
 <p>Validated model - Aurélie Kaemmerlen 05/2011 </p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Aurélie KAEMMERLEN, EDF (2011)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Aurélie KAEMMERLEN, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Gilles Plessis 06/2011 :</p>
+<p>Gilles Plessis 06/2011:</p>
 <ul>
-<li>Introduction coefficient normatif EN 410 et 673 pour he (respectivement 23 et 25 W/m&sup2;/K) et hi à 7.7W/m&sup2;/K</li>
-<li>k (conductance thermique du vitrage) est alors déterminé par he et hi de EN 673 au lieu de hs_ext et hs_int qui sont utilisées dans les calculs thermiques </li>
+<li>Introduction normative coefficient EN 410 and 673 for he (respectively 23 and 25 W/m&sup2;/K) and hi at 7.7W/m&sup2;/K</li>
+<li>k (thermal conductance of the glazing) is then determined by he and hi of EN 673 instead of hs_ext and hs_int which are used in thermal calculations </li>
 </ul>
-<p>Aurélie Kaemmerlen 10/2011 : Ajout des échanges avec l'environnement (ciel et sol) </p>
+<p>Aurélie Kaemmerlen 10/2011: Addition of exchanges with the environment (sky and ground) </p>
 <ul>
-<li>Un nouveau booléen a été ajouté pour permettre de considérer ou non ces deux échanges</li>
-<li>L'inclinaison et l'émissivité en GLO du vitrage ont ainsi été ajoutées pour caractériser ces échanges</li>
-<li>La transmittivité directe est calculée par la formule de la RT</li>
+<li>A new boolean has been added to allow these two exchanges to be considered or not</li>
+<li>The inclination and emissivity in GLO of the glazing were thus added to characterize these exchanges</li>
+<li>Direct transmittivity is calculated by the RT formula</li>
 </ul>
-<p><br>Amy Lindsay 03/2014 : - ajout de la possibilité de commander un volet (fermeture_volet qui varie entre 0 et 1 - 1 quand le volet est fermé, 0 quand le volet est ouvert), avec la résistance thermique supplémentaire que cela engendre.</p>
-<p>- ajout de la possibilité d'ouvrir la fenêtre (true quand la fenêtre est ouverte, false quand elle est fermée) avec le débit de ventilation naturelle que cela engendre</p>
-<p>- ajout des coefficients de réduction des flux diffus/direct en fonction du type de fenêtre / porte fenêtre, de la présence de voilages, rideaux etc. issus des stages de Raphaelle Mrejen (2012) et Alexandre Hautefeuille (2013)</p>
-<p>- changement des FluxSolInput en RealInput pour les flux absorbés intérieur pour éviter les confusions (ces flux absorbés en GLO ou en CLO peuvent non seulement provenir du soleil, mais aussi d'autres sources radiative)</p>
-<p>Laura Sudries, Vincent Magnaudeix 05/2015 : Prise en compte des flux lumineux incidents sur la baie pour calculer les flux lumineux transmis à travers la baie considérée (direct, diffus, réfléchi par le sol) et l'éclairement total incident sur la baie. Equations issues de la RT2012.</p>
-<p>Gilles Plessis 07/2015 : Homogénéisation des paramètres avec ceux du modèle <code>Window</code>.</p>
+<p><br>Amy Lindsay 03/2014: - addition of the possibility of controlling a shutter (closure_shutter which varies between 0 and 1 - 1 when the shutter is closed, 0 when the shutter is open), with the additional thermal resistance that this generates.</p>
+<p>- addition of the possibility of opening the window (true when the window is open, false when it is closed) with the natural ventilation flow that this generates</p>
+<p>- addition of diffuse/direct flow reduction coefficients depending on the type of window/window door, the presence of net curtains, curtains, etc. from the workshops of Raphaelle Mrejen (2012) and Alexandre Hautefeuille (2013)</p>
+<p>- change of FluxSolInput to RealInput for internal absorbed fluxes to avoid confusion (these fluxes absorbed in GLO or CLO can not only come from the sun, but also from other radiative sources)</p>
+<p>Laura Sudries, Vincent Magnaudeix 05/2015: Taking into account the light fluxes incident on the bay to calculate the light fluxes transmitted through the bay considered (direct, diffuse, reflected by the ground) and the total illuminance incident on the bay. Equations from RT2012.</p>
+<p>Gilles Plessis 07/2015: Homogenization of parameters with those of the model <code>window</code>.</p>
 </html>"));
 end DoubleGlazingWindow;

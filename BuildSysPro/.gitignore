@@ -1,0 +1,121 @@
+# ============================
+# Modelica (Dymola & OpenModelica)
+# ============================
+
+# --- Sources à garder (rappel)
+# .mo, .mos, package.mo, Resources/* nécessaires
+# Ne PAS ignorer ces fichiers (ils sont volontairement absents de cette liste)
+
+# --- Dymola : artefacts de traduction/simulation
+*.mof
+dymosim
+dymosim.exe
+dsin.txt
+dslog.txt
+dsfinal.txt
+buildlog.txt
+status
+failure.log
+request.in
+*.mat
+*.plt
+*.res
+*.bak-mo
+
+# --- OpenModelica : artefacts de traduction/simulation
+# Executables et codes générés
+*.c
+*.cpp
+*.h
+*.o
+*.obj
+*.exe
+*.bat
+*.makefile
+Makefile
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+build/
+omc.cache/
+*.json
+# exclude .json files except those in .test folder (needed for CI)
+!/.test/*.json 
+*_init.xml
+*_final.xml
+*_log.txt
+*_res.mat
+
+# --- FMU & co (binaires volumineux)
+*.fmu
+*.zip
+# Bibliothèques natives
+*.dll
+*.so
+*.dylib
+*.lib
+*.a
+
+# --- Ressources générées / temporaires
+*.bak
+*.tmp
+*.temp
+*.lock
+*.out
+*.log
+*.cache
+
+# --- Outils/IDE
+# VS Code
+.vscode/
+# JetBrains
+.idea/
+*.iml
+# Eclipse
+.project
+.classpath
+.settings/
+# uv
+pyproject.toml
+.python-version
+# OMEdit (si des caches locaux apparaissent)
+OMEdit/WorkspaceCache/
+
+# --- OS spécifiques
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Python / notebooks (si utilisés pour post-traitement)
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+*.ipynb
+
+# --- Divers
+# Archives et temporaires
+*.tar
+*.gz
+*.xz
+*.7z
+*.rar
+
+# --- Dossiers de résultats/simulations (si tu en utilises)
+results/
+logs/
+tmp/
+my_python
+
+# --- AI
+.aiexclude
+.geminiignore
+.codegraph/
+GEMINI.md
+.gemini

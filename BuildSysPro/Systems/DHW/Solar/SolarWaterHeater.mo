@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.DHW.Solar;
+within BuildSysPro.Systems.DHW.Solar;
 model SolarWaterHeater
   "Individual solar hot water heater model derived from the combination of a solar thermal panel and a thermodynamic tank"
 
@@ -25,7 +25,7 @@ model SolarWaterHeater
   parameter Modelica.Units.NonSI.Angle_deg Inclinaison=30
     "Surface tilt of the relative to the horizontal - toward the ground=180°, toward the sky=0°, vertical=90°"
     annotation (Dialog(group="Sensor parameters"));
-  parameter Real Albedo=0.2 "Albedo of environnement" annotation (Dialog(group="Sensor parameters"));
+  parameter Real Albedo=0.2 "Albedo of environment" annotation (Dialog(group="Sensor parameters"));
   parameter Modelica.Units.SI.Area Surface=4 "Solar sensor surface"
     annotation (Dialog(group="Sensor parameters"));
   parameter Real FacteurOptique=0.65
@@ -223,9 +223,9 @@ equation
 <p>Called ISWH for individual solar hot water heater, this domestic hot water production system combines a solar sensor and a domestic hot water tank with an electric back-up.</p>
 <p>It combines a solar sensor model and a domestic hot water model. Heat recovered by the plane sensor is transferred to the hot water tank.The hot water tank can be placed in a room heated or not. Refer to the sensor and the tank models for more information on their specificities.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>This is a simplified model that does not take into account the heat transfer fluid, thus neither the sensor inertia nor the consumption of fluid circulation auxiliary are not taken into account.</p>
 <p>Take care to respect the units of inputs such as the drawing scenario rate in kg / h.</p>
@@ -233,13 +233,13 @@ equation
 <p>Validated model - Hubert Blervaque 06/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hubert BLERVAQUE, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",
 revisions="<html>
-<p>Hubert Blervaque 06/2012 : Modification de la sortie réelle <code>T_int</code> en un port thermique correspondant à la zone dans laquelle est située le ballon ECS et à laquelle les pertes du ballon sont appliquées.</p>
+<p>Hubert Blervaque 06/2012 : Modification of the real output <code>T_int</code> into a thermal port corresponding to the zone in which the DHW tank is located and to which the tank losses are applied.</p>
 <p>Benoît Charrier 01/2018 : Added <code>T_out</code> (output water temperature). Added choice between prescribed or fixed for the cold water temperature.</p>
 </html>"));
 end SolarWaterHeater;

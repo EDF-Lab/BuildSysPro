@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.SolarMasks;
+within BuildSysPro.BoundaryConditions.Solar.SolarMasks;
 function HorizontalMask
   "Calculation of the sunny area for an horizontal shading device"
 
@@ -160,7 +160,7 @@ elseif Cas == 7 then
   A0 := (T-Ha)*Lf-((M-b)^2)*T*0.5/M;
 elseif Cas == 8 then
   A0 := Hf*Lf-0.5*(T/M)*(M*(Ha+Hf)/T-b)^2;
-else //Cas 9
+else //Case 9
   A0 := Lf*((b+0.5*Lf)*T/M-Ha);
 end if;
 
@@ -170,22 +170,22 @@ Asol := Hf*Lf - A0;
 <p><i><b>Function inspired by calculation of overhang effects described in ISO 13791 standard</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
 Horizontal shading devices (near mask) are considered. See diagram below:
-<p><img src=\"modelica://BuildSysPro/Resources/Images/MasqueHorizontal.bmp\"/></p>
+<p><img src=\"modelica://BuildSysPro/Resources/Images/MasqueHorizontal.png\"/></p>
 <p><u><b>Bibliography</b></u></p>
 <p>ISO 13791 standard</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>This function should only be called for an absolute value of Phi strictly lower than 90°, corresponding to the sun that reaches the window plane (abs(azimut-AzimutSoleil) &lsaquo; 90).</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model (according the standard ISO13791-2004) - Aurélie Kaemmerlen 05/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Aurélie Kaemmerlen 10/2011 : correction du modèle - Nouveau chemin de calcul suite à la détection d'erreurs détectées </p>
+<p>Aurélie Kaemmerlen 10/2011: model correction - New calculation path following the detection of errors</p>
 </html>"));
 end HorizontalMask;

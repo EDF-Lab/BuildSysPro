@@ -1,0 +1,8 @@
+#1											
+double data(6,3) #Variable number of lines. Columns refer to temperature reduction: Time (s), Duration (s), Temperature (K)
+3600	0	293											
+7200	3600	293
+15500	5400	295
+36000	3600	287
+78000	10000	292
+95000	2000	293

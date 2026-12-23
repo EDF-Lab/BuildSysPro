@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.Controls;
+within BuildSysPro.Systems.Controls;
 model PBandHysteresisSingleMode
 
   Modelica.Blocks.Interfaces.RealInput X
@@ -147,18 +147,18 @@ algorithm
 <li>If X belongs to [X_ref-Range; X_ref+Range], proportional regulation or epsilon = 0 according to the entry point in the proportional band.</li>
 </ol>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>The width of proportional band (Range) must be defined, as well as minimum and maximum values of epsilon, which will determine the slope of the proportional law.</p>
+<p>The width of proportional band (Range) must be defined, as well as minimum and maximum values ​​of epsilon, which will determine the slope of the proportional law.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Frédéric Gastiger, Sila Filfli 2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Frédéric GASTIGER, Sila FILFLI, EDF (2013)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Frédéric GASTIGER, Sila FILFLI, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>"));
 end PBandHysteresisSingleMode;

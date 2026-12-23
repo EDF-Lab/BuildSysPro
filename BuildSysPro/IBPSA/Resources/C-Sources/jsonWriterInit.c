@@ -5,6 +5,8 @@
  * Filip Jorissen, KU Leuven
  */
 
+#include <stdlib.h>
+#include <string.h>
 #include "fileWriterStructure.c"
 #include "ModelicaUtilities.h"
 

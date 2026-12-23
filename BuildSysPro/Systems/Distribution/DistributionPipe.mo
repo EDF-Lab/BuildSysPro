@@ -85,21 +85,21 @@ end if;
 <p>- if pipe characteristics are known, the calculation allows to construct the distribution system connecting radiators and pipe elements</p>
 <p>- if not, heat losses can be estimated according to the boiler power</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Hubert Blervaque, Sila Filfli 06/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hubert BLERVAQUE, Sila FILFLI, EDF (2011)<br>
 --------------------------------------------------------------</b></p></html>",
     revisions="<html>
-<p>Hubert Blervaque - Juin 2012 : MAJ de la documentation BuildSysPro</p>
+<p>Hubert Blervaque - June 2012 : Update of the BuildSysPro documentation</p>
 </html>"), Diagram(graphics),
     Icon(graphics={
         Rectangle(

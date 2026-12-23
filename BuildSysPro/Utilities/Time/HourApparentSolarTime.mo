@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Utilities.Time;
+within BuildSysPro.Utilities.Time;
 function HourApparentSolarTime "True Solar Time between 0 and 24"
 
   input Modelica.Units.NonSI.Time_hour h0 "Universal Time (in hours) at t=0";
@@ -23,17 +23,17 @@ algorithm
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Calculates the time of the day in Real Solar Time (RST)</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated function</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF<br>
 --------------------------------------------------------------</b></p>
 </html>",

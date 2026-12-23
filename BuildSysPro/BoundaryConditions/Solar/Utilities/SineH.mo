@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.Utilities;
+within BuildSysPro.BoundaryConditions.Solar.Utilities;
 function SineH "Sine of the solar elevation angle"
   input Real t0=0 "Time in seconds at t=0";
   input Modelica.Units.SI.Time t "Universal time in seconds";
@@ -27,26 +27,25 @@ algorithm
 </ol>
 <p>Where:</p>
 <ul>
-<li>phi: latitude converted in radians</li>
+<li>phi: latitude converted into radians</li>
 <li>delta: sun declination in radians </li>
-<li>HA : hour angle in radians</li>
+<li>HA: hour angle in radians</li>
 </ul>
 <p><u><b>Bibliography</b></u></p>
-<p>H. BOUIA, \"Amélioration du temps de calcul dans BuildSysPro par traitements numériques optimisés de la conduction et des calculs solaires\", Note H-E14-2013-00715-FR, 03/2013. </p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
-<p>Validated function  - Hassan BOUIA 03/2013</p>
+<p>Validated function - Hassan BOUIA 03/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Hassan BOUIA, EDF (2013)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Hassan BOUIA, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Hassan Bouia 03/2013 : Simplification de l'écriture et adaptation au nouveau modèle MeteoFile</p>
-<p>Benoît Charrier 01/2017 : Renommage de la sortie <code>sinh</code> en <code>sin_h</code> pour éviter toute confusion avec la fonction sinus hyperbolique de Modelica ayant le même nom</p>
+<p>Hassan Bouia 03/2013: Simplification of writing and adaptation to the new MeteoFile model</p>
+<p>Benoît Charrier 01/2017: Renaming of the output <code>sinh</code> to <code>sin_h</code> to avoid any confusion with the Modelica hyperbolic sine function having the same name</p>
 </html>"));
 end SineH;

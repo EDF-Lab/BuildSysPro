@@ -52,7 +52,7 @@ parameter Real HumiUsageSpe=0
     "[kg/h/unite2] Moisture production out of occupancy and lighting, per unit" annotation(Dialog(tab="Others",group="Specific uses"));
 
 parameter BuildSysPro.Utilities.Types.FileNameIn pth=Modelica.Utilities.Files.loadResource("modelica://BuildSysPro/Resources/Donnees/Scenarios/ScenarioRT2012.txt")
-    "Chemin d'acces au fichier des scénarios (contient les 2 tables voir Scenarios.StepFunctionMat)";
+    "Access path to the scenario file (contains the 2 tables, see Scenarios.StepFunctionMat)";
 
 //Output connectors related to control
 Modelica.Blocks.Interfaces.RealOutput Presence "Presence 1 / Absence 0"
@@ -86,23 +86,23 @@ Modelica.Blocks.Interfaces.RealOutput DebitECS
     "Hot water volume flow rate at 40°C [L/h]"
   annotation (Placement(transformation(extent={{82,-108},{118,-72}},
         rotation=0), iconTransformation(extent={{80,150},{100,170}})));
-Modelica.Blocks.Interfaces.RealOutput ConsoECS
+        Modelica.Blocks.Interfaces.RealOutput ConsoECS(start=0., fixed=true)
     "Hot water consumption at 40°C [L]"
   annotation (Placement(transformation(extent={{82,-138},{118,-102}},
         rotation=0), iconTransformation(extent={{80,110},{100,130}})));
 
 // Output connectors associated to various loads
-  BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a ApportsThOccupants
- if UtilApportThOcc "Heat gains from occupancy [W]"
+  BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a ApportsThOccupants if
+    UtilApportThOcc "Heat gains from occupancy [W]"
     annotation (Placement(transformation(extent={{-80,180},{-60,200}})));
 
-  BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a ApportsThUsageSpe
- if UtilApportThUsageSpe
+  BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a ApportsThUsageSpe if
+    UtilApportThUsageSpe
     "Heat gains from specific uses [W] (out of occupancy and lihghting)"
     annotation (Placement(transformation(extent={{-10,180},{10,200}})));
 
-  BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a ApportsThEclairage
- if UtilApportThEclairage "Heat gains from lighting [W]"
+  BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a ApportsThEclairage if
+    UtilApportThEclairage "Heat gains from lighting [W]"
     annotation (Placement(transformation(extent={{60,180},{80,200}})));
 
 Modelica.Blocks.Interfaces.RealOutput ApportsHuOccupants
@@ -125,18 +125,18 @@ Modelica.Blocks.Interfaces.RealOutput ApportHuUsageSpe
 //Data table
 // Inner components
 protected
-  BuildSysPro.BaseClasses.HeatTransfer.Sources.PrescribedHeatFlow prescribedHeatFlow
- if UtilApportThOcc annotation (Placement(transformation(
+  BuildSysPro.BaseClasses.HeatTransfer.Sources.PrescribedHeatFlow prescribedHeatFlow if
+    UtilApportThOcc annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={-70,160})));
-  BuildSysPro.BaseClasses.HeatTransfer.Sources.PrescribedHeatFlow prescribedHeatFlow1
- if UtilApportThUsageSpe annotation (Placement(transformation(
+  BuildSysPro.BaseClasses.HeatTransfer.Sources.PrescribedHeatFlow prescribedHeatFlow1 if
+    UtilApportThUsageSpe annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={0,166})));
-  BuildSysPro.BaseClasses.HeatTransfer.Sources.PrescribedHeatFlow prescribedHeatFlow2
- if UtilApportThEclairage annotation (Placement(transformation(
+  BuildSysPro.BaseClasses.HeatTransfer.Sources.PrescribedHeatFlow prescribedHeatFlow2 if
+    UtilApportThEclairage annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={68,156})));
@@ -541,54 +541,54 @@ Regulation 2012"),
 <p>To fix the problem change the value of concerned booleans.</p>
 <p>Right ports of the model correspond to &quot;controls&quot;. They can be connected to models such as ventilation, hot water, lighting, heating and cooling or comfort analysis.</p>
 <p><u><span style=\"color: #ff0000;\">Note:</span></u> In the RT2012 regulation, the environmental data are given in solar time whereas the data related to occupancy are in local time.
-To account for this time difference (switch between winter and summer time), the user should choose a specific scenario file (for example <code>ScenarioRT2012_timechange</code>)</p>
+To account for this time difference (switch between winter and summer time), the user should choose a specific scenario file (for example <a href=\"modelica://BuildSysPro/Resources/Donnees/Scenarios/ScenarioRT2012_timechange.txt\">ScenarioRT2012_timechange.txt</a>)</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model but based on RT 2012 provisional scenarios - Gilles Plessis 02/2011 </p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF 2010 - 2015<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2010 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",
       revisions="<html>
-<p>Gilles Plessis Février 2011: Le modèle devra être mis à jour notamment au niveau des valeurs de:</p>
+<p>Gilles Plessis February 2011: The model must be updated, especially for the values of:</p>
 <ul>
-<li><i>consoECS </i>(valeur estimée et non règlementaire),</li>
+<li><i>consoECS </i>(estimated and non-regulatory value),</li>
 <li><i>unite1</i>,</li>
 <li><i>unite2,</i></li>
 <li><i>HumiUsageSpe</i>.</li>
 </ul>
-<p>Une mise à jour des ports pour apports humides (vapeur d'eau) devra aussi être envisagée.</p>
-<p>Gilles Plessis Février2012: </p>
+<p>An update of the ports for moisture gains (water vapor) should also be considered.</p>
+<p>Gilles Plessis February 2012: </p>
 <ul>
-<li>Correction d'un bug dû à la non utilisation des ports thermiques. Ils sont désormais optionels.</li>
-<li><font style=\"color: #ff0000; \">Les températures sont désormais exprimées enn Kelvin au lieu de degré Celsius, comme pour les blocs météo.</font></li>
-<li>Modification du type du paramètre pth de <i>String</i> à <i>Filename</i> permettant l'utilisation d'une fenêtre pour atteindre le fichier de données.</li>
+<li>Correction of a bug due to non-use of thermal ports. They are now optional.</li>
+<li><font style=\"color: #ff0000; \">Temperatures are now expressed in Kelvin instead of Celsius, as for the weather blocks.</font></li>
+<li>Modification of the parameter type of pth from <i>String</i> to <i>Filename</i> allowing the use of a file dialog window to reach the data file.</li>
 </ul>
-<p>Gilles Plessis Juin2012</p>
+<p>Gilles Plessis June 2012</p>
 <ul>
-<li>Ajout du connecteur <i>Presence</i> en sortie. C'est un réel (<i>RealOutput</i>) égal à 1 lorsque le bâtiment est occupé et 0 lorsque le bâtiment est vide.</li>
-<li>Une partie des composants jugés non utiles aux simulations ont été migrés en internes (protected)</li>
+<li>Addition of the <i>Presence</i> output connector. It is a Real (<i>RealOutput</i>) equal to 1 when the building is occupied and 0 when the building is empty.</li>
+<li>Some of the components considered not useful for simulations have been migrated to internal (protected)</li>
 </ul>
-<p><br>Gilles Plessis 10/2012 : gain4 divisé par 3600 </p>
+<p><br>Gilles Plessis 10/2012 : gain4 divided by 3600 </p>
 <p>Gilles Plessis 11/2012 :</p>
 <ul>
-<li>l'interpolation est maintenant réalisée par des fonctions en escalier,</li>
-<li>le nombre d'adultes équivalents est modifiable y compris lorsque l'on n'utilise pas de les apports thermiques humains,</li>
-<li>le scénario peut être utilisé pour une simulation de plusieurs année. Il y a dans ce cas une répétition du scénario,</li>
-<li>ajout de sorties pour le débit et la consommation d'ECS. Suppression de l'ancienne sortie BesoinsECS,</li>
-<li>le paramètre <i>pth, </i>chemin d'accès au fichier de scénario, est conservé. Cependant le fichier de scénario doit contenir les 2 tables <i>data1 </i>et <i>data2.</i><b> Dans le cas de scénarios personnels mettre à jour les scénarios pour le respect de ces consignes</b>. Voir aussi l'utilisation du bloc Utilitaires.Scenario.FctEscalierMat,</li>
-<li>modification du nom du paramètre consoECS en consoECShebdo.</li>
+<li>interpolation is now performed by step functions,</li>
+<li>the number of equivalent adults is modifiable even when human thermal gains are not used,</li>
+<li>the scenario can be used for a multi-year simulation. In this case, the scenario is repeated,</li>
+<li>addition of outputs for flow rate and consumption of DHW. Removal of the old output BesoinsECS,</li>
+<li>the parameter <i>pth, </i>access path to the scenario file, is preserved. However, the scenario file must contain the 2 tables <i>data1 </i>and <i>data2.</i><b> In the case of personal scenarios, update the scenarios to comply with these guidelines.</b> See also the use of block Utilities.Scenario.FctEscalierMat,</li>
+<li>modification of the name of parameter consoECS to consoECShebdo.</li>
 </ul>
 <p><br>Sila Filfli 04/2013 :</p>
 <ul>
-<li>Ajout des ports pour les apports (usages spécifiques, éclairage, ...)</li>
+<li>Addition of ports for gains (specific uses, lighting, ...)</li>
 </ul>
-<p>Gilles Plessis 05/2013 : Modification de la valeur par défaut de la consommation hebdomadaire d'ECS de 50 L à 0L correspondant à la valeur RT. Pour information, la valeur de 455L/semaine/personne est recommandée.</p>
-<p>Gilles Plessis 09/2015 : Utilisation de la fonction <code>Modelica.Utilities.Files.loadResource</code> pour le chargement de fichiers, pour une meilleure compatibilité avec le standard Modelica.</p>
-<p>Benoît Charrier 01/2016 : Passage des valeurs de seuil des blocs <code>GreaterThreshold</code> à <code>x+1e-6</code> pour contourner le mauvais comportement sous OpenModelica de ce type de bloc.</p>
+<p>Gilles Plessis 05/2013 : Modification of the default value of weekly DHW consumption from 50 L to 0L corresponding to the RT value. For information, the value of 455L/week/person is recommended.</p>
+<p>Gilles Plessis 09/2015 : Use of function <code>Modelica.Utilities.Files.loadResource</code> for loading files, for better compatibility with the Modelica standard.</p>
+<p>Benoît Charrier 01/2016 : Adjustment of threshold values of <code>GreaterThreshold</code> blocks to <code>x+1e-6</code> to bypass bad behavior of this type of block under OpenModelica.</p>
 </html>"));
 end ScenarioRT;

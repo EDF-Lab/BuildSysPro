@@ -69,20 +69,20 @@ gamma = if Bool then D else 0;
     Documentation(info="<html>
 <p><i><b>Complete the description of the model using <u>Info Editor</u> or <u>Info Source</u> views and fill in the next sections</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/example.bmp\"/></p>
+<p><img src=\"modelica://BuildSysPro/Resources/Images/example.png\"/></p>
 <p><i><span style=\"color: #0000ff;\">If the image does not appear while you are using a relative path, make sure that your work directory (File/Change Directory) is the one containing BuildSysPro and the Resources folder</span></i></p> You can also use hyperlink to another model : <a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall\">HYPERLINK to the WALL model</a></p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E74-1946-01234-EN_Development_super_cool_stuff.pdf\">Smith, J. (1946). <i>Development of super cool stuff</i>, H-E74-1946-01234-EN, EDF R&D.</a></p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model (or not) - First name LAST NAME month/year <b>(MANDATORY)</b></p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : First name LAST NAME, company (year of creation of the code)<br>
 --------------------------------------------------------------</b></p>
 </html>",

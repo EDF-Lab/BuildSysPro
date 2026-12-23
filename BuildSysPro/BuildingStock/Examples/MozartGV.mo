@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BuildingStock.Examples;
+within BuildSysPro.BuildingStock.Examples;
 model MozartGV "GV calculation of MozartMonozone"
   extends Modelica.Icons.Example;
 
@@ -31,17 +31,17 @@ equation
 <p>Example of GV calculation (heat losses of a building for a 1°C difference between inside and outside) for the <code>MozartMonozone</code> model (constant interior temperature, no internal gains, no solar gains).</p>
 <p>The result can be read when the balance is reached, calculating the ratio between the power injected to the building heatport by the <code>FixedTemperature</code> model and the temperature gap between inside and outside.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Amy Lindsay 04/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

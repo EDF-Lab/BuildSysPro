@@ -1,8 +1,8 @@
-﻿within BuildSysPro.Systems.Controls;
+within BuildSysPro.Systems.Controls;
 model PIDFixed
   "PID control model connectable to an indoor air port of a building "
 
-  parameter Modelica.Units.SI.Temperature Tc=293.15 "Setpoint temperature";
+  parameter Modelica.Units.SI.Temperature Tc=293.15 "Set point temperature";
 
   parameter Modelica.Blocks.Types.SimpleController controllerType=Modelica.Blocks.Types.SimpleController.PID
     "Type of controller";
@@ -74,25 +74,25 @@ equation
 <p>Heating and cooling supplied to ensure the setpoint.</p>
 <p>The output <b>Power</b> is positive when heating is needed, and negative when cooling is needed.<p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Aurélie Kaemmerlen 2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Aurélie KAEMMERLEN, EDF (2010)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Aurélie KAEMMERLEN, EDF (2010)<br>
 --------------------------------------------------------------</b></p></html>",
       revisions="<html>
-<p>Gilles Plessis Juin 2012 Validation effectuée</p>
+<p>Gilles Plessis June 2012 Validation carried out</p>
 <p><ul>
-<li>Changement du modèle de capteur de température pour celui de la bibliothèque BuildSysPro au lieu de la bibliothèque Modelica et modification de l'unité de température en K.</li>
+<li>Changed the temperature sensor model to that of the BuildSysPro library instead of the Modelica library and changed the temperature unit to K.</li>
 </ul></p>
-<p>Mathias Bouquerel 12/2016 : inversion du sens du HeatFlowSensor pour avoir un flux positif pour le chauffage et négatif pour la climatisation, et utilisation du modèle BuildSysPro pour ce HeatFlowSensor au lieu de celui de Modelica.</p>
+<p>Mathias Bouquerel 12/2016: reversal of the direction of the HeatFlowSensor to have a positive flow for heating and negative for air conditioning, and use of the BuildSysPro model for this HeatFlowSensor instead of that of Modelica.</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},
             {100,100}})),

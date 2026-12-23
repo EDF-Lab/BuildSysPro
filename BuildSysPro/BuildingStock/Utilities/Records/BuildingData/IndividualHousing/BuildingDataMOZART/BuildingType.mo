@@ -85,10 +85,10 @@ record BuildingType "List of Mozart individual housing construction dates"
   annotation (Documentation(info="<html>
 <p><i><b>Record of Mozart monozone individual housing settings according to the date of construction</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Site of the building stock library</p>
-<p>Note H-E10-1996-02908-FR</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E10-1996-02908-FR_Catalogue-batiments-types.pdf\">de Montureux, C., François, C., & Lapenu, L. (1996). <i>Catalogue de logements-types</i>, H-E10-1996-02908-FR, EDF-DER.</a></p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Detail of thermal bridge vectors :</p>
 <ul>
@@ -103,13 +103,13 @@ record BuildingType "List of Mozart individual housing construction dates"
 <li>TauPonts[9] and ValeursK[9] : windows</li>
 </ul>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Alexandre Hautefeuille, Gilles Plessis, Amy Lindsay 04/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Alexandre HAUTEFEUILLE, Gilles PLESSIS, Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

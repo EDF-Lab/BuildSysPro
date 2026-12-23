@@ -23,7 +23,7 @@ extends Modelica.Icons.Example;
 <p>This macro model helps only to illustrate the difference of fetching profiles between the profile from the french building regulation and other profile (AICVF...).</p>
 <p>The annual consumption value (consoAn= 2459.96 L) was arbitrarily defined to stick to a regulatory weekly consumption of 50 L.</p>
 <p>The block <i>ScenarioAutre</i> was calibrated on the domestic hot water consumption of RT 2012 (french building regulation) profile through the parameter consoAn.</p>
-<p><br><u><b>Bibliography</b></u></p>
+<p><u><b>Bibliography</b></u></p>
 <p>None</p>
 <p><u><b>Instruction for use</b></u></p>
 <p>Simulate then visualize on the same graph the DHW profiles. Do the same for consumptions on another graph.</p>
@@ -33,8 +33,8 @@ extends Modelica.Icons.Example;
 <p>Validated model - Gilles Plessis 11/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2012)<br>
 --------------------------------------------------------------</b></p> 
 </html>"));

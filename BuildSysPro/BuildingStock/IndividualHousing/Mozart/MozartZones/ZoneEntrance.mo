@@ -4,7 +4,9 @@ model ZoneEntrance
   // Choice of RT (French building regulation)
   replaceable parameter
     BuildSysPro.BuildingStock.Utilities.Records.BuildingData.IndividualHousing.BuildingDataMOZART.BuildingType
-    paraMaisonRT "French building regulation to use" annotation (
+    paraMaisonRT
+    constrainedby BuildSysPro.BuildingStock.Utilities.Records.BuildingData.IndividualHousing.BuildingDataMOZART.BuildingType
+    "French building regulation to use" annotation (
       choicesAllMatching=true, Dialog(group="Choice of RT"));
 
   // Thermal flows
@@ -295,7 +297,7 @@ equation
 annotation (Placement(transformation(extent={{-12,-50},{8,-25}})),
 Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,120}}),
 graphics={
-        Bitmap(extent={{87,93},{-87,-93}},  fileName="modelica://BuildSysPro/Resources/Images/Batiments/Batiments types/Mozart/Entree.png",
+        Bitmap(extent={{87,93},{-87,-93}},  fileName="modelica://BuildSysPro/Resources/Images/Batiments/Batiments_types/Mozart/Entree.png",
           origin={7,13},
           rotation=180),
         Ellipse(extent={{-14,10},{14,-18}}, lineColor={0,0,0}),
@@ -365,19 +367,19 @@ graphics={
     Documentation(info="<html>
 <p><i><b>Zone entrance Mozart</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Parameter <code>paraMaisonRT</code> allows the user to chose a specific French building regulation for the building, so that building envelope parameters (walls, windows, ventilation...) will be automatically filled with data from the choosen record.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Alexandre Hautefeuille, Gilles Plessis, Amy Lindsay 04/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Alexandre HAUTEFEUILLE, Gilles PLESSIS, Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

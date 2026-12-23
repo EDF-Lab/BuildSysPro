@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BuildingStock.Utilities.Records.BuildingData.IndividualHousing.BuildingDataMOZART;
+within BuildSysPro.BuildingStock.Utilities.Records.BuildingData.IndividualHousing.BuildingDataMOZART;
 record MozartRenoExisting =
   BuildSysPro.BuildingStock.Utilities.Records.BuildingData.IndividualHousing.BuildingDataMOZART.BuildingType
     (
@@ -36,9 +36,9 @@ record MozartRenoExisting =
   "Settings of Mozart individual housing renovated according to RT Existing"
   annotation (Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p>RT 2012 and RT Existing - Réglementation thermique et efficacité énergétique - D. Molle, P-M. Patry 2011</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Detail of thermal bridge vectors :</p>
@@ -54,13 +54,13 @@ record MozartRenoExisting =
 <li>TauPonts[9] and ValeursK[9] : windows</li>
 </ul>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Béatrice Suplice, Frédéric Gastiger 04/2016</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Béatrice SUPLICE, Frédéric GASTIGER, EDF (2016)<br>
 --------------------------------------------------------------</b></p>
 </html>", revisions="<html>

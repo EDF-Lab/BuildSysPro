@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.Zones.HeatTransfer;
+within BuildSysPro.Building.Zones.HeatTransfer;
 model ZoneSlabGlazed
   "Model of glazed zone on slab-on-grade floor, in pure thermal modelling"
 
@@ -181,7 +181,7 @@ annotation (Documentation(info="<html>
 <p>Parallelepiped single-zone glazed building on slab-on-grade floor model, to be connected to a boundary conditions model (left thermal port) and a left realOutput for solar fluxes. By default walls are oriented in the four cardinal points; the orientation modification is represented by the parameter beta. The right thermal port is connected to the inner volume (heat capacity). Floor and ceiling are subject to outside temperatures which are weighted by a coefficient b.</p>
 <p>This model inherits from <a href=\"modelica://BuildSysPro.Building.Zones.HeatTransfer.ZoneSlab\"><code>ZoneCrawlSpaceGlazedInternalPartitions</code></a> and superimposes on it the glazings.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>This single zone building model is to be connected to a weather boundary conditions model on the left (outside temperature, sunlight-related data). The right thermal port is connected to the inner volume (heat capacity) and can, if desired, be connected to any model using a thermal port (internal heat gains...).</p>
 <p>The walls parameterization is done via the parameter caracParoi, however it still can be done layer by layer without creating any type of wall.</p>
@@ -197,18 +197,18 @@ annotation (Documentation(info="<html>
 <p>Validated model - Ludovic Darnaud 07/2010 </p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Ludovic DARNAUD, EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 </html>",
       revisions="<html>
-<p>Gilles Plessis 02/2011: Changement du modèle de coefficient B pour vérifier la conservation d'énergie + Ajout d'une liste déroulante pour le choix des matériaux via l'annotation annotation(choicesAllMatching=true)</p>
-<p>Aurélie Kaemmerlen 03/2011 : Remplacement des modèles de ParoiEclairee et FenetreSimple par ParoiRad et FenetreRad avec externalisation du calcul des flux solaires incidents</p>
-<p>Gilles Plessis 06/2012 : </p>
+<p>Gilles Plessis 02/2011: Change of the B-coefficient model to check for energy conservation + Added a dropdown list for material selection via the annotation(choicesAllMatching=true)</p>
+<p>Aurélie Kaemmerlen 03/2011: Replacement of ParoiEclairee and FenetreSimple models with ParoiRad and FenetreRad with outsourcing of incident solar flux calculation</p>
+<p>Gilles Plessis 06/2012: </p>
 <p><ul>
-<li>Intégration du changement de paramétrage des parois. Voir les révisions apportées au modèle de parois</li>
-<li>Protection de composants pour éviter le grand nombre de variables dans la fenêtre des résultats.</li>
+<li>Integration of the wall parameterization change. See the revisions made to the wall model</li>
+<li>Component protection to avoid the large number of variables in the results window.</li>
 </ul></p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-200,-100},
             {100,100}}), graphics),

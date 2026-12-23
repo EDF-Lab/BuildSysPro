@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.AirFlow.HeatTransfer;
+within BuildSysPro.Building.AirFlow.HeatTransfer;
 model AirRenewal "Air renewal"
 
 extends BuildSysPro.BaseClasses.HeatTransfer.Interfaces.Element1D;
@@ -153,11 +153,11 @@ connect(Qv_in, Qv_in_internal);
 <p>Validated model - Gilles Plessis 02/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>", revisions="<html>
-<p>Benoît Charrier 12/2015 : Ajout du calcul de la puissance électrique liée à la ventilation, activable depuis un booléen. La puissance calculée est accessible pour les deux modes : débit commandé ou non.</p>
+<p>Benoît Charrier 12/2015 : Added the calculation of the electrical power associated with the ventilation, activable from a boolean. The calculated power is accessible for both modes: controlled flow rate or not.</p>
 </html>"));
 end AirRenewal;
