@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.AirFlow.HeatTransfer;
+within BuildSysPro.Building.AirFlow.HeatTransfer;
 model HeatRecoveryVentilation "Heat recovery ventilation with bypass"
 
 // Control parameters
@@ -72,7 +72,7 @@ protected
   Modelica.Blocks.Interfaces.RealInput Efficacite_in_internal
     "Internal connector for optional configuration";
   Modelica.Blocks.Math.Gain CalcPelec(k=Pelec_spe) if use_Pelec
-    "Conversion du debit (m3/h) en Pelec (W)"
+    "Conversion of the flow rate (m3/h) to Pelec (W)"
     annotation (Placement(transformation(extent={{46,36},{66,56}})));
 public
   BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a port_a
@@ -81,7 +81,7 @@ public
     annotation (Placement(transformation(extent={{80,-10},{100,10}})));
 
   Modelica.Blocks.Interfaces.RealOutput PelecVentil if use_Pelec
-    "Puissance électrique de ventilation (W)"
+    "Electrical ventilation power (W)"
     annotation (Placement(transformation(extent={{86,26},{126,66}}),
         iconTransformation(extent={{88,40},{108,60}})));
 
@@ -205,7 +205,7 @@ equation
 </ul>
 <p> In addition the power consumption could be calculated. The default value correspond to 0.667 W/m3.h (insufflation and extraction fan).</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>The conservation of mass in a thermal zone is imperative and is left to the user's care, otherwise the transfered work (PdV) can not be equal to zero. </p>
 <p>By construction, this model can not ensure it. For example, for a thermal zone exchanging air with outdoor environment, two head-to-toe models should be used. </p>
@@ -217,12 +217,12 @@ equation
 <p>Model validated - Gilles Plessis 02/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>
 ",        revisions="<html>
-<p>Benoît Charrier 12/2015 : Ajout du calcul de la puissance électrique liée à la ventilation, activable depuis un booléen. La puissance calculée est accessible pour les deux modes : débit commandé ou non.</p>
+<p>Benoît Charrier 12/2015 : Added electrical power calculation linked to ventilation, activatable from a boolean. The calculated power is accessible for both modes: prescribed flow rate or not.</p>
 </html>"));
 end HeatRecoveryVentilation;

@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BaseClasses.HeatTransfer.Components;
+within BuildSysPro.BaseClasses.HeatTransfer.Components;
 model ThermalResistance "Thermal resistance"
   extends BaseClasses.HeatTransfer.Interfaces.Element1D;
   parameter Modelica.Units.SI.ThermalResistance R
@@ -23,17 +23,17 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Simple model of a constant thermal resistance beetween two temperature points.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - EAB 03/2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF<br>
 Initial model : <a href=\"Modelica.Thermal.HeatTransfer.Components.ThermalResistor\">ThermalResistor</a>, Anton Haumer, Copyright © Modelica Association, Michael Tiller and DLR.<br>
 --------------------------------------------------------------</b></p>

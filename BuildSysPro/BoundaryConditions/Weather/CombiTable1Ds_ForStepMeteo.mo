@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Weather;
+within BuildSysPro.BoundaryConditions.Weather;
 block CombiTable1Ds_ForStepMeteo
   "Table look-up in one dimension (matrix/file) with one input and n outputs"
   extends Modelica.Blocks.Interfaces.SIMO(final nout=size(columns, 1));
@@ -180,17 +180,17 @@ double tab2(5,2)   # another comment line
 <p>Note, that the first two characters in the file need to be &quot;#1&quot; (a line comment defining the version number of the file format). Afterwards, the corresponding matrix has to be declared with type (= &quot;double&quot; or &quot;float&quot;), name and actual dimensions. Finally, in successive rows of the file, the elements of the matrix have to be given. The elements have to be provided as a sequence of numbers in row-wise order (therefore a matrix row can span several lines in the file and need not start at the beginning of a line). Numbers have to be given according to C syntax (such as 2.3, -2, +2.e4). Number separators are spaces, tab ( ), comma (,), or semicolon (;). Several matrices may be defined one after another. Line comments start with the hash symbol (#) and can appear everywhere. Other characters, like trailing non comments, are not allowed in the file. </p>
 <p>MATLAB is a registered trademark of The MathWorks, Inc. </p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hassan BOUIA, Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>12/2014 H. Bouia, A. Lindsay : modification du modèle CombiTable1Ds de Modelica afin que la fonction en escaliers corresponde bien à ce qu'on attend en sortie d'un fichier météo</p>
+<p>12/2014 H. Bouia, A. Lindsay : modification of the Modelica CombiTable1Ds model so that the step function corresponds to what is expected as output from a weather file</p>
 </html>"),
     Icon(
     coordinateSystem(preserveAspectRatio=true,

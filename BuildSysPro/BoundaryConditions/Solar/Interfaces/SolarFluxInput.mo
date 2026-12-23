@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.Interfaces;
+within BuildSysPro.BoundaryConditions.Solar.Interfaces;
 connector SolarFluxInput =
                       input Real "Input irradiation connector"
   annotation (defaultComponentName="Flux",
@@ -26,21 +26,21 @@ connector SolarFluxInput =
     Documentation(info="<html>
 <p><i><b>Solar irradiance connector</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Causal connector with one input signal of type Real.
 To be used to transport short-wave and long-wave irradiation.</p>
 <p>Can be used especially for solar irradiation.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Aurélie Kaemmerlen 02/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>

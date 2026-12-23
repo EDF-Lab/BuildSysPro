@@ -11,13 +11,13 @@ parameter Boolean ChoixPint=false
     "Consideration of LW radiation (infrared) between vertical walls and the sky"
     annotation(choices(choice=true "Yes: warnings, hext purely convective", choice=false "No", radioButtons=true));
 
-  parameter Modelica.Units.SI.Volume Vair "Volume d'air intérieur";
+  parameter Modelica.Units.SI.Volume Vair "Indoor air volume";
  parameter Real beta=0
     "Vertical walls azimuth correction (azimutf=azimutf{0,90,180,-90}+beta)";
 
   parameter Modelica.Units.SI.Temperature Tair=293.15
     "Indoor air initial temperature" annotation (Dialog(enable=not InitType ==
-          Utilitaires.Types.InitCond.SteadyState, group=
+          Utilities.Types.InitCond.SteadyState, group=
           "Initialisation parameters"));
   parameter Modelica.Units.SI.Temperature Tp=293.15 "Walls initial temperature"
     annotation (Dialog(group="Initialisation parameters"));
@@ -52,7 +52,7 @@ parameter Real eps=0.6 "Emissivity in LWR"
   replaceable parameter BuildSysPro.Utilities.Records.GenericWall CaracPlaf
     "Ceiling characteristics" annotation (choicesAllMatching=true,
       Dialog(tab="Horizontal walls", group="Ceiling"));
-  parameter Modelica.Units.SI.Area Splaf=1 "surface du plafond"
+  parameter Modelica.Units.SI.Area Splaf=1 "Ceiling surface"
     annotation (Dialog(tab="Horizontal walls", group="Ceiling"));
   parameter Modelica.Units.SI.CoefficientOfHeatTransfer hplaf
     annotation (Dialog(tab="Horizontal walls", group="Ceiling"));
@@ -62,17 +62,17 @@ parameter Real b=0.5 "Weighting coefficient of ceiling and floor temperatures";
 
 //Floor//
  parameter Integer PlancherActif=1
-      annotation(Dialog(tab="Horizontal walls", group="Floor",compact=true),
+      annotation(Dialog(tab="Horizontal walls", group="Floor"),
       choices(choice=1 "Conventional floor",
       choice=2 "Heating floor with water circulation",
       choice=3 "Electric radiant floor",radioButtons=true));
  parameter Boolean CLfixe=true
     "Consideration of a fixed temperature for the ground"
-                                            annotation(Dialog(tab="Horizontal walls", group="Floor",compact=true),choices(radioButtons=true));
+                                            annotation(Dialog(tab="Horizontal walls", group="Floor"),choices(radioButtons=true));
 
   parameter Boolean SurEquivalentTerre=true
     "Consideration of an earth layer between the wall and ground temperature"
-     annotation(Dialog(tab="Horizontal walls", group="Floor",compact=true),choices(choice=true
+     annotation(Dialog(tab="Horizontal walls", group="Floor"),choices(choice=true
         "Yes: wall in contact with a material equivalent to the earth",                                                                          choice=false
         "No: conventional wall",                                                                                                    radioButtons=true));
 
@@ -240,8 +240,8 @@ protected
     annotation (Placement(transformation(extent={{-116,4},{-96,24}})));
 
 public
-  BaseClasses.HeatTransfer.Interfaces.HeatPort_a Tsol
-                                      if not
+  BaseClasses.HeatTransfer.Interfaces.HeatPort_a Tsol if
+                                         not
                                             (CLfixe) "Ground temperature"
     annotation (Placement(transformation(extent={{-80,-120},{-60,-100}}),
         iconTransformation(extent={{-120,-10},{-100,10}})));
@@ -256,16 +256,16 @@ public
         rotation=0,
         origin={-150,-76})));
 public
-  Modelica.Blocks.Interfaces.RealInput WaterIn[2]   if PlancherActif==2
+  Modelica.Blocks.Interfaces.RealInput WaterIn[2] if   PlancherActif==2
     "Vector containing  1-the fluid temperature (K), 2-the flow(kg/s)"
     annotation (Placement(transformation(extent={{-130,-94},{-110,-74}}),
         iconTransformation(extent={{-160,-86},{-140,-66}})));
-  Modelica.Blocks.Interfaces.RealOutput WaterOut[2]  if PlancherActif==2
+  Modelica.Blocks.Interfaces.RealOutput WaterOut[2] if  PlancherActif==2
     "Vector containing  1-the fluid temperature (K), 2-the flow(kg/s)"
     annotation (Placement(transformation(extent={{20,-100},{40,-80}}),
         iconTransformation(extent={{60,-86},{80,-66}})));
-  BaseClasses.HeatTransfer.Interfaces.HeatPort_a T_ciel
-                                      if ChoixGLOext annotation (Placement(
+  BaseClasses.HeatTransfer.Interfaces.HeatPort_a T_ciel if
+                                         ChoixGLOext annotation (Placement(
         transformation(extent={{-160,-40},{-140,-20}}), iconTransformation(
           extent={{-180,60},{-160,80}})));
 Modelica.Blocks.Interfaces.RealInput      Pint if ChoixPint
@@ -277,7 +277,7 @@ Modelica.Blocks.Interfaces.RealInput      Pint if ChoixPint
     np=6,
     nf=4,
     Sp={Splaf,Splanch,S1nv,S2nv,S3nv,S4nv},
-    Sf={1,1,1,1})         if ChoixPint
+    Sf={1,1,1,1}) if         ChoixPint
     "Distribution proportionally to surfaces of any radiative flux"
     annotation (Placement(transformation(
         extent={{-18,-15},{18,15}},
@@ -298,11 +298,11 @@ equation
       smooth=Smooth.None));
 
   connect(coefficient_b.Tponder, Plafond.T_ext) annotation (Line(
-      points={{-129,59.8},{-87.5,59.8},{-87.5,77},{-57,77}},
+      points={{-130,60},{-87.5,60},{-87.5,77},{-57,77}},
       color={191,0,0},
       smooth=Smooth.None));
   connect(T_ext, coefficient_b.port_ext) annotation (Line(
-      points={{-182,-12},{-182,64},{-143,64},{-143,63}},
+      points={{-182,-12},{-182,64},{-142,64},{-142,64}},
       color={191,0,0},
       smooth=Smooth.None));
   connect(fLUXzone.FluxIncExtSouth, Sud.FluxIncExt) annotation (Line(
@@ -338,7 +338,7 @@ equation
       color={191,0,0},
       smooth=Smooth.None));
   connect(coefficient_b.port_int, T_int) annotation (Line(
-      points={{-143,57},{-150,57},{-150,-78},{30,-78},{30,-48}},
+      points={{-142,56},{-150,56},{-150,-78},{30,-78},{30,-48}},
       color={191,0,0},
       smooth=Smooth.None));
   connect(Nord.T_int, noeudAir.port_a) annotation (Line(
@@ -441,7 +441,7 @@ annotation (Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Parallelepiped unglazed single-zone building on slab-on-grade floor model, to be connected to a boundary conditions model (left thermal port) and a left realOutput for solar fluxes. By default walls are oriented in the four cardinal points; the orientation modification is represented by the parameter beta. The right thermal port is connected to the inner volume (heat capacity). Floor and ceiling are subject to outside temperatures which are weighted by a coefficient b.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>This single zone building model is to be connected to a weather boundary conditions model on the left (outside temperature, sunlight-related data). The right thermal port is connected to the inner volume (heat capacity) and can, if desired, be connected to any model using a thermal port (internal heat gains...).</p>
 <p>The walls parameterization is done via the parameter caracParoi, however it still can be done layer by layer without creating any type of wall.</p>
@@ -456,33 +456,33 @@ annotation (Documentation(info="<html>
 <p>Validated model - Ludovic Darnaud 07/2010 </p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Ludovic DARNAUD, EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
 <p>Aurélie Kaemmerlen &amp; Gilles Plessis 03/2011 </p>
 <ul>
-<li>Changement du modèle de coefficient B pour vérifier la conservation d'énergie + Ajout d'une liste déroulante pour le choix des matériaux via l'annotation annotation(choicesAllMatching=true)</li>
-<li>Remplacement des modèles de ParoiEclairee et FenetreSimple par ParoiRad et FenetreRad avec externalisation du calcul des flux solaires incidents</li>
-<li>Ajout des surfaces des parois verticales !</li>
+<li>Change of the B-coefficient model to check for energy conservation + Added a dropdown list for material selection via the annotation(choicesAllMatching=true)</li>
+<li>Replacement of ParoiEclairee and FenetreSimple models with ParoiRad and FenetreRad with outsourcing of incident solar flux calculation</li>
+<li>Added surfaces of vertical walls!</li>
 </ul>
-<p><br>Gilles Plessis 02/2012 : Suppression du modifier <i>each </i>dans la définition des matériaux des parois. Le mot clé each n'a pas à être présent car les matériaux des parois sont définis en temps que vecteur.</p>
-<p>Gilles Plessis 02/2012 : Modification du type de paroi pour le plafond de<i> paroiComplete</i> en <i>paroi</i></p>
+<p><br>Gilles Plessis 02/2012 : Removed the <i>each</i> modifier in the definition of wall materials. The 'each' keyword does not need to be present as wall materials are defined as a vector.</p>
+<p>Gilles Plessis 02/2012 : Changed the wall type for the ceiling from<i> paroiComplete</i> to <i>paroi</i></p>
 <p>Gilles Plessis 06/2012 : </p>
 <ul>
-<li>Intégration du changement de paramétrage des parois. Voir les révisions apportées au modèle de parois</li>
-<li>Protection de composants pour éviter le grand nombre de variables dans la fenêtre des résultats.</li>
+<li>Integration of the wall parameterization change. See the revisions made to the wall model</li>
+<li>Component protection to avoid the large number of variables in the results window.</li>
 </ul>
-<p><br>Aurélie Kaemmerlen 07/2012 : Ajout de booléens supplémentaires présents dans les parois</p>
+<p><br>Aurélie Kaemmerlen 07/2012 : Added additional booleans present in the walls</p>
 <ul>
-<li>Plancher chauffant électrique ou à eau,</li>
-<li>Température de sol pouvant être non constante</li>
-<li>Rayonnement avec le ciel pour les parois verticales, </li>
-<li>Injection d'un flux radiatif (via des panneaux rayonnants par exemple, avec distribution au prorata des surfaces)</li>
+<li>Electric or water-heated floor,</li>
+<li>Ground temperature can be non-constant</li>
+<li>Radiation with the sky for vertical walls, </li>
+<li>Injection of a radiative flux (e.g., via radiant panels, with distribution proportional to the surfaces)</li>
 </ul>
-<p><br>Amy Lindsay 03/2014 : - changement des FluxSolInput en RealInput pour les apports internes Pint</p>
-<p>- rajout du connect entre Pint et pintDistribRad</p>
+<p><br>Amy Lindsay 03/2014 : - changed FluxSolInput to RealInput for internal gains Pint</p>
+<p>- added the connect between Pint and pintDistribRad</p>
 </html>"),
     Icon(coordinateSystem(preserveAspectRatio=true, extent={{-200,-100},{100,100}}),
                          graphics={
@@ -506,26 +506,7 @@ Author : Ludovic DARNAUD, EDF (2010)<br>
           extent={{-200,-76},{100,-100}},
           lineColor={0,255,0},
           fillColor={0,255,0},
-          fillPattern=FillPattern.Solid)}),                                                          Dialog(tab="Parois Horizontales", group="Plafond"), Diagram(
-        coordinateSystem(preserveAspectRatio=false,extent={{-200,-100},{100,100}})),
+          fillPattern=FillPattern.Solid)}),Dialog(tab="Horizontal walls", group="Ceiling"),
             Diagram(coordinateSystem(preserveAspectRatio=true,  extent={{-200,-100},
-            {100,100}}),       graphics),
-                               Icon(coordinateSystem(preserveAspectRatio=true,
-                  extent={{-200,-100},{100,100}}), graphics={
-        Ellipse(
-          extent={{12,98},{72,42}},
-          lineColor={255,255,0},
-          fillColor={255,255,0},
-          fillPattern=FillPattern.Solid),
-        Rectangle(
-          extent={{-160,20},{40,-100}},
-          lineColor={0,0,255},
-          fillColor={197,133,81},
-          fillPattern=FillPattern.Solid),
-        Polygon(
-          points={{-160,20},{40,20},{-60,98},{-160,20}},
-          lineColor={0,0,255},
-          smooth=Smooth.None,
-          fillColor={226,98,12},
-          fillPattern=FillPattern.Solid)}));
+            {100,100}}),       graphics));
 end ZoneSlab;

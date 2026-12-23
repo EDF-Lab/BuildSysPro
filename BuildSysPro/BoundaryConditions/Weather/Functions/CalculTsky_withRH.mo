@@ -27,7 +27,7 @@ algorithm
 <p><i><b>This function returns the sky temperature from the water vapor pressure and the dry bulb temperature.</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This function returns the sky temperature based on the following equation:</p>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/equations/Tciel_avecHR.png\" alt=\"T_ciel=94+12.6*ln(P_vap)-13*K_t+0.341*T_seche\"/></p>
+<p align=\"center\"><i>T</i><sub>ciel</sub> = 94 + 12.6 &middot; ln(<i>P</i><sub>vap</sub>) - 13 &middot; <i>K</i><sub>t</sub> + 0.341 &middot; <i>T</i><sub>s&egrave;che</sub></p>
 <p>with:</p>
 <ul>
 <li>Kt defined as the ratio between the global horizontal received to the ground and the global horizontal received outside atmosphere.</li>
@@ -36,7 +36,7 @@ algorithm
 <p><u><b>Bibliography</b></u></p>
 <p>Longwave sky radiation parameterizations ,  M. Aubinet, Solar Energy n&deg;53 (version 2) pp. 147-154, 1994 </p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Precautions for use</b></u></p>
 <p>This sky temperature estimation is more  precise than the one obtained with <a href=\"modelica://BuildSysPro.BoundaryConditions.Weather.Functions.CalculTsky_withoutRH\">CalculTsky_withoutRH model</a>.</p>
 <p>Of course, there are other correlations to calculate the sky temperature.</p>
@@ -44,8 +44,8 @@ algorithm
 <p>Validated model - Amy Lindsay 03/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

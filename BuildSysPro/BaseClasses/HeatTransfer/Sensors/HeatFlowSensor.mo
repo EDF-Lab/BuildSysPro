@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BaseClasses.HeatTransfer.Sensors;
+within BuildSysPro.BaseClasses.HeatTransfer.Sensors;
 model HeatFlowSensor "Heat flow rate sensor"
   extends Modelica.Icons.RoundSensor;
 
@@ -41,21 +41,21 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This model is capable of monitoring the heat flow rate flowing through this component. The sensed value of heat flow rate is the amount that passes through this sensor while keeping the temperature drop across the sensor zero. This is an ideal model so it does not absorb any energy and it has no direct effect on the thermal response of a system it is included in. The output signal is positive, if the heat flows from port_a to port_b.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Initial model : <a href=\"Modelica.Thermal.HeatTransfer.Sensors.HeatFlowSensor\">HeatFlowSensor</a>, Anton Haumer, Copyright © Modelica Association, Michael Tiller and DLR.<br>
 --------------------------------------------------------------</b></p>
 </html>",
 revisions="<html>
-<p>Mathias Bouquerel 12/2016 : remplacement du port thermique Modelica par le port thermique BuildSysPro</p>
+<p>Mathias Bouquerel 12/2016 : replacement of the Modelica thermal port by the BuildSysPro thermal port</p>
 </html>"));
 end HeatFlowSensor;

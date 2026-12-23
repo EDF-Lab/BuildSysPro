@@ -1,0 +1,6 @@
+RestartOnTemp
+RestartOnCosts
+RestartOnMobilePeak
+AnticipationPeriod
+EnergyLimiter
+EffectiveSetpointTemp

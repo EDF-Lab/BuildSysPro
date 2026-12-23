@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Utilities.Analysis;
+within BuildSysPro.Utilities.Analysis;
 model DetectChange "Detect change in a signal value"
   parameter Real eps;
 public
@@ -37,17 +37,17 @@ algorithm
 <p>If the current and the last signal values are identical, the Bollean output <code>change</code> is false.</p>
 <p>If the current and the last signal values are different, the Bollean output <code>change</code> is true.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Benoît Charrier 09/2016</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Benoît CHARRIER, EDF (2016)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

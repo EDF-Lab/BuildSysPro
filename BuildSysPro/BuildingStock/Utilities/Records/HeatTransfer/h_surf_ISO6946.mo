@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BuildingStock.Utilities.Records.HeatTransfer;
+within BuildSysPro.BuildingStock.Utilities.Records.HeatTransfer;
 record h_surf_ISO6946 "Set of surface heat transfer coefficients from ISO 6946"
 
   import      Modelica.Units.SI;
@@ -32,8 +32,8 @@ record h_surf_ISO6946 "Set of surface heat transfer coefficients from ISO 6946"
 <p>Validated model - Mathias BOUQUEREL 05/2017</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF 2009 - 2019<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Mathias BOUQUEREL, EDF (2017)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

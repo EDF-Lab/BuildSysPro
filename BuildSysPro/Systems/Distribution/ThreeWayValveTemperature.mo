@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.Distribution;
+within BuildSysPro.Systems.Distribution;
 model ThreeWayValveTemperature
 
   parameter Modelica.Units.SI.MassFlowRate m_flow=0.01
@@ -121,25 +121,25 @@ equation
           origin={10,0},
           rotation=180)}),
     Documentation(revisions="<html>
-<p>Hubert Blervaque 02/2013 : Première implémentation.</p>
-<p>Hubert Blervaque 09/2013 : Modification de l'affection de &quot;x&quot; au débit provenant du circuit praimaire pour faciliter les assemblages de régulation (plus on a besoin de chaleur, plus x augmente).</p>
-<p>Benoît Charrier 05/2015 : Suppression des connecteurs T &amp; m_flow.</p>
+<p>Hubert Blervaque 02/2013 : First implementation.</p>
+<p>Hubert Blervaque 09/2013 : Modification of the assignment of &quot;x&quot; to the flow from the primary circuit to facilitate control assemblies (the more heat is needed, the more x increases).</p>
+<p>Benoît Charrier 05/2015 : Deletion of T &amp; m_flow connectors.</p>
 </html>",
       info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Generic model of temperature control of a secondary hydraulic circuit including a pump. Input x is included between 0 and 1, orient thle fluid flow with a three way valve.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Hubert Blervaque 01/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hubert BLERVAQUE, EDF (2013)<br>
 --------------------------------------------------------------</b></p></html>"));
 end ThreeWayValveTemperature;

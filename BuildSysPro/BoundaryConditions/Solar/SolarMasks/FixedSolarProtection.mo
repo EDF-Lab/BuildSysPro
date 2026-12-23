@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.SolarMasks;
+within BuildSysPro.BoundaryConditions.Solar.SolarMasks;
 model FixedSolarProtection
   //Data related to the glazed surface
   parameter Modelica.Units.SI.Distance Hauteur_mur=2.5
@@ -23,7 +23,7 @@ model FixedSolarProtection
       Proportion_cadre*Surface_vitrage)/2
     "Thickness of the frame surrounding the glazing";
   final parameter Modelica.Units.SI.Area Surface_cadre=Proportion_cadre*
-      Surface_vitrage "Surface du cadre";
+      Surface_vitrage "Frame surface";
   final parameter Modelica.Units.SI.Area Surface_vitre=(1 -
       Proportion_cadre)*Surface_vitrage "Glazed surface";
   //Data related to horizontal solar shading
@@ -71,7 +71,7 @@ model FixedSolarProtection
     "Shaded surface created by the presence of both the horizontal shading and the right vertical shading";
   Modelica.Units.SI.Area Composante_mixte_g
     "Shaded surface created by the presence of both the horizontal shading and the left vertical shading";
-Real Repere "Permet le traçage du fonctionnement de l'algorithme";
+Real Repere "Enables tracking of the algorithm's operation";
 Real Cos_Delta_Az=cos((Azimut_surface - Azimut)*Modelica.Constants.pi/180);
 
   Modelica.Blocks.Interfaces.RealInput G[10]
@@ -243,7 +243,7 @@ if abs(Azimut_surface-Azimut)<=89.9 then
       elseif Hauteur_ombre <= (Distance_VC_horizontale + Hauteur_vitrage - Epaisseur_cadre) and Largeur_ombre_gauche <= (Distance_VC_verticale + Hauteur_vitrage - Epaisseur_cadre) then
         S_ombre_cadre := S_ombre - ((largeur_vitrage - 2*Epaisseur_cadre)*(Hauteur_vitrage - 2*Epaisseur_cadre)-(((Distance_VC_horizontale + Hauteur_vitrage - Epaisseur_cadre)-Hauteur_ombre)*((Distance_VC_verticale + largeur_vitrage - Epaisseur_cadre)-Largeur_ombre_gauche)));
         Repere :=106;
-      // 107-109 à préciser si discontinuité mais restera très faible
+      // 107-109 to be specified if discontinuity but will remain very weak
       elseif Hauteur_ombre <= (Distance_VC_horizontale + Hauteur_vitrage) and Largeur_ombre_gauche <= (Distance_VC_verticale + Hauteur_vitrage - Epaisseur_cadre) then
         S_ombre_cadre :=S_ombre - (largeur_vitrage - 2*Epaisseur_cadre)*(Hauteur_vitrage - 2*Epaisseur_cadre);
         Repere :=107;
@@ -276,7 +276,7 @@ if abs(Azimut_surface-Azimut)<=89.9 then
       elseif Hauteur_ombre <= (Distance_VC_horizontale + Hauteur_vitrage - Epaisseur_cadre) and Largeur_ombre_droite <= (Distance_VC_verticale + Hauteur_vitrage - Epaisseur_cadre) then
         S_ombre_cadre := S_ombre - ((largeur_vitrage - 2*Epaisseur_cadre)*(Hauteur_vitrage - 2*Epaisseur_cadre)-(((Distance_VC_horizontale + Hauteur_vitrage - Epaisseur_cadre)-Hauteur_ombre)*((Distance_VC_verticale + largeur_vitrage - Epaisseur_cadre)-Largeur_ombre_droite)));
         Repere :=206;
-      // 207-209 à préciser si discontinuité mais restera très faible
+      // 207-209 to be specified if discontinuity but will remain very weak
       elseif Hauteur_ombre <= (Distance_VC_horizontale + Hauteur_vitrage) and Largeur_ombre_droite <= (Distance_VC_verticale + Hauteur_vitrage - Epaisseur_cadre) then
         S_ombre_cadre :=S_ombre - (largeur_vitrage - 2*Epaisseur_cadre)*(Hauteur_vitrage - 2*Epaisseur_cadre);
         Repere :=207;
@@ -288,7 +288,7 @@ if abs(Azimut_surface-Azimut)<=89.9 then
         Repere :=209;
       end if;
 
-      //Cas impossible (les deux protections latérales actives en même temps)
+      //Impossible case (both lateral protections active at the same time)
     else
         S_ombre_cadre := S_ombre;
         Repere :=10000;
@@ -314,15 +314,15 @@ S_ombre_vitre:=S_ombre - S_ombre_cadre;
 S_lumiere_vitre :=Surface_vitre - S_ombre_vitre;
 
 FacMasqueDir:= (S_lumiere_vitre)/(Surface_vitrage);
-//FacMasqueDir:= min(max(0,1-(max(0,l_protection_horizontale*tan(Elevation*Modelica.Constants.pi/180)/cos((Azimut-Azimut_surface)*Modelica.Constants.pi/180))-Distance_VC_horizontale)/(Hauteur_vitrage-2*Epaisseur_vitrage)),1); //Formule RT2012
+//FacMasqueDir:= min(max(0,1-(max(0,l_protection_horizontale*tan(Elevation*Modelica.Constants.pi/180)/cos((Azimut-Azimut_surface)*Modelica.Constants.pi/180))-Distance_VC_horizontale)/(Glass_Height-2*Glass_Thickness)),1); //Formula RT2012
 
-//cas protection horizontale
+//horizontal protection case
 if l_protection_verticale > 0 then
   FacMasqueDif:=((largeur_vitrage+2*Distance_VC_verticale)*(Hauteur_vitrage+Distance_VC_horizontale))/((largeur_vitrage+2*Distance_VC_verticale)*(Hauteur_vitrage+Distance_VC_horizontale)+(largeur_vitrage+2*Distance_VC_verticale)*l_protection_horizontale+2*(Hauteur_vitrage+Distance_VC_horizontale)*l_protection_horizontale);
-//cas protection horizontale + verticale
+//horizontal + vertical protection case
 elseif l_protection_verticale == 0 then
   FacMasqueDif:=((largeur_vitrage+2*Distance_VC_verticale)*(Hauteur_vitrage+Distance_VC_horizontale)+2*l_protection_horizontale*(Hauteur_vitrage+Distance_VC_horizontale))/((largeur_vitrage+2*Distance_VC_verticale)*(Hauteur_vitrage+Distance_VC_horizontale)+(largeur_vitrage+2*Distance_VC_verticale)*l_protection_horizontale+2*(Hauteur_vitrage+Distance_VC_horizontale)*l_protection_horizontale);
-//FacMasqueDif:=(2/Modelica.Constants.pi)*atan(((Hauteur_vitrage+Distance_VC_horizontale)/2)/l_protection_horizontale); //Formule RT2012
+//FacMasqueDif:=(2/Modelica.Constants.pi)*atan(((Hauteur_vitrage+Distance_VC_horizontale)/2)/l_protection_horizontale); //RT2012 formula
 end if;
 
 //Vector FLUX on a glazing with close mask / output: diffuse, direct, cosi
@@ -392,23 +392,23 @@ Surfaces :={S_ombre_cadre,S_lumiere_cadre,S_ombre_vitre,S_lumiere_vitre};
             140}})),
     Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p> This model is detailed in the report of Rudy Vial (section 5.4) available in the documentation</p>
+<p>This model is detailed in <a href=\"modelica://BuildSysPro/Resources/Documentation/6125-2406-2026-38361-FR_Modelisation_thermique_dynamique_systemes_confort_ete_residentiel.pdf\">6125-2406-2026-38361</a> (section 5.4).</p>
 <p>The modeling is done in two stages. The first approach involves modeling the horizontal protections alone, and the second stage models the vertical protections independently of the horizontal ones. The impact of their combined use will be determined eventually.</p><p>Regarding the horizontal protections:</p>
 <p><img src=\"modelica://BuildSysPro/Resources/Images/Configurationofhorizentalprotections.png\"/></p>
 <p>Regarding the vertical protections:</p>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/Configurationofverticalprotections.png\"/> </p>
-</ul>
+<p><img src=\"modelica://BuildSysPro/Resources/Images/Configurationofverticalprotections.png\"/></p>
 
 <p><u><b>Bibliography</b></u></p>
-<p>For more details, see the report of Rudy Vial (section 5.4) in the documentation.</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/6125-2406-2026-38361-FR_Modelisation_thermique_dynamique_systemes_confort_ete_residentiel.pdf\">Vial, R. (2022). <i>Modélisation thermique dynamique des systèmes dédiés au confort d'été en résidentiel</i>, 6125-2406-2026-38361-FR, EDF R&D.</a></p>
+<p>For more details, see section 5.4.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>None.</p>
 <p><u><b>Validations</b></u></p>
 <p>Non validated model - Rudy VIAL </p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Kods GRISSA NACIB, EDF (2024)<br>
 --------------------------------------------------------------</b></p>
 </html>

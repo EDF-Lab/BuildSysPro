@@ -1,8 +1,8 @@
-﻿within BuildSysPro.Systems.DHW.HeatPump;
+within BuildSysPro.Systems.DHW.HeatPump;
 model HPWaterHeaterPoly_Uniform
 
   // Draw-off scenario parameters
-  parameter Real gain=1 "Mutliplying factor of energy consumption" annotation(Dialog(group = "Draw-off scenario"));
+  parameter Real gain=1 "Multiplying factor of energy consumption" annotation(Dialog(group = "Draw-off scenario"));
   parameter Real T_repeat=86400 "Repeat period [s]" annotation(Dialog(group = "Draw-off scenario"));
   parameter String fileName=Modelica.Utilities.Files.loadResource("modelica://BuildSysPro/Resources/Donnees/Scenarios/Profil_S.csv") "Name of file to read" annotation (Dialog(group = "Draw-off scenario",
         loadSelector(filter="CSV files (*.csv)", caption=
@@ -30,7 +30,7 @@ model HPWaterHeaterPoly_Uniform
     "Heat-up time at 7°C external air for 10->55°C in tank [s]"
     annotation (Dialog(group="Heat pump"));
   parameter Modelica.Units.SI.Volume V_tank=0.2
-    "Heat-up time at 7°C external air for 10->55°C in tank [m3]"
+    "Tank volume [m3]"
     annotation (Dialog(group="Heat pump"));
   parameter Real n_inverter=1 "Inverter compressor efficiency" annotation(Dialog(group = "Heat pump"));
 
@@ -66,21 +66,21 @@ model HPWaterHeaterPoly_Uniform
     annotation (Placement(
         transformation(extent={{100,-20},{140,20}}),iconTransformation(extent={{100,-20},
             {140,20}})));
-  Components.MixedWaterTank mixedWaterTank(
+  BuildSysPro.Systems.DHW.HeatPump.Components.MixedWaterTank mixedWaterTank(
     initialTemperature=initialTemperature,
     tankVolume=tankVolume,
     UA=UA,
     T_amb=T_amb,
     auxiliaryPower=auxiliaryPower)
     annotation (Placement(transformation(extent={{40,2},{74,50}})));
-  BoundaryConditions.Scenarios.DrawOffScenario.DrawOff drawOffScenario(
+  BuildSysPro.BoundaryConditions.Scenarios.DrawOffScenario.DrawOff drawOffScenario(
     gain=gain,
     T_repeat=T_repeat,
     fileName=fileName) annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={30,-50})));
-  Components.WaterHeaterHeatPumpController waterHeaterHeatPumpController(
+  BuildSysPro.Systems.DHW.HeatPump.Components.WaterHeaterHeatPumpController waterHeaterHeatPumpController(
     T_set=T_set,
     activateTOU=activateTOU,
     HP_only=HP_only,
@@ -90,17 +90,17 @@ model HPWaterHeaterPoly_Uniform
     T_min_HP=T_min_HP,
     compSpeed=compSpeed)
     annotation (Placement(transformation(extent={{-38,40},{-8,72}})));
-  Components.WaterHeaterHeatPumpPoly waterHeaterHeatPump(
+  BuildSysPro.Systems.DHW.HeatPump.Components.WaterHeaterHeatPumpPoly waterHeaterHeatPump(
     Pe_max=Pe_max,
     t_heating=t_heating,
     V_tank=V_tank,
     n_inverter=n_inverter)
     annotation (Placement(transformation(extent={{-42,-40},{-12,-10}})));
-  BaseClasses.HeatTransfer.Interfaces.HeatPort_a T_ext "Exterior temperature"
-    annotation (Placement(transformation(extent={{-116,-10},{-96,10}}),
-        iconTransformation(extent={{-160,140},{-140,160}})));
+  BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a T_ext
+    "Exterior temperature" annotation (Placement(transformation(extent={{-116,-10},
+            {-96,10}}), iconTransformation(extent={{-160,140},{-140,160}})));
 protected
-  BaseClasses.HeatTransfer.Sensors.TemperatureSensor T_ext_K
+  BuildSysPro.BaseClasses.HeatTransfer.Sensors.TemperatureSensor T_ext_K
     annotation (Placement(transformation(extent={{-92,-6},{-80,6}})));
   Modelica.Blocks.Sources.RealExpression outletWaterTemperature(y=
         mixedWaterTank.T_tank)
@@ -114,16 +114,20 @@ public
     annotation (Placement(transformation(extent={{100,70},{140,110}}),
       iconTransformation(extent={{100,100},{140,140}})));
 
+  Modelica.Blocks.Interfaces.RealOutput P_elec_aux
+    "Auxiliary electric power [W]" annotation (Placement(transformation(extent={
+            {100,-78},{140,-38}}), iconTransformation(extent={{100,-78},{140,-38}})));
 equation
   P_elec_hp=waterHeaterHeatPump.Pe_tot;
   COP_hp=waterHeaterHeatPump.COP_tot;
+  P_elec_aux=mixedWaterTank.P_aux;
   connect(drawOffScenario.drawoff_flow_rate, mixedWaterTank.m_flow) annotation (
      Line(points={{40,-50},{47.5556,-50},{47.5556,-2}},       color={0,0,127}));
   connect(T_in, drawOffScenario.T_cold) annotation (Line(points={{32,-100},{32,
           -70},{8,-70},{8,-44},{20,-44}},
                                      color={0,0,127}));
-  connect(T_in, mixedWaterTank.T_in) annotation (Line(points={{32,-100},{32,-70},
-          {66.4444,-70},{66.4444,-2}}, color={0,0,127}));
+  connect(T_in, mixedWaterTank.T_in) annotation (Line(points={{32,-100},{32,-70},{66.4444,-70},{66.4444,-2}},
+                                       color={0,0,127}));
   connect(waterHeaterHeatPumpController.OnOff, waterHeaterHeatPump.OnOff)
     annotation (Line(points={{-27,39.0303},{-27,-7}},                     color=
          {255,0,255}));
@@ -132,8 +136,8 @@ equation
                                                                     color={255,
           0,255}));
   connect(waterHeaterHeatPumpController.freq, waterHeaterHeatPump.speed)
-    annotation (Line(points={{-7,49.697},{-4,49.697},{-4,30},{-54,30},{-54,-34},
-          {-45,-34}},          color={0,0,127}));
+    annotation (Line(points={{-7,49.697},{-4,49.697},{-4,30},{-54,30},{-54,-34},{-45,-34}},
+                               color={0,0,127}));
   connect(T_ext_K.port, T_ext)
     annotation (Line(points={{-92,0},{-106,0}},color={191,0,0}));
   connect(outletWaterTemperature.y, drawOffScenario.T_hot) annotation (Line(
@@ -148,11 +152,11 @@ equation
   connect(T_ext_K.T, waterHeaterHeatPumpController.T_air) annotation (Line(
         points={{-80,0},{-60,0},{-60,48},{-50,48},{-50,51.6364},{-39,51.6364}},
         color={0,0,127}));
-  connect(mixedWaterTank.T_sensor, T_tank) annotation (Line(points={{75.8889,28},
-          {90,28},{90,0},{120,0}},         color={0,0,127}));
+  connect(mixedWaterTank.T_sensor, T_tank) annotation (Line(points={{75.8889,28},{90,28},{90,0},{120,0}},
+                                           color={0,0,127}));
   connect(mixedWaterTank.T_sensor, waterHeaterHeatPumpController.T_water)
-    annotation (Line(points={{75.8889,28},{90,28},{90,80},{-66,80},{-66,63.2727},
-          {-39,63.2727}},            color={0,0,127}));
+    annotation (Line(points={{75.8889,28},{90,28},{90,80},{-66,80},{-66,63.2727},{-39,63.2727}},
+                                     color={0,0,127}));
   connect(mixedWaterTank.T_sensor, waterHeaterHeatPump.T_water) annotation (
       Line(points={{75.8889,28},{90,28},{90,80},{-66,80},{-66,-16},{-45,-16}},
                    color={0,0,127}));
@@ -236,10 +240,10 @@ equation
 <li>13cm3 variable speed compressor</li>
 <li>Mantle heat exchanger condenser</li></ul></p>
 <p><u><b>Bibliography</b></u></p>
-<p>K. R. Deutz PhD Thesis 04/2018</p>
-<p><a href=\"modelica://BuildSysPro/Resources/Documentation/Modeling%20and%20Experimental%20Study%20of%20a%20Heat%20Pump%20Water%20Heater%20Cycle.pdf\">Modeling and Experimental Study of a Heat Pump Water Heater Cycle</a> - Purdue Conference - K. R. Deutz 2016</p>
-<p><a href=\"modelica://BuildSysPro/Resources/Documentation/Second%20Order%20Polynomial%20Regression%20for%20a%20standard%20Heat%20Pump%20Water%20Heater%20thermal%20Capacity%20Control%20Algorithm.pdf\">Second Order Polynomial Regression for a standard Heat Pump Water Heater thermal Capacity Control Algorithm</a> - K. R. Deutz 2017</p>
-<p>Detailed and dynamic air source heat pump water heater model : combining a zonal tank model approach with a grey box heat pump model - Applied Energy - K. R. Deutz 2018</p>
+<p>Deutz, K. R. (2018). Optimization of the operating cycle of a residential thermodynamic water heater (Doctoral dissertation, Université de Lyon).</p>
+<p>Deutz, K. R., Cauret, O., Rullière, R., & Haberschill, P. (2016). Modeling and experimental study of a heat pump water heater cycle.</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/Second_Order_Polynomial_Regression_for_a_standard_Heat_Pump_Water_Heater_thermal_Capacity_Control_Algorithm.pdf\">Deutz, K. R., Chen, N., Coince, A.-S., & Cauret, O. (2017). <i>Second Order Polynomial Regression for a standard Heat Pump Water Heater thermal Capacity Control Algorithm</i>, EDF R&D.</a></p>
+<p>Deutz, K. R., Charles, G. L., Cauret, O., Rullière, R., & Haberschill, P. (2018). Detailed and dynamic variable speed air source heat pump water heater model: Combining a zonal tank model approach with a grey box heat pump model. International Journal of Refrigeration, 92, 55-69.</p>
 <p><u><b>Instructions for use</b></u></p>
 <p><ol><li>Take constructor catalogue and fill in the required parameters (tank, heat pump and control characteristics)</li>
 <li>Fill in draw-off scenario parameters</li>
@@ -257,8 +261,8 @@ equation
 <p>Validated model - Kévin Deutz 08/2017</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Kévin DEUTZ, EDF (2017)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

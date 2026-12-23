@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.Irradiation;
+within BuildSysPro.BoundaryConditions.Solar.Irradiation;
 block DirectTrans
   "Compute the direct solar irradiation transmited through a glazing surface"
 extends Modelica.Blocks.Icons.Block;
@@ -51,11 +51,9 @@ elseif choix ==3 then
   PondTransDir := if noEvent(cosi>0) then (if noEvent(cosi>0.8) then TrDir else TrDir*2.5*cosi*(1-0.625*cosi)) else 0;
 elseif choix ==4 then
  // Table formula
-  PondTransDir :=ObsoleteModelica4.Math.tempInterpol1(
-            inc,
-            table,
-            2);             //Modelica.Math.Vectors.interpolate
-
+  PondTransDir := Modelica.Math.Vectors.interpolate(
+            table[:,1],
+            table[:,2], inc, 1);
 else
   PondTransDir := if noEvent(cosi>0) then cosi*TrDir else 0;
 end if;
@@ -93,23 +91,23 @@ end if;
     Documentation(info="<html>
 <p><i><b>Compute the direct solar irradiation transmited through a glazing surface considering the incidence angle</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Relations from RT2000 (French building regulation), Fauconnier, Cardonnel [1983] and proportional weighting of cos i.</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>This model returns the direct irradiation according to the incident irradiation. This information is provided through the <b>FLUX</b> input connector and could be calculated by a solar preprocessing (e.g. <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar.Irradiation.FLUXsurf\"><code>FLUXSurf</code></a> model)</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model (excel sheet comparison) - Aurélie Kaemmerlen 06/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Aurélie Kaemmerlen 06/2012 - Correction de la formule de Fauconnier qui était instable numériquement lorsque cosi était proche de 0 (division par cosi) + sécurisation pour que la pondération soit toujours positive + changement de la formule par défaut</p>
-<p>Aurélie Kaemmerlen 10/2012 - Ajout d'une pondération linéaire en cosi</p>
+<p>Aurélie Kaemmerlen 06/2012 - Correction of Fauconnier's formula which was numerically unstable when cosi was close to 0 (division by cosi) + securing the weighting to be always positive + change of the default formula</p>
+<p>Aurélie Kaemmerlen 10/2012 - Addition of a linear weighting in cosi</p>
 </html>"));
 end DirectTrans;

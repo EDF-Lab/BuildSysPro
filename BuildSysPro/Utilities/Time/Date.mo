@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Utilities.Time;
+within BuildSysPro.Utilities.Time;
 function Date
   input Real t0=0 "Elapsed time in second at t=0";
   input Real t "Elapsed time since t=0 [s]";
@@ -15,21 +15,21 @@ annotation (
 <p>As output, the function calculates the day number of the month in the year at (t0 + t), elapsed time in seconds since 01/01 0:00:00.</p>
 <p><b>N.B.</b> : 0 is the day number of the month on January 1st.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated function - Hassan BOUIA 03/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hassan BOUIA, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",
         revisions="<html>
-<p>Hassan BOUIA 03/2013 - Mise à jour des fonctions de temps en remplacement des anciennes (optimisation temps calcul)</p>
+<p>Hassan BOUIA 03/2013 - Update of time functions to replace old ones (calculation time optimization)</p>
 </html>"));
 end Date;

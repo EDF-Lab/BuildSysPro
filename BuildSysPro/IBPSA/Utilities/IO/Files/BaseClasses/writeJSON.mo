@@ -7,7 +7,7 @@ function writeJSON
 
     external "C" writeJson(ID, varVals, size(varVals,1))
     annotation(Include=" #include \"jsonWriterInit.h\"",
-    IncludeDirectory="modelica://BuildSysPro/Resources/C-Sources");
+    IncludeDirectory="modelica://BuildSysPro/IBPSA/Resources/C-Sources");
 
   annotation (Documentation(info="<html>
 <p>

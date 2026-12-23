@@ -1,9 +1,9 @@
-﻿within BuildSysPro.BaseClasses.HeatTransfer.Components;
+within BuildSysPro.BaseClasses.HeatTransfer.Components;
 model ExtLWR
   "Long wavelength radiation exchanges with the sky and the environment"
 
 parameter Boolean backLWR=false "Model used to calculate exchanges with the soil and the environnement?" annotation(Evaluate=true,HideResult=true,
-  choices(choice=true "Exchanges with the soil", choice=false "Echanges with the sky (default)", radioButtons=true));
+  choices(choice=true "Exchanges with the soil", choice=false "Exchanges with the sky (default)", radioButtons=true));
 
 parameter Boolean use_incl_in=false "Prescribed or fixed tilt of the surface relative to the horizontal" annotation(Evaluate=true,HideResult=true,
   choices(choice=true "Prescribed", choice=false "Fixed", radioButtons=true));
@@ -149,8 +149,8 @@ annotation (
 <li>The sky and the environment are supposed to be isothermal black bodies.</li>
 </ul>
 <p>The radiative net fux exchanged between a wall and the outside is calculated with the function below :</p>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/Equations/FluxGLOEnv.png\"/></p>
-<p>Where <img src=\"modelica://BuildSysPro/Resources/Images/Equations/equation-DUkSL5mr.png\" alt=\"sigma\"/> is the Stefan-Boltzmann constant.</p>
+<p align=\"center\"><i>Flux</i><sub>GLO</sub> = [ &frac12;&middot;(1 + cos(<i>incl</i>))&middot;(<i>T</i><sub>ciel</sub><sup>4</sup> - <i>T</i><sub>S_ext</sub><sup>4</sup>) + &frac12;&middot;(1 - cos(<i>incl</i>))&middot;(<i>T</i><sub>ext</sub><sup>4</sup> - <i>T</i><sub>S_ext</sub><sup>4</sup>) ] &middot; &epsilon;&middot;&sigma;&middot;<i>S</i></p>
+<p>Where &sigma; is the Stefan-Boltzmann constant.</p>
 <p><u><b>Bibliography</b></u></p>
 <p>TF1 CLIM2000</p>
 <p><u><b>Instructions for use</b></u></p>
@@ -170,8 +170,8 @@ annotation (
 <p>Validated model (analytical verification + verification of the coherence of the exchanged fluxes profile) - Aurélie Kaemmerlen 09/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2011)<br>
 Initial model : <a href=\"Modelica.Thermal.HeatTransfer.Components.BodyRadiation\">BodyRadiation</a>, Anton Haumer, Copyright © Modelica Association, Michael Tiller and DLR.<br>
 --------------------------------------------------------------</b></p>

@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.AirFlow.HeatTransfer;
+within BuildSysPro.Building.AirFlow.HeatTransfer;
 model AirRenewal_DynProp "Air renewal - Variable air properties"
 
 extends BuildSysPro.BaseClasses.HeatTransfer.Interfaces.Element1D;
@@ -46,7 +46,7 @@ public
     columns=2:8,
     smoothness=Modelica.Blocks.Types.Smoothness.LinearSegments,
     fileName=
-        "modelica://BuildSysPro/Resources/Donnees/Tables/proprietes_Air.txt")
+        Modelica.Utilities.Files.loadResource("modelica://BuildSysPro/Resources/Donnees/Tables/proprietes_Air.txt"))
     annotation (Placement(transformation(extent={{8,-18},{24,-2}})));
 protected
   Modelica.Blocks.Sources.RealExpression T_in(y=port_a.T)
@@ -155,8 +155,8 @@ See <a href=\"modelica//BuildSysPro.Building.AirFlow.HeatTransfer.AirRenewal\">A
 <p>Validated model - Naixin Chen 07/2016</b></p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Naixin CHEN, EDF (2016)<br>
 --------------------------------------------------------------</b></p>
 </html>", revisions="<html>

@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Weather.Functions;
+within BuildSysPro.BoundaryConditions.Weather.Functions;
 function CalculTsky_withoutRH
   "Compute the sky temperature not knowing the relative humidity"
   input Modelica.Units.SI.Time t "Time";
@@ -8,11 +8,11 @@ function CalculTsky_withoutRH
 
 protected
   constant Real d2r=Modelica.Constants.pi/180;
-  constant Modelica.Units.SI.HeatFlux Isc=1367 "constante solaire";
+  constant Modelica.Units.SI.HeatFlux Isc=1367 "solar constant";
   Modelica.Units.SI.HeatFlux I0
-    "éclairement extraterrestre sur une surface horizontale (hors atmosphère)";
+    "extraterrestrial irradiance on a horizontal surface (outside the atmosphere)";
   Real Kt "clearness index";
-  Real sin_h "sinus de la hauteur du soleil";
+  Real sin_h "sine of the sun elevation angle";
 
 algorithm
   sin_h := G[6];
@@ -25,12 +25,12 @@ algorithm
 <p><i><b>This function returns the sky temperature from the clearness index Kt and the dry bulb temperature.</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This function returns the sky temperature based on the following equation:</p>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/equations/Tciel_sansHR.png\" alt=\"T_ciel=-29-19.9*K_t+1.09*T_seche\"/></p>
+<p align=\"center\"><i>T</i><sub>ciel</sub> = -29 - 19.9 &middot; <i>K</i><sub>t</sub> + 1.09 &middot; <i>T</i><sub>s&egrave;che</sub></p>
 <p>with Kt defined as the ratio between the global horizontal received to the ground and the global horizontal received outside atmosphere.</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Longwave sky radiation parameterizations ,  M. Aubinet, Solar Energy n&deg;53 (version 2) pp. 147-154, 1994 </p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Precautions for use</b></u></p>
 <p>This sky temperature estimation is less precise than the one obtained with <a href=\"modelica://BuildSysPro.BoundaryConditions.Weather.Functions.CalculTsky_withRH\">CalculTsky_withRH model</a>.</p>
 <p>Of course, there are other correlations to calculate the sky temperature.</p>
@@ -38,8 +38,8 @@ algorithm
 <p>Validated model - Amy Lindsay 03/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

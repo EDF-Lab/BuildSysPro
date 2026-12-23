@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.PGS;
+within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.PGS;
 model PGS_stove
 
   import      Modelica.Units.SI;
@@ -93,8 +93,8 @@ parameter SI.Power Pmax=6578 " Maximum power of the PGS stove ";
 parameter SI.Power Pe0=33 " Electrical power consumption at gamma=0 ";
 parameter SI.Power Pel_1=8.88 " Electrical power consumption, slope ";
 parameter SI.Power Pel_sta=330 " Electric power at start phase part 1 ";
-SI.Power Pcmb(start=0) " puissance de combustion ";
-SI.Power Pel(start=0) " puissance électrique consommée ";
+SI.Power Pcmb(start=0) " combustion power ";
+SI.Power Pel(start=0) " electrical power consumption ";
 SI.Power Pgm1(start=0) " Power from combustion gas to m1 ";
 SI.Power Pgm2(start=0) " Power from combustion gas to m2 ";
 SI.Power Pliq(start=0) " Power to liquid through heat exchanger ";
@@ -707,21 +707,21 @@ end when;
 <p>The only output used on this very model is the power delivered to the room (PowerOut.Q_flow)</p>
 <p>Here the combustion's steps are delimited by time parameters, and within each step experimental values are used.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - EIFER 08/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EIFER  (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",
   revisions="<html>
-<p>H. Blervaque 09/2013 :Repositionnement des ic&ocirc;nes des variables d'entrées/sorties</p>
+<p>H. Blervaque 09/2013 : Repositioning of input/output variable icons</p>
 </html>"));
 end PGS_stove;

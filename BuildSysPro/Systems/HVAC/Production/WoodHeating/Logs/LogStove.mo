@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Production.WoodHeating.Logs;
+within BuildSysPro.Systems.HVAC.Production.WoodHeating.Logs;
 model LogStove
 
   import      Modelica.Units.SI;
@@ -33,9 +33,9 @@ SI.Temperature T_P(start=293.15) "Stove's side temperature";
 // ENERGIES
 parameter SI.SpecificEnergy Hpy=125900 "Specific Energy of pyrolysis";
 parameter SI.SpecificEnergy Hevap=2260000 "Latent Heat of Vaporization";
-parameter SI.SpecificEnergy PCS=20000000 "Higher Heating Value - HHV";   // PCS stands for "Pouvoir Calorifique Supérieur"
+parameter SI.SpecificEnergy PCS=20000000 "Higher Heating Value - HHV";   // PCS stands for "Higher Heating Value"
 parameter SI.SpecificEnergy PCI = PCS*(1-H/100)-2512*(9*0.05*(1-H/100)+H/100)
-    "Lower Heating Value - LHV";    // PCI stands for "Pouvoir Calorifique Inférieur"
+    "Lower Heating Value - LHV";    // PCI stands for "Lower Heating Value"
 SI.EnergyFlowRate Qpy "pyrolysis energy flow rate";
 SI.EnergyFlowRate Qevap "vaporization energy flow rate";
 SI.EnergyFlowRate Qcomb "combustion Energy flow rate";
@@ -277,7 +277,7 @@ end if;
   QrPExt=-eP*Modelica.Constants.sigma*S_PExt*(T_P^4-Tpiece^4);
   QrVitre=-eG*Modelica.Constants.sigma*S_Vitre*(T_G^4-Tpiece^4);
 
-//Répartition des flux de chaleurs
+//Heat flux distribution
   Convection.Q_flow=QccPExt;
   Radiation.Q_flow=QrVitre+QrPExt;
 
@@ -553,23 +553,23 @@ end if;
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>The model connects directly to the air node of the heated room. </p>
 <p><u><b>Bibliography</b></u></p>
-<p>detailled model is the note :H-E14-2011-01955-FR</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E14-2011-01955-FR_Modelisation_OSMOSYS_assemblages_residentiel.pdf\">Filfli, S. (2011). <i>Modélisation sous OSMOSYS des assemblages de solutions techniques pour le secteur résidentiel</i>, H-E14-2011-01955-FR, EDF R&D.</a></p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - EIFER 07/2011</p>
 
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",
 revisions="<html>
-<p>Hubert Blervaque - Juin 2012</p>
-<p>Prise en compte du message suivant : <font style=\"color: #ff0000; \">/// Rque Aurélie Kaemmerlen, 10/2011 : ATTENTION, les initialisations sur <code>T_L, T_G et T_P(start=Tpiece)</code> sont invalides car Tpiece n'est pas un paramètre mais une variable. Cette initialisation n'est donc pas utilisée par Dymola</font></p>
+<p>Hubert Blervaque - June 2012</p>
+<p>Consideration of the following message: <font style=\"color: #ff0000; \">/// Remark Aurélie Kaemmerlen, 10/2011: WARNING, initializations on <code>T_L, T_G and T_P(start=Tpiece)</code> are invalid because Tpiece is not a parameter but a variable. This initialization is therefore not used by Dymola</font></p>
 </html>"));
 end LogStove;

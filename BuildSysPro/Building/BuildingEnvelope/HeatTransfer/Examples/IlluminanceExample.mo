@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Examples;
+within BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Examples;
 model IlluminanceExample
   "Example of glazings assembly to compute natural lighting"
 extends Modelica.Icons.Example;
@@ -109,19 +109,19 @@ equation
     __Dymola_experimentSetupOutput,
     Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Benoît CHARRIER, EDF (2015)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

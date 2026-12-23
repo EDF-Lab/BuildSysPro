@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="25 15 460 570" preserveAspectRatio="xMidYMid meet">
+  <!-- Ligne de sol signature BuildSysPro (points et tirets) -->
+  <g id="ground-signature">
+    <line x1="45" y1="570" x2="195" y2="570" stroke="#78BE20" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="210" cy="570" r="5" fill="#78BE20"/>
+    <circle cx="225" cy="570" r="5" fill="#78BE20"/>
+    <line x1="240" y1="570" x2="310" y2="570" stroke="#78BE20" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="325" cy="570" r="5" fill="#0062A8"/>
+    <line x1="340" y1="570" x2="455" y2="570" stroke="#0062A8" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Socle technique -->
+  <rect x="150" y="525" width="200" height="26" rx="6" fill="#FFFFFF" stroke="#3C9628" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="130" y1="551" x2="370" y2="551" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Corps principal du ballon thermodynamique -->
+  <path d="M 120 80 Q 250 20 380 80 L 380 525 Q 250 540 120 525 Z" 
+        fill="#FFFFFF" stroke="#0062A8" stroke-width="9" stroke-linejoin="round"/>
+
+  <!-- Calotte supérieure monoline -->
+  <path d="M 120 80 Q 250 30 380 80 Q 250 100 120 80 Z" 
+        fill="#FFFFFF" stroke="#0062A8" stroke-width="7"/>
+
+  <!-- Fenêtre centrale verticale de stratification thermique de l'eau -->
+  <rect x="225" y="120" width="50" height="280" rx="25" fill="#FFFFFF" stroke="#0062A8" stroke-width="7"/>
+
+  <!-- Échangeur serpentin interne thermodynamique -->
+  <path d="M 250 150 Q 275 170 250 190 Q 225 210 250 230 Q 275 250 250 270 Q 225 290 250 310 Q 275 330 250 350 Q 225 370 250 390" 
+        fill="none" stroke="#78BE20" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Échelle de stratification thermique -->
+  <line x1="195" y1="150" x2="215" y2="150" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+  <text x="145" y="156" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#EF4444">60°C</text>
+
+  <line x1="195" y1="260" x2="215" y2="260" stroke="#78BE20" stroke-width="6" stroke-linecap="round"/>
+  <text x="145" y="266" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#78BE20">45°C</text>
+
+  <line x1="195" y1="370" x2="215" y2="370" stroke="#0062A8" stroke-width="6" stroke-linecap="round"/>
+  <text x="145" y="376" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#0062A8">15°C</text>
+
+  <!-- Module de commande et affichage digital -->
+  <g id="control-panel">
+    <rect x="175" y="430" width="150" height="65" rx="12" fill="#FFFFFF" stroke="#0062A8" stroke-width="7" stroke-linejoin="round"/>
+    <text x="195" y="470" font-family="system-ui, sans-serif" font-size="30" font-weight="800" fill="#78BE20">55°</text>
+    <text x="250" y="462" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0062A8">ECS</text>
+    <circle cx="305" cy="452" r="6" fill="#78BE20"/>
+    <line x1="250" y1="478" x2="290" y2="478" stroke="#78BE20" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="300" cy="478" r="4" fill="#0062A8"/>
+  </g>
+
+  <!-- Tuyauteries hydrauliques latérales gauche -->
+  <!-- Sortie ECS / Départ eau chaude sanitaire (Haut - Rouge) -->
+  <path d="M 120 150 L 65 150 Q 45 150 45 170 L 45 205" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="120" cy="150" r="11" fill="#FFFFFF" stroke="#EF4444" stroke-width="7"/>
+  <path d="M 33 190 L 45 208 L 57 190" fill="none" stroke="#EF4444" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="55" y="135" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#EF4444">CHAUD</text>
+
+  <!-- Entrée eau froide sanitaire (Bas - Bleu) -->
+  <path d="M 45 400 L 45 370 Q 45 350 65 350 L 120 350" fill="none" stroke="#0062A8" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="120" cy="350" r="11" fill="#FFFFFF" stroke="#0062A8" stroke-width="7"/>
+  <path d="M 33 385 L 45 370 L 57 385" fill="none" stroke="#0062A8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="55" y="335" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0062A8">FROID</text>
+
+  <!-- Vase d'expansion / ballon tampon latéral droit -->
+  <g id="expansion-vessel">
+    <rect x="405" y="225" width="55" height="110" rx="27" fill="#FFFFFF" stroke="#EF4444" stroke-width="7" stroke-linejoin="round"/>
+    <line x1="380" y1="280" x2="405" y2="280" stroke="#0062A8" stroke-width="8" stroke-linecap="round"/>
+    <text x="415" y="286" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#EF4444">EXP</text>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.DHW.HeatPump.Components;
+within BuildSysPro.Systems.DHW.HeatPump.Components;
 model WaterHeaterHeatPumpController
   "Simple Hysteresis control with Time of Use switch and Auto mode"
 
@@ -154,17 +154,17 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>For detailed documentation, see <a href=\"BuildSysPro.Systems.DHW.HeatPump.Components.WaterHeaterHeatPumpPoly\"><code>WaterHeaterHeatPumpPoly</code></a> model.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Kévin Deutz 08/2017</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Kévin DEUTZ, EDF (2017)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

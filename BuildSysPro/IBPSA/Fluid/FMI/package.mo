@@ -2,7 +2,6 @@ within BuildSysPro.IBPSA.Fluid;
 package FMI "Package with base classes that facilitate exporting models as an FMU"
   extends Modelica.Icons.Package;
 
-
   annotation (preferredView="info", Documentation(info="<html>
 <p>
 This package contains blocks that serve as containers for exporting

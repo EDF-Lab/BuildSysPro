@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.Distribution;
+within BuildSysPro.Systems.Distribution;
 model Fan
 
 // INPUT VARIABLES :
@@ -15,26 +15,26 @@ model Fan
 
 //  Weighting coefficients //RatioQ= C1*RatioDV^2+C2*RatioDV+C3"
 
-  parameter Real C1=0                                                                                    annotation (Dialog(group="Coefficients de la caractéristique identifiée, égaux à zéro dans le cas de l'utilisation d'une courbe par défaut"));
+  parameter Real C1=0                                                                                    annotation (Dialog(group="Coefficients of the identified characteristic, equal to zero in the case of using a default curve"));
 
-  parameter Real C2=0                                                                                     annotation (Dialog(group="Coefficients de la caractéristique identifiée, égaux à zéro dans le cas de l'utilisation d'une courbe par défaut"));
+  parameter Real C2=0                                                                                     annotation (Dialog(group="Coefficients of the identified characteristic, equal to zero in the case of using a default curve"));
 
-  parameter Real C3=0                                                                                  annotation (Dialog(group="Coefficients de la caractéristique identifiée, égaux à zéro dans le cas de l'utilisation d'une courbe par défaut"));
+  parameter Real C3=0                                                                                  annotation (Dialog(group="Coefficients of the identified characteristic, equal to zero in the case of using a default curve"));
 
 // Nominal characteristics
 
   parameter Modelica.Units.SI.VolumeFlowRate DVanom=0.0063
     "Air volume flow at nominal point           "
-    annotation (Dialog(group="Caractéristiques nominales"));
+    annotation (Dialog(group="Nominal characteristics"));
 
   parameter Modelica.Units.SI.Power Qfannom=1119 "Actual electrical power consumed by the fan
 at nominal point (losses in the fan, transmission and motor included)"
-    annotation (Dialog(group="Caractéristiques nominales"));
+    annotation (Dialog(group="Nominal characteristics"));
 
  // OUTPUT VARIABLES
 
- /* Modelica.Blocks.Interfaces.RealOutput Qfan "Puissance électrique réelle consommée par le ventilateur (pertes dans le ventilateur, transmission et moteur
-incluses)";*/
+ /* Modelica.Blocks.Interfaces.RealOutput Qfan "Actual electrical power consumed by the fan (losses in the fan, transmission and motor
+included)";*/
 
 protected
     Real RatioDV; //ratio of air flow to nominal flow (volume)  [%]
@@ -112,19 +112,19 @@ annotation (Placement(transformation(extent={{20,-4},{60,36}}),
         iconTransformation(extent={{-100,-10},{-60,30}})),
               Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Sila Filfli - 01/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Sila FILFLI, EDF (2011)<br>
 --------------------------------------------------------------</b></p></html>"), Icon(graphics={
         Rectangle(

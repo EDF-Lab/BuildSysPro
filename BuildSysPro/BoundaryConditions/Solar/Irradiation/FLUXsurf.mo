@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Solar.Irradiation;
+within BuildSysPro.BoundaryConditions.Solar.Irradiation;
 model FLUXsurf "Calculation of irradiance on a particular surface"
 
   parameter Modelica.Units.NonSI.Angle_deg azimut
@@ -120,7 +120,7 @@ annotation (Documentation(info="<html>
 <p><img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/GLOH_extraterrestre.png\"/></p>
 <p>where n is the calendar day (day number within the month) and Isc the solar constant (in this model Isc = 1367 W / m²). </p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Model which takes as input the vector G from a weather reader to calculate the surface irradiance on a particular surface (tilt and orientation given). G contains:</p>
 <ul>
@@ -135,36 +135,36 @@ annotation (Documentation(info="<html>
 </ul>
 <p>You can choose which diffuse model to use. The isotropic diffuse model is considered more conservative (tendency to underestimate the incident radiation on an inclined plane) but is easier to use. The diffuse model Hay Davies Klucher Reindl (HDKR) is preferred in solar applications (photovoltaic, solar thermal ...).</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model: </p>
  <ul>
  <li> Aurélie Kaemmerlen 02/2011:
 Validation of similar model developed for BESTEST (time in RST) and DIRH and GLOH input fluxes: verification with TRNSYSv16: TMY reading with Type89i and calculation of incidents fluxes with Type16g
 Analytical Validation (Via Excel calculations) on the model parametrization: type of weather, type of average and flows considered </li>
- <li>Amy Lindsay 03/2013: validation du modèle de diffus HDKR sur données d'ensoleillement à PV ZEN </li>
+ <li>Amy Lindsay 03/2013: validation of the HDKR diffuse model on sunlight data at PV ZEN </li>
  </ul>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
 <p>Aurélie Kaemmerlen 02/2011 :</p>
 <p><ul>
-<li>Ajout de la paramétrisation de la moyenne des flux mesurés (Booléen MoyFlux) et du choix des flux en entrée</li>
-<li>Correction dans le calcul du cosi : il manquait le paramètre h0 !</li>
+<li>Addition of parameterization for the average of measured fluxes (MoyFlux Boolean) and choice of input fluxes</li>
+<li>Correction in the calculation of cosi: parameter h0 was missing!</li>
 </ul></p>
 <p><br>Aurélie Kaemmerlen 05/2011 : </p>
 <p><ul>
-<li>Ajout de sorties : hauteur et azimut du soleil, Rayonnement incident diffus provenant du sol</li>
-<li>Vecteur Gh de dimension 9 (anciennement 6) pour ajouter les entrées CoupleFlux, MoyFlux et dt</li>
-<li>Ajout d'une sécurité pour éviter un flux direct infini : sin_h&gt;0.01 au lieu de &gt;0 pour le calcul de FDIRN/FDIRH</li>
+<li>Addition of outputs: sun elevation and azimuth, diffuse incident solar radiation from the ground</li>
+<li>Gh vector of dimension 9 (formerly 6) to add inputs CoupleFlux, MoyFlux, and dt</li>
+<li>Addition of a safety feature to avoid infinite direct flux: sin_h&gt;0.01 instead of &gt;0 for FDIRN/FDIRH calculation</li>
 </ul></p>
-<p><br>Hassan Bouia 03/2013 : Simplication du calcul solaire - attention nouvelle dimension du vecteur <b>Gh</b> renommé en <b>G</b></p>
-<p>Amy Lindsay 03/2013 : Ajout du paramètre diffus_isotrope pour choisir entre un modèle de diffus isotrope ou le modèle de diffus HDKR</p>
-<p>Aurélie Kaemmerlen 09/2013 : Ajout du choix de mettre un albédo variable (mesures BESTLAB par exemple) et ajout d'un max entre 0 et DIRN pour éviter les valeurs négatives au lever-coucher de soleil</p>
+<p><br>Hassan Bouia 03/2013 : Simplification of solar calculation - pay attention to new dimension of vector <b>Gh</b> renamed to <b>G</b></p>
+<p>Amy Lindsay 03/2013 : Addition of parameter diffus_isotrope to choose between an isotropic diffuse model or the HDKR diffuse model</p>
+<p>Aurélie Kaemmerlen 09/2013 : Addition of choice to set a variable albedo (e.g. BESTLAB measurements) and addition of a max between 0 and DIRN to avoid negative values at sunrise/sunset</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=false,extent={{-100,-100},
             {100,100}},
         grid={1,1},

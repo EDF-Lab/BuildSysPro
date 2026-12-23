@@ -1,42 +1,42 @@
-﻿within BuildSysPro.BaseClasses.HeatTransfer.Components;
+within BuildSysPro.BaseClasses.HeatTransfer.Components;
 model LinearExtLWR
-  "Echanges thermique par rayonnement en grande longueur d'onde"
+  "Thermal exchanges by longwave radiation"
 
-// Paramètres publics
+// Public parameters
   parameter Modelica.Units.SI.Area S=1 "Surface";
-parameter Real eps=0.5 "Emissivité";
+parameter Real eps=0.5 "Emissivity";
 parameter Real skyViewFactor
-    "Facteur de forme moyen entre les parois et le ciel (exemple: skyViewFactor(toiture terrase)=1, skyViewfactor(paroi verticale en environnement dégagé)=0.5)";
+    "Average view factor between walls and sky (example: skyViewFactor(flat roof)=1, skyViewFactor(vertical wall in open environment)=0.5)";
 
-// Composants publics
+// Public components
   BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a T_sky
-    "Température du ciel" annotation (Placement(transformation(extent={{-100,-50},
+    "Sky temperature" annotation (Placement(transformation(extent={{-100,-50},
             {-80,-30}}, rotation=0)));
   BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a T_ext
-    "Température extérieure (de l'environnement)" annotation (Placement(
+    "Outdoor temperature (environment)" annotation (Placement(
         transformation(extent={{-100,30},{-80,50}}, rotation=0)));
   BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_b Ts_ext
-    "Température de surface de la paroi" annotation (Placement(transformation(
+    "Wall surface temperature" annotation (Placement(transformation(
           extent={{80,-10},{100,10}}, rotation=0), iconTransformation(extent={{
             80,-10},{100,10}})));
 
-// Paramètres protégés
+// Protected parameters
 protected
   parameter Modelica.Units.SI.Temperature TcielConst=263.15
-    "Estimation de la température de Ciel";
+    "Estimation of the sky temperature";
   parameter Modelica.Units.SI.Temperature TenvConst=283.15
-    "Estimation de la température d'environnement";
+    "Estimation of the environmental temperature";
   parameter Modelica.Units.SI.Temperature TsurfConst=288.15
-    "Estimation de la température de surface des parois";
+    "Estimation of the wall surface temperature";
 
-// Composants internes
+// Internal components
   BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor GLOenv(G=(1 -
         skyViewFactor)*S*Modelica.Constants.sigma*eps*(TenvConst^2 + TsurfConst
-        ^2)*(TenvConst + TsurfConst)) "Echange GLO avec l'environnement"
+        ^2)*(TenvConst + TsurfConst)) "Longwave radiation exchange with the environment"
     annotation (Placement(transformation(extent={{-16,24},{16,56}})));
   BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor GLOciel(G=
         skyViewFactor*S*Modelica.Constants.sigma*eps*(TcielConst^2 + TsurfConst
-        ^2)*(TcielConst + TsurfConst)) "Echange GLO avec le ciel"
+        ^2)*(TcielConst + TsurfConst)) "Longwave radiation exchange with the sky"
     annotation (Placement(transformation(extent={{-18,-57},{16,-23}})));
 equation
   connect(GLOciel.port_b, Ts_ext) annotation (Line(
@@ -140,11 +140,11 @@ annotation (
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>Verify that the conditions of use are close enough to <img src=\"modelica://BuildSysPro/Resources/Images/equations/LinearGLO/equation14.png\" alt=\"T_envConst=283.15\"/> K and <img src=\"modelica://BuildSysPro/Resources/Images/equations/LinearGLO/equation15.png\" alt=\"T_cielConst=T_extConst-20\"/> = 263.15 K.</p>
 <p><u><b>Validations</b></u></p>
-<p>Modèle validé - Gilles PLESSIS 12/2012</p>
+<p>Validated model - Gilles PLESSIS 12/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2012)<br>
 Initial model : <a href=\"Modelica.Thermal.HeatTransfer.Components.BodyRadiation\">BodyRadiation</a>, Anton Haumer, Copyright © Modelica Association, Michael Tiller and DLR.<br>
 --------------------------------------------------------------</b></p>

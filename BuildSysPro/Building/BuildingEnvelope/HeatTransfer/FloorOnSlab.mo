@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.BuildingEnvelope.HeatTransfer;
+within BuildSysPro.Building.BuildingEnvelope.HeatTransfer;
 model FloorOnSlab
   "Slab-on-grade floor model - generic floor model - conventional, resistive or water-based heating floor"
 
@@ -25,6 +25,7 @@ model FloorOnSlab
 // Thermophysical parameters
   replaceable parameter BuildSysPro.Utilities.Records.GenericWall caracParoi
     "Floor characteristics (including those of the ground under the floor if SurEquiValentTerre = False)"
+    constrainedby BuildSysPro.Utilities.Records.GenericWall
     annotation (choicesAllMatching=true, Dialog(group=
           "Floor parameters"));
   replaceable parameter BuildSysPro.Utilities.Records.GenericSolid caracTerre=BuildSysPro.Utilities.Data.Solids.SoilClaySilt()
@@ -94,7 +95,6 @@ model FloorOnSlab
 
 
 
-protected
   BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor thermalConductor(G=hs_int*
         S)
     annotation (Placement(transformation(extent={{51,22},{72,42}})));
@@ -114,17 +114,16 @@ protected
     mat={caracTerre}) if SurEquivalentTerre
     annotation (Placement(transformation(extent={{-56,6},{-36,26}})));
 
-public
   BaseClasses.HeatTransfer.Interfaces.HeatPort_a T_ground
                                                       if not (CLfixe)
     "Ground temperature" annotation (Placement(transformation(extent={{-100,-40},
             {-80,-20}}), iconTransformation(extent={{-120,-10},{-100,10}})));
 
-protected
+
   BaseClasses.HeatTransfer.Interfaces.HeatPort_a NoeudTsol "Ground temperature"
     annotation (Placement(transformation(extent={{-65,-7},{-68,-10}})));
 
-public
+
   BuildSysPro.Systems.HVAC.Emission.RadiantFloor.RadiantHeatingFloor
     PlancherActifEau[nD](
     Ltube=Ltube/nD*(0.1:1.8/(nD - 1):1.9),
@@ -271,41 +270,41 @@ Documentation(info="<html>
 <p>Inner floor on a slab-on-grade floor model with a boundary condition on underside temperature (ground temperature). Modelling considers only the 1D conduction within the floor and the ground. On the upper side, convection and long wavelengths exchanges are modelled by a global surface exchange coefficient <code>hs</code>. The optional parameter <code>RadInterne</code> allows to take into account short wavelengths flows.</p>
 <p>The parameter <code>SurEquiValentTerre</code> allows to take into account a ground layer whose thickness, mesh and type (clay/silt or sand/gravel) are defined in the <i>Ground parameters</i> section. In case this parameter is False the ground constituent material must be considered in the <code>CaracParoi</code> parameter.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Complete the parameters regarding the type of models, inclusion of short wavelengths solar flux as well as a layer of a ground equivalent under the floor.</p>
 <p>Complete the parameters of the slab / floor especially on the surface, the surface exchange coefficient and the characteristics of materials used. If <code>SurEquivalentTerre</code> = True is selected, fill in the <i>Groud Parameters</i> section information on the thickness of this layer and its discretization.</p>
 <p>Complete the parameters for initialisation.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Gilles Plessis 06/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
 <p>Aurélie Kaemmerlen 02/2011 : </p>
 <ul>
-<li>Ajout du choix de considérer ou non les flux CLO sur la face interne via le booléen RadInterne </li>
-<li>Ajout d'une liste déroulante pour le choix des matériaux via l'annotation(choicesAllMatching=true)</li>
+<li>Added the choice to consider or not the CLO fluxes on the inner face via the boolean RadInterne</li>
+<li>Added a dropdown list for the choice of materials via the annotation(choicesAllMatching=true)</li>
 </ul>
-<p>Vincent Magnaudeix 03/2012 : Ajout d'un noeud de température pour une connection à une température de sol variable</p>
-<p>Aurélie Kaemmerlen 05/2011 : Modification du nom du connecteur CLOabs changé en FluxAbsInt</p>
+<p>Vincent Magnaudeix 03/2012: Added a temperature node for a connection to a variable ground temperature</p>
+<p>Aurélie Kaemmerlen 05/2011 : Changed the name of the CLOabs connector to FluxAbsInt</p>
 <p>Gilles Plessis 06/2012 :</p>
 <ul>
-<li>Fusion des anciens modèles pour considérer le sol ou non</li>
-<li>Insertion du record ParoiGenerique pour le paramètrage des caractéristiques de la paroi sous une forme &quot;replaceable&quot;</li>
+<li>Fusion of the old models to consider the ground or not</li>
+<li>Insertion of the GenericWall record for the parameterization of the wall characteristics in a 'replaceable' form</li>
 </ul>
-<p>Aurélie Kaemmerlen 07/2012 : Modification similaires à celles effectuées sur la paroi classique</p>
+<p>Aurélie Kaemmerlen 07/2012: Similar changes to those made on the classic wall</p>
 <ul>
-<li>Intégration de l'option permettant d'en faire un plancher chauffant à eau, Modification du paramètre par défaut pour hint (5.88 au lieu de 1)</li>
-<li>Intégration du modèle partiel de plancher chauffant électrique.</li>
+<li>Integration of the option to make it a water heating floor, Modification of the default parameter for hint (5.88 instead of 1)</li>
+<li>Integration of the partial model of electric heating floor.</li>
 </ul>
-<p><br>Amy Lindsay 03/2014 : changement des FluxSolInput en RealInput pour les flux absorbés intérieur pour éviter les confusions (ces flux absorbés en GLO ou en CLO peuvent non seulement provenir du soleil, mais aussi d'autres sources radiatives)</p>
-<p>Benoît Charrier 12/2015 : ajout du paramètre caracTerre permettant de changer les caractéristiques physiques du sol</p>
+<p><br>Amy Lindsay 03/2014 : changed FluxSolInput to RealInput for internal absorbed fluxes to avoid confusion (these absorbed fluxes in GLO or CLO can come not only from the sun, but also from other radiative sources)</p>
+<p>Benoît Charrier 12/2015 : added the caracTerre parameter to change the physical characteristics of the ground</p>
 <p>Mathias Bouquerel 07/2019 : the calculation of the wall U-value is added (takes into account the wall composition and heat transfer coefficients).</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{

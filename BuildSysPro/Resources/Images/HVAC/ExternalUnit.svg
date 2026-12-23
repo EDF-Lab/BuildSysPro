@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 20 555 385" preserveAspectRatio="xMidYMid meet">
+  <!-- Ligne de sol signature BuildSysPro (points et tirets) -->
+  <g id="ground-signature">
+    <line x1="25" y1="392" x2="310" y2="392" stroke="#78BE20" stroke-width="8" stroke-linecap="round"/>
+    <line x1="330" y1="392" x2="370" y2="392" stroke="#78BE20" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="390" cy="392" r="5" fill="#78BE20"/>
+    <circle cx="408" cy="392" r="5" fill="#78BE20"/>
+    <line x1="428" y1="392" x2="495" y2="392" stroke="#78BE20" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="515" cy="392" r="5" fill="#78BE20"/>
+    <line x1="535" y1="392" x2="560" y2="392" stroke="#78BE20" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Pieds de fixation antivibratiles -->
+  <g id="mounting-feet">
+    <rect x="80" y="358" width="70" height="24" rx="6" fill="#FFFFFF" stroke="#3C9628" stroke-width="8" stroke-linejoin="round"/>
+    <line x1="65" y1="382" x2="165" y2="382" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+    <rect x="385" y="358" width="70" height="24" rx="6" fill="#FFFFFF" stroke="#3C9628" stroke-width="8" stroke-linejoin="round"/>
+    <line x1="370" y1="382" x2="470" y2="382" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Châssis principal de la PAC -->
+  <rect x="30" y="28" width="510" height="330" rx="18" fill="#FFFFFF" stroke="#0062A8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Séparation compartiment aéraulique / technique -->
+  <line x1="375" y1="28" x2="375" y2="358" stroke="#0062A8" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Compartiment aéraulique gauche : Grille et ventilateur -->
+  <g id="fan-compartment">
+    <circle cx="202" cy="193" r="135" fill="#FFFFFF" stroke="#0062A8" stroke-width="8"/>
+    <circle cx="202" cy="193" r="100" fill="none" stroke="#334155" stroke-width="5" stroke-dasharray="12 10"/>
+    <circle cx="202" cy="193" r="65" fill="none" stroke="#0062A8" stroke-width="6"/>
+
+    <!-- Grille cruciforme -->
+    <line x1="67" y1="193" x2="337" y2="193" stroke="#334155" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+    <line x1="202" y1="58" x2="202" y2="328" stroke="#334155" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+
+    <!-- Flux d'air extérieur -->
+    <path d="M 50 125 Q 100 145 145 165" fill="none" stroke="#78BE20" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 45 193 L 135 193" fill="none" stroke="#78BE20" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 50 260 Q 100 240 145 220" fill="none" stroke="#78BE20" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Pales et moyeu -->
+    <g id="fan-blades" transform="translate(202, 193)">
+      <path d="M 0 -22 C 26 -52 40 -90 16 -115 C -6 -108 -12 -68 0 -22 Z" fill="#FFFFFF" stroke="#78BE20" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M 4 -32 C 15 -55 20 -80 8 -98" fill="none" stroke="#A8D030" stroke-width="4.5" stroke-linecap="round"/>
+      
+      <path d="M 22 0 C 52 26 90 40 115 16 C 108 -6 68 -12 22 0 Z" fill="#FFFFFF" stroke="#78BE20" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M 32 4 C 55 15 80 20 98 8" fill="none" stroke="#A8D030" stroke-width="4.5" stroke-linecap="round"/>
+      
+      <path d="M 0 22 C -26 52 -40 90 -16 115 C 6 108 12 68 0 22 Z" fill="#FFFFFF" stroke="#78BE20" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M -4 32 C -15 55 -20 80 -8 98" fill="none" stroke="#A8D030" stroke-width="4.5" stroke-linecap="round"/>
+      
+      <path d="M -22 0 C -52 -26 -90 -40 -115 -16 C -108 6 -68 12 -22 0 Z" fill="#FFFFFF" stroke="#78BE20" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M -32 -4 C -55 -15 -80 -20 -98 -8" fill="none" stroke="#A8D030" stroke-width="4.5" stroke-linecap="round"/>
+      
+      <circle cx="0" cy="0" r="26" fill="#FFFFFF" stroke="#0062A8" stroke-width="7"/>
+      <circle cx="0" cy="0" r="11" fill="#78BE20"/>
+    </g>
+  </g>
+
+  <!-- Compartiment technique droit -->
+  <g id="technical-compartment">
+    <rect x="395" y="48" width="125" height="135" rx="10" fill="#FFFFFF" stroke="#0062A8" stroke-width="7" stroke-linejoin="round"/>
+    
+    <circle cx="420" cy="78" r="9" fill="#78BE20"/>
+    <line x1="440" y1="78" x2="500" y2="78" stroke="#0062A8" stroke-width="7" stroke-linecap="round"/>
+    
+    <circle cx="420" cy="98" r="4.5" fill="#0062A8"/>
+    <line x1="434" y1="98" x2="460" y2="98" stroke="#0062A8" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="472" cy="98" r="4.5" fill="#78BE20"/>
+    <circle cx="486" cy="98" r="4.5" fill="#78BE20"/>
+    
+    <line x1="412" y1="125" x2="505" y2="125" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+    <line x1="412" y1="145" x2="505" y2="145" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+    <line x1="412" y1="165" x2="505" y2="165" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Boîtier vannes & raccordements -->
+    <rect x="408" y="215" width="85" height="110" rx="8" fill="#FFFFFF" stroke="#0062A8" stroke-width="7" stroke-linejoin="round"/>
+    
+    <circle cx="432" cy="245" r="12" fill="#FFFFFF" stroke="#EF4444" stroke-width="7"/>
+    <circle cx="432" cy="245" r="5" fill="#EF4444"/>
+    <path d="M 432 257 L 432 295 Q 432 312 452 312 L 560 312" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round"/>
+    
+    <circle cx="432" cy="285" r="12" fill="#FFFFFF" stroke="#0062A8" stroke-width="7"/>
+    <circle cx="432" cy="285" r="5" fill="#0062A8"/>
+    <path d="M 444 285 L 495 285 Q 515 285 515 305 L 515 335 Q 515 345 530 345 L 560 345" fill="none" stroke="#0062A8" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

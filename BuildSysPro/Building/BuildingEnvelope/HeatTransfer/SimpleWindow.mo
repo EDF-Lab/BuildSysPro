@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.BuildingEnvelope.HeatTransfer;
+within BuildSysPro.Building.BuildingEnvelope.HeatTransfer;
 model SimpleWindow "Simple model of glazing"
 
 // General properties
@@ -79,9 +79,9 @@ protected
         rotation=0,
         origin={-76,10})));
 
-  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor echange_int(G=hs_int*
+  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor convection_int(G=hs_int*
         S) annotation (Placement(transformation(extent={{52,-70},{72,-50}})));
-  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor echange_ext(G=hs_ext*
+  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor convection_ext(G=hs_ext*
         S) annotation (Placement(transformation(extent={{-70,-70},{-50,-50}})));
 
 Modelica.Blocks.Math.Gain FluxAbsorbe(k=S*Abs)                     annotation (Placement(transformation(extent={{-10,-10},
@@ -133,11 +133,11 @@ equation
     volet_internal=0;
   end if;
 
-  connect(echange_ext.port_b, Ts_ext) annotation (Line(
+  connect(convection_ext.port_b, Ts_ext) annotation (Line(
       points={{-51,-60},{-30,-60},{-30,-30}},
       color={255,0,0},
       smooth=Smooth.None));
-  connect(T_ext, echange_ext.port_a) annotation (Line(
+  connect(T_ext, convection_ext.port_a) annotation (Line(
       points={{-90,-30},{-90,-60},{-69,-60}},
       color={191,0,0},
       smooth=Smooth.None));
@@ -149,11 +149,11 @@ equation
       points={{7,-60},{20,-60},{20,-30},{30,-30}},
       color={255,0,0},
       smooth=Smooth.None));
-  connect(Ts_int, echange_int.port_a) annotation (Line(
+  connect(Ts_int, convection_int.port_a) annotation (Line(
       points={{30,-30},{28,-30},{28,-60},{53,-60}},
       color={255,0,0},
       smooth=Smooth.None));
-  connect(echange_int.port_b, T_int) annotation (Line(
+  connect(convection_int.port_b, T_int) annotation (Line(
       points={{71,-60},{90,-60},{90,-30}},
       color={255,0,0},
       smooth=Smooth.None));
@@ -231,8 +231,8 @@ equation
 <li>If the shutter is fully closed, increased thermal resistance of an additional thermal resistance, evaluated at 0.2 m&sup2;K / W (PVC thickness of 12 mm approx.)</li>
 </ul>
 <p><u><b>Bibliography</b></u></p>
-<p><a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Window\"><code>Window</code></a> model modified in order to obtain a linear time-invariant model for the purposes of cities study.</p>
-<p>CSTB. 2005. Guide réglementaire RT 2005. Règle d&apos;application Th-Bât Th-U 3/5 Parois vitrées.</p>
+<p><a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Window\"><code>window</code></a> model modified in order to obtain a linear time-invariant model for the purposes of cities study.</p>
+<p>CSTB. 2005. Regulatory guide RT 2005. Th-Bât Th-U application rule 3/5 Glass walls.</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>The thermal ports <code>T_ext</code> and <code>T_int</code> must be connected to temperature nodes (connect <code>T_ext</code> to <code>T_dry</code> of <a href=\"modelica://BuildSysPro.BoundaryConditions.Weather.Meteofile\"><code>Meteofile</code></a>). The external incident flows <code>FluxIncExt</code> and <code>FluxTr</code> come from the solar boundary conditions model <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar.Irradiation.SolarBC\"><code>SolarBC</code></a>. The correspondence between their settings must be made.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
@@ -241,40 +241,40 @@ equation
 <p>Validated model - Gilles Plessis 03/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Gilles PLESSIS, EDF (2013)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Gilles PLESSIS, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Amy Lindsay 03/2014 : ajout de la possibilité de commander un volet (fermeture_volet qui varie entre 0 et 1 - 1 quand le volet est fermé, 0 quand le volet est ouvert), avec la résistance thermique supplémentaire que cela engendre.</p>
-<p>Gilles Plessis 07/2015 : ajout de la possibilité optionnelle de prise en compte du rayonnement GLO linéarisé.</p>
-<p>Benoît Charrier 02/2017 : deleting useless application of solar transmission coefficient because of transmitted solar radiation in input.</p>
+<p>Amy Lindsay 03/2014: addition of the possibility of controlling a shutter (closure_shutter which varies between 0 and 1 - 1 when the shutter is closed, 0 when the shutter is open), with the additional thermal resistance that this generates.</p>
+<p>Gilles Plessis 07/2015: addition of the optional possibility of taking linearized GLO radiation into account.</p>
+<p>Benoît Charrier 02/2017: deleting useless application of solar transmission coefficient because of transmitted solar radiation in input.</p>
 </html>"),      Placement(transformation(extent={{46,-50},{66,-30}})),
 Documentation(info="<HTML>
 <p>
-Modèle de paroi éclairée assemblé à partir du modèle ParoiComplete et d'EclairementTouteSurface. 
-Il reprend le TF1 de CLIM2000 à la différence près que le coefficient d'échange intégré au modèle permet de modéliser : 
+Illuminated wall model assembled from the ParoiComplete model and IlluminationTouteSurface. 
+It uses TF1 from CLIM2000 with the difference that the exchange coefficient integrated into the model makes it possible to model: 
 <p>
-- soit un échange global entre la température de surface et une ambiance, 
+- either a global exchange between the surface temperature and an atmosphere, 
 <p>
-- soit uniquement un échange convectif vers l'air extérieur ; le noeud de surface reste disponible pour connecter un modèle d'échange radiatif (par exemple avec le ciel et le sol environnant);
+- either only a convective exchange towards the outside air; the surface node remains available to connect a radiative exchange model (for example with the surrounding sky and ground);
  
 <p>
-Rm. L'entrée relative au flux solaire a vocation à être connectée au bloc météo générique ; elle contient les informations suivantes (dans l'ordre et pour mémoire) : 
+Rm. The input relating to the solar flux is intended to be connected to the generic weather block; it contains the following information (in order and for the record): 
 <p>
-- flux solaire diffus horizontal, 
+- horizontal diffuse solar flux, 
 <p>
-- flux solaire direct normal, 
+- normal direct solar flux, 
 <p>
 - latitude, 
 <p>
 - longitude, 
 <p>
-- TU à t0 (date du début de la simulation),
+- TU at t0 (simulation start date),
 <p>
-- quantième jour à t0
+- date day at t0
  </p>
-EAB  avril 2010
+EAB April 2010
  </HTML>
 "),
 Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,100}}),

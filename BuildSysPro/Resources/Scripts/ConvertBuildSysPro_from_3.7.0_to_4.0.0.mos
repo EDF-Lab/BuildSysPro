@@ -1,0 +1,28 @@
+// Conversion script for BuildSysPro 3.7.0 -> 4.0.0
+convertClass(
+  "BuildSysPro.Building.BuildingEnvelope.HeatTransfer.AirExchnageBetweenTwoZonesThroughVerticalOpening",
+  "BuildSysPro.Building.BuildingEnvelope.HeatTransfer.AirExchangeBetweenTwoZonesThroughVerticalOpening");
+
+convertClass(
+  "BuildSysPro.BaseClasses.Media.OLD_THERMHYGAERO",
+  "BuildSysPro.BaseClasses.Media.Psychro");
+
+convertElement(
+  "BuildSysPro.Systems.HVAC.Production.HeatPump.Components.Partial_HPgeneric",
+  "T_coldsource",
+  "T_out");
+convertElement(
+  "BuildSysPro.Systems.HVAC.Production.HeatPump.Components.Partial_HPgeneric",
+  "tc",
+  "part_load_ratio");
+convertElement(
+  "BuildSysPro.Systems.HVAC.Production.HeatPump.Components.Partial_HPgeneric",
+  "T_hotsource",
+  "T_in");
+
+convertClass(
+  "BuildSysPro.Utilities.Math.Solvers.SolveOneNonlinearEquation.Examples.Colbrook",
+  "BuildSysPro.Utilities.Math.Solvers.SolveOneNonlinearEquation.Examples.Colebrook");
+convertClass(
+  "BuildSysPro.Utilities.Math.Solvers.SolveOneNonlinearEquation.Examples.Colbrook.f_lambdaColbrook",
+  "BuildSysPro.Utilities.Math.Solvers.SolveOneNonlinearEquation.Examples.Colebrook.f_lambdaColebrook");

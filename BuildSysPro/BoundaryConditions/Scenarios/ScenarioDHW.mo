@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Scenarios;
+within BuildSysPro.BoundaryConditions.Scenarios;
 block ScenarioDHW
 
   parameter Integer ChoixScenario=3 "Scenario choice"                                      annotation(choices(
@@ -17,7 +17,7 @@ choice=1 "AICVF", choice=2 "M324", choice=3 "User-defined"));
       annotation (Placement(transformation(extent={{42,-10},{62,10}})));
   Modelica.Blocks.Interfaces.RealOutput Debit "Volume flow rate in L/h"
     annotation (Placement(transformation(extent={{94,-10},{114,10}})));
-  Modelica.Blocks.Interfaces.RealOutput Conso "Consumption en L"
+  Modelica.Blocks.Interfaces.RealOutput Conso "Consumption in L"
     annotation (Placement(transformation(extent={{94,60},{114,80}})));
 
   BuildSysPro.BoundaryConditions.Scenarios.StepFunctionMat combiStep1Ds1(
@@ -93,7 +93,7 @@ equation
     Documentation(info="<html>
 <p><i><b>Domestic hot water scenario reader</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
 <p>AICVF scenario for domestic hot water.</p>
 <p><u><b>Instructions for use</b></u></p>
@@ -101,23 +101,23 @@ equation
 <p>The input scenario gives the fraction of the total annual DHW consumption for each time step.</p>
 <p>See <a href=\"modelica://BuildSysPro.BoundaryConditions.Scenarios.StepFunctionMat\"><code>StepFunctionMat</code></a> documentation</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Hassan Bouia 10/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hassan BOUIA, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>
 ",                                                                           revisions="<html>
-<p>Aurélie Kaemmerlen 10/2011 - Paramétrage des choix des scénarios AICVF, M324 et scénarios personnels</p>
+<p>Aurélie Kaemmerlen 10/2011 - Parameterization of AICVF, M324 and user-defined scenario choices</p>
 <p>Aurélie Kaemmerlen 06/2012 :</p>
 <p><ul>
-<li>Blocage des paramètres propres aux scénarios perso lorsque les scénarios pré-établis sont sélectionnés (AICVF et M324)</li>
-<li>Remplacement du modèle CombiStep1Ds par le nouveau scénario &quot;FctEscalierMat&quot;</li>
+<li>Disabling/blocking of user-defined scenario specific parameters when pre-established scenarios (AICVF and M324) are selected</li>
+<li>Replacement of the CombiStep1Ds model by the new scenario &quot;FctEscalierMat&quot;</li>
 </ul></p>
-<p><br>Aurélie Kaemmerlen 10/2013 : Suppression des paramètres en protected avec les équations conditionnelles définissant les chemins vers les fichiers AICVF et M324 - Donnait une erreur lors de l'exécution après chiffrement du modèle !</p>
+<p><br>Aurélie Kaemmerlen 10/2013 : Removal of protected parameters with conditional equations defining paths to AICVF and M324 files - Gave an error during execution after model encryption!</p>
 </html>"));
 end ScenarioDHW;

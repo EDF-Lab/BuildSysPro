@@ -5,7 +5,7 @@ extends Modelica.Icons.Information;
 <p><b>This package with all of its subpackages is released under the &ldquo;3-clause BSD-license&rdquo; (if not explicitly noted otherwise).</b></p>
 
 
-<p>Copyright &copy; EDF 2009 - 2020</p>
+<p>Copyright &copy; EDF 2009 - 2026</p>
 
 <p>Redistribution and use in source and binary forms, with or without 
 modification, are permitted provided that the following conditions are 
@@ -35,8 +35,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p>
 
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF (2015)<br>
 --------------------------------------------------------------</b></p>
 

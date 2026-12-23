@@ -39,17 +39,17 @@ algorithm
 <p>The model allows calculating the maximum value of a quantity U over a time interval period2 with a step time period1.</p>
 </html></p>
 <p><u><b>Bibliography</b></u></p>
-<p>none.</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none.</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none.</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Hassan Bouia, 07/2024</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF 2009 - 2020<br>
-BuildSysPro version 3.4.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hassan Bouia, Kods GRISSA NACIB EDF (2024)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

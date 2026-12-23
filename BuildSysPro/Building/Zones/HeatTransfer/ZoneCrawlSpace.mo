@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.Zones.HeatTransfer;
+within BuildSysPro.Building.Zones.HeatTransfer;
 model ZoneCrawlSpace
   "Model of a zone on a crawl space in pure thermal modelling"
 
@@ -72,7 +72,7 @@ parameter Real bVS=0.5
 
   replaceable parameter BuildSysPro.Utilities.Records.GenericWall CaracPlanch
     "Floor characteristics" annotation (choicesAllMatching=
-        true, Dialog(tab="Horizontal walls", group="Plancher"));
+        true, Dialog(tab="Horizontal walls", group="Floor"));
   parameter Modelica.Units.SI.Area Splanch=1 "Floor surface"
     annotation (Dialog(tab="Horizontal walls", group="Floor"));
   parameter Modelica.Units.SI.CoefficientOfHeatTransfer hplanch
@@ -107,7 +107,7 @@ parameter Real bVS=0.5
   parameter Modelica.Units.SI.ThermalConductivity lambdaT=0.35
     "Tube thermal conductivity" annotation (Dialog(
       enable=PlancherActif == 2,
-      tab="Parois Horizontales",
+      tab="Horizontal walls",
       group="Floor"));
 // Components
   Modelica.Blocks.Interfaces.RealInput G[10]
@@ -449,7 +449,7 @@ annotation (Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Parallelepiped unglazed single-zone building on crawl space model, to be connected to a boundary conditions model (left thermal port) and a left realOutput for solar fluxes. By default walls are oriented in the four cardinal points; the orientation modification is represented by the parameter beta. The right thermal port is connected to the inner volume (heat capacity). Floor and ceiling are subject to outside temperatures which are weighted by a coefficient b.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>This single zone building model is to be connected to a weather boundary conditions model on the left (outside temperature, sunlight-related data). The right thermal port is connected to the inner volume (heat capacity) and can, if desired, be connected to any model using a thermal port (internal heat gains...).</p>
 <p>The walls parameterization is done via the parameter caracParoi, however it still can be done layer by layer without creating any type of wall.</p>
@@ -464,28 +464,28 @@ annotation (Documentation(info="<html>
 <p>Validated model - Ludovic Darnaud 07/2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Ludovic DARNAUD, EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Gilles Plessis 02/2011: Changement du modèle de coefficient B pour vérifier la conservation d'énergie + Ajout d'une liste déroulante pour le choix des matériaux via l'annotation annotation(choicesAllMatching=true)</p>
-<p>Aurélie Kaemmerlen 03/2011 : Remplacement des modèles de ParoiEclairee et FenetreSimple par ParoiRad et FenetreRad avec externalisation du calcul des flux solaires incidents</p>
-<p>Gilles Plessis 02/2012 : Suppression du modifier <i>each </i>dans la définition des matériaux des parois. Le mot clé each n'a pas à être présent car les matériaux des parois sont définis en temps que vecteur.</p>
-<p>Gilles Plessis 02/2012 : Modification du type de paroi pour le plancher et le plafond de<i> paroiComplete</i> en <i>paroi</i></p>
+<p>Gilles Plessis 02/2011: Change of the B-coefficient model to check for energy conservation + Added a dropdown list for material selection via the annotation(choicesAllMatching=true)</p>
+<p>Aurélie Kaemmerlen 03/2011: Replacement of ParoiEclairee and FenetreSimple models with ParoiRad and FenetreRad with outsourcing of incident solar flux calculation</p>
+<p>Gilles Plessis 02/2012 : Removed the <i>each</i> modifier in the definition of wall materials. The 'each' keyword does not need to be present as wall materials are defined as a vector.</p>
+<p>Gilles Plessis 02/2012 : Changed the wall type for the floor and the ceiling from<i> paroiComplete</i> to <i>paroi</i></p>
 <p>Gilles Plessis 06/2012 : </p>
 <ul>
-<li>Intégration du changement de paramétrage des parois. Voir les révisions apportées au modèle de parois</li>
-<li>Protection de composants pour éviter le grand nombre de variables dans la fenêtre des résultats.</li>
+<li>Integration of the wall parameterization change. See the revisions made to the wall model</li>
+<li>Component protection to avoid the large number of variables in the results window.</li>
 </ul>
-<p>Vincent Magnaudeix 06/2012 : Coefficient b de réduction de température distinct pour le plafond et le plancher</p>
-<p>Aurélie Kaemmerlen 07/2012 : Ajout de booléens supplémentaires présents dans les parois</p>
+<p>Vincent Magnaudeix 06/2012 : Temperature reduction coefficient b is distinct for the floor and the ceiling</p>
+<p>Aurélie Kaemmerlen 07/2012 : Added additional booleans present in the walls</p>
 <ul>
-<li>Plancher chauffant électrique ou à eau,</li>
-<li>Rayonnement avec le ciel pour les parois verticales, </li>
-<li>Injection d'un flux radiatif (via des panneaux rayonnants par exemple, avec distribution au prorata des surfaces)</li>
+<li>Electric or water-heated floor,</li>
+<li>Radiation with the sky for vertical walls, </li>
+<li>Injection of a radiative flux (e.g., via radiant panels, with distribution proportional to the surfaces)</li>
 </ul>
-<p><br>Amy Lindsay 03/2014 : changement des FluxSolInput en RealInput pour les apports internes Pint</p>
+<p><br>Amy Lindsay 03/2014 : changed FluxSolInput to RealInput for internal gains Pint</p>
 </html>"),
     Icon(coordinateSystem(preserveAspectRatio=true, extent={{-200,-100},{100,100}}),
                          graphics={
@@ -504,7 +504,7 @@ Author : Ludovic DARNAUD, EDF (2010)<br>
           extent={{-200,98},{-140,42}},
           lineColor={255,255,0},
           fillColor={255,255,0},
-          fillPattern=FillPattern.Solid)}),                                                          Dialog(tab="Parois Horizontales", group="Plafond"), Diagram(
+          fillPattern=FillPattern.Solid)}),                                                          Dialog(tab="Horizontal walls", group="Ceiling"), Diagram(
         coordinateSystem(preserveAspectRatio=false,extent={{-200,-100},{100,100}})),
             Diagram(coordinateSystem(preserveAspectRatio=true,  extent={{-200,-100},
             {100,100}}),       graphics),

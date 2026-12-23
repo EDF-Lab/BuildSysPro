@@ -1,11 +1,13 @@
-﻿within BuildSysPro.BuildingStock.CollectiveHousing.Picasso;
+within BuildSysPro.BuildingStock.CollectiveHousing.Picasso;
 model PicassoAssemblyCH
   "Picasso apartment for complete collective housing assembly"
 
 // Public parameters
 replaceable parameter
     BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataPICASSO.BuildingType
-    paraMaisonRT "French building regulation to use"   annotation(choicesAllMatching=true, Dialog(group="Overall parameters"));
+    paraMaisonRT
+    constrainedby BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataPICASSO.BuildingType
+    "French building regulation to use"   annotation(choicesAllMatching=true, Dialog(group="Overall parameters"));
 parameter Boolean GLOEXT=false
     "Integration of LW radiation (infrared) toward the environment and the sky"
     annotation(Dialog(tab="Advanced parameters"), choices(radioButtons=true));
@@ -420,7 +422,7 @@ annotation (Placement(transformation(extent={{-12,-50},{8,-25}})),
 Icon(coordinateSystem(preserveAspectRatio=false,
           extent={{-120,-120},{120,100}}), graphics={Bitmap(extent={{118,122},{
               -118,-122}},      fileName=
-              "modelica://BuildSysPro/Resources/Images/Batiments/Batiments types/Picasso/Picasso.png",
+              "modelica://BuildSysPro/Resources/Images/Batiments/Batiments_types/Picasso/Picasso.png",
           origin={2,-8},
           rotation=180),
         Ellipse(
@@ -435,7 +437,8 @@ Icon(coordinateSystem(preserveAspectRatio=false,
 <p>Height under ceiling : 2.5m.</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Site of building stock library</p>
-<p>Notes H-E10-1996-02908-FR and H-E13-2014-00591-FR</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E10-1996-02908-FR_Catalogue-batiments-types.pdf\">de Montureux, C., François, C., & Lapenu, L. (1996). <i>Catalogue de logements-types</i>, H-E10-1996-02908-FR, EDF-DER.</a></p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E13-2014-00591-FR_Modelisation_d_un_batiment_collectif_type_sous_Modelica.pdf\">Gastiger, F. (2014). <i>Modélisation d'un bâtiment collectif type sous Modelica</i>, H-E13-2014-00591-FR, EDF R&D.</a></p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Wall and glazing surfaces come from <a href=\"BuildSysPro.BuildingStock.Utilities.Records.Geometry.CollectiveHousing.SettingsPicasso\"><code>SettingsPicasso</code></a> record.</p>
 <p>To change a surface value, prefer to modify it in the record rather than in the assembly.</p>
@@ -447,14 +450,14 @@ Icon(coordinateSystem(preserveAspectRatio=false,
 <li><code>beta</code> : allows to choose the orientation of the apartment, by default if beta=0, windows will be on south</li>
 <li><code>PositionEtage</code> : 1 if ground floor, 2 if intermediat floore, 3 if last floor. it is possible to assembly a n floor building with a numbering such as : 1 - 2 - .... - 2 - 3</li></ul>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Frédéric Gastiger 01/2014</p>
-<p>See note H-E13-2014-00591-FR for validation</p>
+<p>See validation in: <a href=\"modelica://BuildSysPro/Resources/Documentation/H-E13-2014-00591-FR_Modelisation_d_un_batiment_collectif_type_sous_Modelica.pdf\">Gastiger, F. (2014). <i>Modélisation d'un bâtiment collectif type sous Modelica</i>, H-E13-2014-00591-FR, EDF R&D.</a></p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Frédéric GASTIGER, EDF (2014)<br>
 --------------------------------------------------------------</b></p></html>"));
 end PicassoAssemblyCH;

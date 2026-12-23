@@ -2,7 +2,6 @@ within BuildSysPro.IBPSA.Media.Specialized;
 package Air "Specialized implementation of air"
   extends Modelica.Icons.Package;
 
-
 annotation (preferredView="info", Documentation(info="<html>
 <p>
 This package contains a specialized implementation of air.

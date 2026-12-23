@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.Zones.HeatTransfer;
+within BuildSysPro.Building.Zones.HeatTransfer;
 model SimplifiedZone2
   "One-zone simplified model with equivalent building envelope component (roof, wall, floor)"
 
@@ -70,7 +70,7 @@ parameter Real epsParois=0.9 "Outer walls emissivity in LWR" annotation(Dialog(g
 
 // Initialisation
   parameter Modelica.Units.SI.Temperature Tinit=293.15
-    "Initialisation temperature" annotation (Dialog(tab="Initialisation"));
+    "Temperature initialization" annotation (Dialog(tab="Initialisation"));
 
 // Internal parameters
 protected
@@ -257,7 +257,7 @@ equation
       color={0,0,127},
       smooth=Smooth.None));
 
-// Connexions de la toiture
+// Roof Connections
   connect(T_ext, toiture.T_ext) annotation (Line(points={{-120,80},{-50,80},{
           -50,87},{-9,87}},
                         color={191,0,0}));
@@ -432,40 +432,40 @@ equation
           fillColor={170,213,255},
           fillPattern=FillPattern.Solid)}),
     Documentation(info="<html>
-<p><i><b>Linearised and time-invariant model of a single zone considering equivalent building components</b></i></p>
+<p><i><b>Linearized and time-invariant model of a single zone considering equivalent building components</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>This model allows the representation of Individual House / Collective Housing / Tertiary Building in single zone. The modelling is simplified to consider only an equivalent external wall and an equivalent glazing surface both being independant of the orientation.</p>
+<p>This model allows the representation of Individual House / Collective Housing / Tertiary Building in single zone. The modeling is simplified to consider only an equivalent external wall and an equivalent glazing surface both being independent of the orientation.</p>
 <p>The level of thermal losses represented by Ubat is a parameter of the model. This model leads to a linear time-invariant model that can be reduced.</p>
 <p><b>Geometry</b></p>
-<p>Model of a parallelepiped 0D-1D square section single-zone. The building height depends on the number of levels (<code>NbNiveau</code>), on total air volume (<code>Vair</code>) and on the living area (<code>SH</code>). Glazing are defined by a total surface.</p>
+<p>Model of a parallelepiped 0D-1D square section single-zone. The building height depends on the number of levels (<code>NbLevel</code>), on total air volume (<code>Vair</code>) and on the living area (<code>SH</code>). Glazing are defined by a total surface.</p>
 <p><b>Building typology</b></p>
-<p>Constructive system (materials and layers thicknesses) are considered in detail through wall definition <code>caracParoiExt, caracPlancher</code>...</p>
+<p>Constructive system (materials and layers thicknesses) are considered in detail through wall definition <code>charWallExt, charFloor</code>...</p>
 <p>Inertia is adjustable by choosing the constructive mode.</p>
 <p><b>Physics</b></p>
-<p>The building envelope is decomposed into 3 equivalent models for external walls, roof and floor. The external wall  and roof models are subject to short-wave and long-wave radiations (SWR and LWR).</p>
+<p>The building envelope is decomposed into 3 equivalent models for external walls, roof and floor. The external wall and roof models are subject to short-wave and long-wave radiations (SWR and LWR).</p>
 <p>Long-wave radiations on the external walls and roof are outsourced and should be computed through the <code>Ts</code> connector.</p>
 <p>The calculation of incident and transmitted irradiations is outsourced of this model and is performed by a <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar.Irradiation.SolarBC\">SolarBC</a> model. This calculation is detailed and considers the influence of the walls and glazing orientation. Therefore the non-linear incidence of the angle of incidence for short-wave radiation, is outsourced. The transmitted irradiation through the glazing is absorbed on floor(s) surface.</p>
-<p>The coefficient B defined a boundary condition in term of temperature on the  outer face of the lowest floor.
+<p>The coefficient B defines a boundary condition in term of temperature on the outer face of the lowest floor.
 
 <p><u><b>Bibliography</b></u></p>
-<p>Refer to <a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall\">walls</a> and <a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Window\">glazings</a> modelling assumptions.</p>
+<p>Refer to <a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Wall\">walls</a> and <a href=\"modelica://BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Window\">glazings</a> modeling assumptions.</p>
 <p> Eui-Jong Kim, Gilles Plessis, Jean-Luc Hubert, Jean-Jacques Roux, 2014.<i>Urban energy simulation: Simplification and reduction of building envelope models</i>. Energy and Buildings 84 p193-202.
 <p><u><b>Instructions for use</b></u></p>
 <p>The irradiation connectors should be connected to <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar.Irradiation.SolarBC\">SolarBC</a> models. The outdoor temperature port must be connected to a weather data reader <a href=\"modelica://BuildSysPro.BoundaryConditions.Weather.Meteofile\">Meteofile</a>.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Gilles Plessis, Hassan Bouia 07/2015</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Gilles PLESSIS, Hassan BOUIA, EDF (2013)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Gilles PLESSIS, Hassan BOUIA, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Gilles Plessis 07/2015 : Modèle dérivé de MonozoneSimplifie de BuildSysPro 2015.04 pour les besoin du projet ANR MERUBBI.</p>
-<p>Ajout d'un composant pour la toiture et pont thermique.</p>
-<p>Les échanges GLO linéaire sont supprimés pour &ecirc;tre externalisé via le port <code>Ts</code> grâce à un calcul de facteur de forme.</p>
-<p>Benoît Charrier 02/2017 : Deleting useless solar transmission coefficient <code>Tr</code> because of transmitted solar radiation in input.</p>
+<p>Gilles Plessis 07/2015: Model derived from MonozoneSimplifie from BuildSysPro 2015.04 for the needs of the ANR MERUBBI project.</p>
+<p>Addition of a component for the roof and thermal bridge.</p>
+<p>Linear GLO exchanges are removed to be outsourced via the port <code>Ts</code> thanks to a form factor calculation.</p>
+<p>Benoît Charrier 02/2017: Deleting useless solar transmission coefficient <code>Tr</code> because of transmitted solar radiation in input.</p>
 </html>"));
 end SimplifiedZone2;

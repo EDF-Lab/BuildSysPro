@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.BuildingEnvelope.HeatTransfer;
+within BuildSysPro.Building.BuildingEnvelope.HeatTransfer;
 model SimpleWall "Wall simple model"
 
   import      Modelica.Units.SI;
@@ -19,6 +19,7 @@ model SimpleWall "Wall simple model"
     annotation (Dialog(group="General properties of the wall"));
   replaceable parameter BuildSysPro.Utilities.Records.GenericWall caracParoi
     "Wall composition"
+    constrainedby BuildSysPro.Utilities.Records.GenericWall
     annotation (choicesAllMatching=true, Dialog(group="General properties of the wall"));
   parameter SI.CoefficientOfHeatTransfer hs_ext=25
     "Global or convective surface exchange coefficient on the outer face depending on the selected mode (GLOext)"
@@ -108,12 +109,12 @@ protected
     eps=eps,
     skyViewFactor=skyViewFactor) if GLOext
     annotation (Placement(transformation(extent={{-70,-70},{-50,-50}})));
-  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor Echange_a(
-    G=hs_ext*S)
-    annotation (Placement(transformation(extent={{-70,-40},{-50,-20}}, rotation=0)));
-  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor Echange_b(
-    G=hs_int*S)
-    annotation (Placement(transformation(extent={{56,-40},{76,-20}}, rotation=0)));
+  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor convection_ext(G=hs_ext*
+        S) annotation (Placement(transformation(extent={{-70,-40},{-50,-20}},
+          rotation=0)));
+  BuildSysPro.BaseClasses.HeatTransfer.Components.ThermalConductor convection_int(G=hs_int*
+        S) annotation (Placement(transformation(extent={{56,-40},{76,-20}},
+          rotation=0)));
 
   // Conduction heat transfer through the wall
   BuildSysPro.BaseClasses.HeatTransfer.Components.HomogeneousNLayersWall ParoiNCouchesHomogenes(
@@ -166,19 +167,19 @@ equation
       points={{-51,-60},{-30,-60},{-30,-30}},
       color={255,0,0},
       smooth=Smooth.None));
-  connect(Echange_a.port_b, Ts_ext) annotation (Line(
+  connect(convection_ext.port_b, Ts_ext) annotation (Line(
       points={{-51,-30},{-30,-30}},
       color={255,0,0},
       smooth=Smooth.None));
-  connect(T_ext, Echange_a.port_a) annotation (Line(
+  connect(T_ext, convection_ext.port_a) annotation (Line(
       points={{-90,-30},{-69,-30}},
       color={191,0,0},
       smooth=Smooth.None));
-  connect(Echange_b.port_b, T_int) annotation (Line(
+  connect(convection_int.port_b, T_int) annotation (Line(
       points={{75,-30},{90,-30}},
       color={255,0,0},
       smooth=Smooth.None));
-  connect(Echange_b.port_a, Ts_int) annotation (Line(
+  connect(convection_int.port_a, Ts_int) annotation (Line(
       points={{57,-30},{40,-30}},
       color={191,0,0},
       smooth=Smooth.None));
@@ -210,7 +211,7 @@ equation
 <p><b>Wall simple linear model</b></p>
 <p><u><b>Hypothesis and equation</b></u></p>
 <p>This is a model of a simple wall. A conductive heat transfer occurs in the material which is defined by n homogeneous layers (each layer is discretized into equal sized meshes). Convective heat transfers occur on the two faces, internal and external.</p>
-<p>Input solar fluxes with short wavelength (SWR) are absorbed at the surface considering the parameters <code>AbsParoi</code>. This is the overall surface flux.</p>
+<p>Input solar fluxes with short wavelength (SWR) are absorbed at the surface considering the parameters <code>AbsWall</code>. This is the overall surface flux.</p>
 <p>In case of long wavelength (LWR), exchanges are linearized with the model <a href=\"modelica://BuildSysPro.BaseClasses.HeatTransfer.Components.LinearExtLWR\"><code>LinearExtLWR</code></a>. The parameter <code>skyViewFactor</code> determines the share of SW radiation of the wall with the sky, considered at <code>T_sky</code>, and the external environment, considered at <code>T_ext</code>.</p>
 <p>This model leads to a linear time-invariant model that can be reduced.</p>
 <p><u><b>Bibliography</b></u></p>
@@ -220,13 +221,13 @@ equation
 <p>The thermal ports <code>T_ext</code> and <code>T_int</code> must be connected to temperature nodes (connect <code>T_ext</code> to <code>T_dry</code> of <a href=\"modelica://BuildSysPro.BoundaryConditions.Weather.Meteofile\"><code>Meteofile</code></a>). The external incident flows <code>FluxAbs</code> can come from the solar boundary conditions model <a href=\"modelica://BuildSysPro.BoundaryConditions.Solar.Irradiation.SolarBC\"><code>SolarBC</code></a>.</p>
 <p>The internal incident flows <code>FluxAbsInt</code> can come from occupants, heating systems but also from the redistribution of solar flux within a room (models from <a href=\"modelica://BuildSysPro.BoundaryConditions.Radiation\"><code>BoundaryConditions.Radiation</code></a> package).</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>Warning, default values of convective coefficients are indicative only, and should not be taken as real values in all cases.</p>
+<p>Warning, default values ​​of convective coefficients are indicative only, and should not be taken as real values ​​in all cases.</p>
 <p>The given exchange coefficients can be either global coefficients (sum of convective and radiative), or purely convective exchanges if radiative exchanges are treated elsewhere.</p>
 <ul>
-<li>If <code>GLOext = True</code>, then <code>hs_ext</code> is a purely convective coefficient</li>
-<li>5,15 W/m&sup2;.K outside and 5.71 W:m&sup2;.K inside can be removed from the value of the recommended global exchange coefficient.</li>
+<li>Yew <code>GLOext = True</code>, then <code>hs_ext</code> is a purely convective coefficient</li>
+<li>5.15 W/m&sup2;.K outside and 5.71 W:m&sup2;.K inside can be removed from the value of the recommended global exchange coefficient.</li>
 </ul>
-<p>Some indications :</p>
+<p>Some indications:</p>
 <ul>
 <li>Vertical surfaces: <code>hs_int</code> = 7.69, <code>hs_ext</code> = 25</li>
 <li>Horizontal surfaces: <code>hs_int</code> = 10, <code>hs_ext</code> = 25</li>
@@ -235,40 +236,40 @@ equation
 <p>Validated model - Gilles Plessis 03/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Gilles PLESSIS, EDF (2012)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Gilles PLESSIS, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>",
       revisions="<html>
-<p>Amy Lindsay 03/2014 : changement des FluxSolInput en RealInput pour les flux absorbés intérieur pour éviter les confusions (ces flux absorbés en GLO ou en CLO peuvent non seulement provenir du soleil, mais aussi d'autres sources radiatives)</p>
-<p>Mathias Bouquerel 07/2019 : the calculation of the wall U-value is added (takes into account the wall composition and heat transfer coefficients).</p>
+<p>Amy Lindsay 03/2014: change from FluxSolInput to RealInput for internal absorbed fluxes to avoid confusion (these fluxes absorbed in GLO or CLO can not only come from the sun, but also from other radiative sources)</p>
+<p>Mathias Bouquerel 07/2019: the calculation of the wall U-value is added (takes into account the wall composition and heat transfer coefficients).</p>
 </html>"),      Placement(transformation(extent={{46,-50},{66,-30}})),
 Documentation(info="<HTML>
 <p>
-Modèle de paroi éclairée assemblé à partir du modèle ParoiComplete et d'EclairementTouteSurface. 
-Il reprend le TF1 de CLIM2000 à la différence près que le coefficient d'échange intégré au modèle permet de modéliser : 
+Illuminated wall model assembled from the ParoiComplete model and IlluminationTouteSurface. 
+It uses TF1 from CLIM2000 with the difference that the exchange coefficient integrated into the model makes it possible to model: 
 <p>
-- soit un échange global entre la température de surface et une ambiance, 
+- either a global exchange between the surface temperature and an atmosphere, 
 <p>
-- soit uniquement un échange convectif vers l'air extérieur ; le noeud de surface reste disponible pour connecter un modèle d'échange radiatif (par exemple avec le ciel et le sol environnant);
+- either only a convective exchange towards the outside air; the surface node remains available to connect a radiative exchange model (for example with the surrounding sky and ground);
  
 <p>
-Rm. L'entrée relative au flux solaire a vocation à être connectée au bloc météo générique ; elle contient les informations suivantes (dans l'ordre et pour mémoire) : 
+Rm. The input relating to the solar flux is intended to be connected to the generic weather block; it contains the following information (in order and for the record): 
 <p>
-- flux solaire diffus horizontal, 
+- horizontal diffuse solar flux, 
 <p>
-- flux solaire direct normal, 
+- normal direct solar flux, 
 <p>
 - latitude, 
 <p>
 - longitude, 
 <p>
-- TU à t0 (date du début de la simulation),
+- TU at t0 (simulation start date),
 <p>
-- quantième jour à t0
+- date day at t0
  </p>
-EAB  avril 2010
+EAB April 2010
  </HTML>
 "),
 Icon(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},{100,100}}),

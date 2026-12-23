@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BuildingStock.Utilities.Records.WallData.CollectiveHousing.BBCEffinergie;
+within BuildSysPro.BuildingStock.Utilities.Records.WallData.CollectiveHousing.BBCEffinergie;
 record Ceiling =
   BuildSysPro.Utilities.Icons.Ceiling (
     n=4,
@@ -11,21 +11,21 @@ record Ceiling =
     positionIsolant={0,1,0,0}) "Ceiling collective housing BBC (low-energy building)"
   annotation (Icon(graphics),
                         Documentation(revisions="<html>
-<p>Les valeurs ne sont pas exactes.</p>
+<p>The values are not exact.</p>
 </html>", info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Site of the building stock library</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Benoît Charrier, Philippe Petiot 06/2017</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Benoît CHARRIER, Philippe PETIOT, EDF (2017)<br>
 --------------------------------------------------------------</b></p></html>"));

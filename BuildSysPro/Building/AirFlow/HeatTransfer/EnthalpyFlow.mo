@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.AirFlow.HeatTransfer;
+within BuildSysPro.Building.AirFlow.HeatTransfer;
 model EnthalpyFlow "Enthalpy flow"
 
 extends BuildSysPro.BaseClasses.HeatTransfer.Interfaces.Element1D;
@@ -10,13 +10,13 @@ parameter Boolean use_Qv_in=false "Prescribed volume flow rate"   annotation(Eva
 parameter Real Qv=0
     "Constant volume flow rate for ventilation and/or infiltrations [m3/h]"                             annotation(Dialog(group="Ventilation/infiltration",enable=not use_Qv_in));
 
-// Propriétés de l'air
+// Air properties
   parameter Modelica.Units.SI.Density rhoair=1.24 "Air density"
     annotation (Dialog(group="Air properties"));
   parameter Modelica.Units.SI.SpecificHeatCapacity Cp=1005
     "Air specific heat capacity" annotation (Dialog(group="Air properties"));
 
-// Connecteur public
+// Public connector
   Modelica.Blocks.Interfaces.RealInput Qv_in if use_Qv_in
     "Prescribed air flow rate[m3/h]"   annotation (Placement(
         transformation(extent={{-20,-20},{20,20}},
@@ -26,7 +26,7 @@ parameter Real Qv=0
         rotation=-90,
         origin={0,88})));
 
-// Connecteur interne
+// Internal connector
 protected
   Modelica.Blocks.Interfaces.RealInput Qv_in_internal
     "Internal connector for optional configuration";
@@ -59,7 +59,7 @@ Documentation(info="<html>
 </ul>
 <p>The model represents a quantity of air in zone A (upstream) at <b>port_a.T</b> temperature and at rho density moving to zone B (downstream). The enthalpy variation is only due to the temperature difference between these areas.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>CLIM2000 : étude du renouvellement d'air, C. Rogari , Rapport de stage 3ème année ESIP-EDF. Juin1990.</p>
+<p>CLIM2000 : étude du renouvellement d'air, C. Rogari , Rapport de stage 3ème année ESIP-EDF. Juin 1990.</p>
 <p>model TF 101 from CLIM2000. 02/2002</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>The conservation of mass in a thermal zone is imperative and is left to the user's care, otherwise the transfered work (PdV) can not be equal to zero. </p>
@@ -73,13 +73,13 @@ Documentation(info="<html>
 <p>Model validated - Gilles Plessis 02/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Gilles Plessis 10/2011 : Suppresion du paramètre V volume de la zone d'air amont par rapport au modèle CLIM2000.</p>
-<p>Gilles Plessis 02/2012 : Modification du modèle pour permettre un scénario de ventilation fixe ou commandé.</p>
+<p>Gilles Plessis 10/2011 : Deletion of the parameter V, volume of the upstream air zone, compared to the CLIM2000 model.</p>
+<p>Gilles Plessis 02/2012 : Model modification to allow a fixed or controlled ventilation scenario.</p>
 </html>"),
 Icon(coordinateSystem(preserveAspectRatio=true,  extent={{-100,-100},{100,
             100}}),      graphics={

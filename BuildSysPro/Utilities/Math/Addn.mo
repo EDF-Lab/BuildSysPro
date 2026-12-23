@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Utilities.Math;
+within BuildSysPro.Utilities.Math;
 block Addn "Gives the n dimension sum of two n dimension inputs"
       extends Modelica.Blocks.Icons.Block;
 
@@ -29,20 +29,20 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This model returns the sum, element by element, of two n dimension inputs, weighted by two factors <b>k1</b> and <b>k2</b>.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>Model based on Modelica.Blocks.Math.Add, adding the n dimension to input/ouput.</p>
+<p>Model based on <a href=\"modelica://Modelica.Blocks.Math.Add\">Modelica.Blocks.Math.Add</a>, adding the n dimension to input/ouput.</p>
 <pre>y[1:n] = k1*u1[1:n] + k2*u2[1:n]</pre>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Aurélie Kaemmerlen 11/2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2010)<br>
-Initial model : <a href=\"Modelica.Blocks.Math.Add\">Add</a>, Martin Otter, Copyright © Modelica Association and DLR.<br>
+Initial model : <a href=\"modelica://Modelica.Blocks.Math.Add\">Add</a>, Martin Otter, Copyright © Modelica Association and DLR.<br>
 --------------------------------------------------------------</b></p></html>"),
         Icon(coordinateSystem(
         preserveAspectRatio=true,

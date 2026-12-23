@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Weather.Functions;
+within BuildSysPro.BoundaryConditions.Weather.Functions;
 function CalculPs "Compute the saturation pressure"
   output Real ps;
   input Real T;
@@ -35,19 +35,19 @@ algorithm
   annotation (Documentation(info="<html>
 <p><i><b>Compute the water saturation pressure</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Reference needed.</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated function - 2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF 2010<br>
 --------------------------------------------------------------</b></p>
 </html>"));

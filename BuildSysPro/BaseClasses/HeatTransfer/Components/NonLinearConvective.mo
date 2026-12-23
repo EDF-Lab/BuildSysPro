@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BaseClasses.HeatTransfer.Components;
+within BuildSysPro.BaseClasses.HeatTransfer.Components;
 model NonLinearConvective
   "Generic non linear convective heat exchange coefficient"
   extends BaseClasses.HeatTransfer.Interfaces.Element1D;
@@ -17,21 +17,21 @@ equation
 <p><u><b>Bibliography</b></u></p>
 <p>See notice TF111 of CLIM2000 for examples from the bibliography.</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - EAB 04/2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF<br>
 --------------------------------------------------------------</b></p>
 </html>",
    revisions="<html>
-<p>Hassan Bouia 02/2013 : Modification de dt en abs(dT).</p>
-<p>Amy Lindsay 11/2014 : mise en place d'un noEvent pour que le abs ne génère pas d'erreur lorsque dT est très petit (proche de 0)</p>
+<p>Hassan Bouia 02/2013 : Modification of dt to abs(dT).</p>
+<p>Amy Lindsay 11/2014 : implementation of a noEvent so that the abs does not generate an error when dT is very small (close to 0)</p>
 </html>"),
 Icon(graphics={Rectangle(
           extent={{-80,60},{80,-60}},

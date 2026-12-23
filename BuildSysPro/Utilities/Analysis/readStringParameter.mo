@@ -54,7 +54,7 @@ performs the following actions:
 <li> When the name of the parameter is found, the whole String after \"=\" is returned.</li>
 </ol>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>
 On file \"test.txt\" the following lines might be present:
@@ -81,8 +81,8 @@ Be careful, each character after \"=\" will be returned, included space characte
 Model validated - Hassan Bouia 09/2015
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hassan BOUIA, EDF (2015)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

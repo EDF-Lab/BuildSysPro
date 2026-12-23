@@ -1,7 +1,6 @@
-﻿within BuildSysPro.Utilities.Analysis;
+within BuildSysPro.Utilities.Analysis;
 model DHWDiscomfort
   "Measure of cold discomfort of DHW temperature relative to the setpoint"
-  import BuildSysPro;
 
 parameter Real DisconfortThreshold= 1 "Comfort range";
 parameter Boolean UseDHWdrawing=false
@@ -46,7 +45,7 @@ protected
         origin={-50,70})));
 
   BuildSysPro.Utilities.Analysis.TimeIntegral IntegraleTempFroid(Dt=3600)
-    "Hour degrees below the threshold of discomfort" annotation (Placement(
+    "Degree-hours below the discomfort threshold" annotation (Placement(
         transformation(
         extent={{-9,-8},{9,8}},
         rotation=0,
@@ -62,7 +61,7 @@ protected
     annotation (Placement(transformation(extent={{-40,24},{-2,48}})));
 
   BuildSysPro.Utilities.Analysis.TimeIntegral IntegraleTempFroid1(Dt=3600)
-    "Hour degrees below the threshold of discomfort" annotation (Placement(
+    "Degree-hours below the discomfort threshold" annotation (Placement(
         transformation(
         extent={{-9,-8},{9,8}},
         rotation=0,
@@ -365,8 +364,8 @@ equation
 <p>Validated model - Benoît Charrier 07/2016</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Benoît CHARRIER, EDF (2016)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>

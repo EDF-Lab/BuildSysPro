@@ -1,7 +1,6 @@
-﻿within BuildSysPro.Utilities.Analysis;
+within BuildSysPro.Utilities.Analysis;
 model ThDiscomfort
   "Measure of warm and cold discomfort of indoor temperature relative to the setpoint"
-  import BuildSysPro;
 
 parameter Real SeuilInconfort= 1 "Comfort range";
 parameter Boolean UsePresence=false
@@ -341,7 +340,7 @@ equation
 <p>This range is defined by the parameter <i>SeuilInconfort</i> around the setpoint temperature. This range is not shown on the graph below.</p>
 <p><br><img src=\"modelica://BuildSysPro/Resources/Images/Inconfort.png\"/></p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Connect the thermal Port <i>Tint</i> to the thermal zone to be monitored.</p>
 <p>Connect the realInput <i>Tconsignechauf</i> and <i>TconsigneRef </i>to the cooling and heating setpoint temperature defined in a scenario. This setpoint may include low temperature setpoints.</p>
@@ -354,17 +353,17 @@ equation
 <p>Validated model - Gilles Plessis 06/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
 <p>Gilles Plessis 03/2013 : </p>
 <p><ul>
-<li>Modification du modèle d'inconfort thermique pour prendre en compte une température de consigne différente pour le rafraichissement et le chauffage. Le changement est donc rétro-comptatible en connectant la même température de consigne sur les ports<i> TconsigneRef</i> et<i> TconsigneChauf,</i></li>
-<li>Changement de nom du port <i>Tconsigne en TconsigneChauf,</i></li>
-<li>Ajout d'une sortie indiquant le nombre d'heure d'inconfort chaud,</li>
-<li>Ajout de la condition limite Q_flow=0.</li>
+<li>Modified thermal discomfort model to take into account a different setpoint temperature for cooling and heating. The change is therefore backward-compatible by connecting the same setpoint temperature to ports <i>TconsigneRef</i> and <i>TconsigneChauf</i>,</li>
+<li>Renamed port <i>Tconsigne to TconsigneChauf</i>,</li>
+<li>Added an output indicating the number of warm discomfort hours,</li>
+<li>Added the boundary condition Q_flow=0.</li>
 </ul></p>
 </html>"));
 end ThDiscomfort;

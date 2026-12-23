@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Utilities.Analysis;
+within BuildSysPro.Utilities.Analysis;
 model TimeIntegral
   "Calculation of the integral of a value on a given time step"
 
@@ -34,23 +34,23 @@ algorithm
 
   annotation (Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Use the output <i>Integral</i> only when the box <i>\"Store variables at events\"</i> is checked in the simulation setup. Otherwise, use the output <i>TotalIntegral</i>.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model (on condition that the recovery time step is identical to the integration time step)  - Aurélie Kaemmerlen 03/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Anne-Sophie Coince 12/2014 : correction du calcul de l'intégrale pour que le pas de temps renseigné (Dt) soit bien pris en compte</p>
+<p>Anne-Sophie Coince 12/2014 : correction of the integral calculation so that the specified time step (Dt) is correctly taken into account</p>
 <p>Benoît Charrier 05/2017 : adding <code>TotalIntegral</code> as output to get the total value of integrated signal</p>
 </html>"),
    Icon(graphics={

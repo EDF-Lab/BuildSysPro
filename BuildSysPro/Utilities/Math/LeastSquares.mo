@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Utilities.Math;
+within BuildSysPro.Utilities.Math;
 function LeastSquares "Least squares problem"
 
   input Integer N=6 "Number of points";
@@ -20,24 +20,24 @@ algorithm
 
   annotation (Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>Given a cloud of N points (xi, yi), the best degree polynomial q <img src=\"../Resources/Images/MC/2.gif\"/> which minimizes <img src=\"../Resources/Images/MC/1.gif\"/>.</p>
-<p>Finding the polynomial P means finding the vector <img src=\"../Resources/Images/MC/3.gif\"/> which minimizes the norm <img src=\"../Resources/Images/MC/4.gif\"/> avec <img src=\"../Resources/Images/MC/5.gif\"/> and y the vector {yi}i=1,N.</p>
+<p>Given a cloud of N points (xi, yi), the best degree polynomial q <img src=\"modelica://BuildSysPro/Resources/Images/MC/2.gif\"/> which minimizes <img src=\"modelica://BuildSysPro/Resources/Images/MC/1.gif\"/>.</p>
+<p>Finding the polynomial P means finding the vector <img src=\"modelica://BuildSysPro/Resources/Images/MC/3.gif\"/> which minimizes the norm <img src=\"modelica://BuildSysPro/Resources/Images/MC/4.gif\"/> with <img src=\"modelica://BuildSysPro/Resources/Images/MC/5.gif\"/> and y the vector {yi}i=1,N.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p><b>Example with Excel :</b> we seek a polynomial trend curve of degree 3 with the following cloud of points :</p>
-<p><img src=\"../Resources/Images/MC/6.jpg\"/></p>
+<p><img src=\"modelica://BuildSysPro/Resources/Images/MC/6.jpg\"/></p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated function - Hassan Bouia, Sila Filfli 02/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hassan BOUIA, Sila FILFLI, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>", revisions="<html>
-<p>Benoît Charrier 01/2016 : Adaptation pour compatibilité avec OpenModelica</p>
+<p>Benoît Charrier 01/2016 : Adaptation for compatibility with OpenModelica</p>
 </html>"));
 end LeastSquares;

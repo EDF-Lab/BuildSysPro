@@ -1,13 +1,14 @@
 PrescribedFilteredTemperature
 PIDFixed
 PIDDualMode
-PIDFixedDualMode
 PIDPrescribedSingleMode
 PIDSingleOrDualMode
 Deadband
 PBand
 WaterDesignTemperature
 PBandHysteresisSingleMode
+PBandHysteresisDualMode
+RegulationSingleMode
+RegulationDualMode
+RegulationHPvs
 Switch
-ControlOutletWaterTemperature
-ControlTemperature

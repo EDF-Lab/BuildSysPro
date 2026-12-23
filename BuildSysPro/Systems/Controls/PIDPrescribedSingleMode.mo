@@ -1,9 +1,9 @@
-﻿within BuildSysPro.Systems.Controls;
+within BuildSysPro.Systems.Controls;
 model PIDPrescribedSingleMode
   "Calculation of heating or air conditioning needs (PID with temperature scenario)"
 
 parameter Boolean saisieTableau=false
-    "= false if the setpoint temperature is connected to a RealInput , = true if the setpoint temperature is defined in a table"
+    "= false if the setpoint temperature is connected to a RealInput, = true if the setpoint temperature is defined in a table"
     annotation(Dialog(group="Setpoint entry mode"));
 parameter Boolean tableauSurFichier=false
     "= true, if the setpoint temperatures are indicated in a text file"
@@ -182,25 +182,25 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This model assumes a PID control for intake of calories (heating) or frigories (cooling). The temperature setpoints are stored in a scenario text file.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>The text file or the setpoint temperatures table should contain in the first column the time in seconds, and in the second column the setpoint temperature in Kelvin.</p>
-<p>An example of a setpoint temperature scenario is available : <a href=\"modelica://BuildSysPro/Resources/Donnees/Scenarios/ConsigneChauffageRT2012_Kelvin.txt\">ConsigneChauffageRT2012_Kelvin.txt</a>.</p>
-<p>Two use cases :</p>
+<p>An example of a setpoint temperature scenario is available: <a href=\"modelica://BuildSysPro/Resources/Donnees/Scenarios/ConsigneChauffageRT2012_Kelvin.txt\">HeatingSetpointRT2012_Kelvin.txt</a>.</p>
+<p>Two use cases:</p>
 <ul><li>Ideal operation: the nominal power must be largely oversized to calculate cooling or heating <u>needs</u>, otherwise there is no guarantee that the installed power is sufficient to reach temperature setpoints.</li>
 <li>Real operation: the nominal power is the sizing power, which shows whether the dimensioning can meet the targeted setpoint temperatures.</li></ul>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p><b>Warnings !</b> Setpoint temperatures in the text file, in the table or connected to the port T_sp depending on the cases, must be in Kelvin.</p>
+<p><b>Warnings!</b> Setpoint temperatures in the text file, in the table or connected to the port T_sp depending on the cases, must be in Kelvin.</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Amy Lindsay 10/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Amy LINDSAY, EDF (2013)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Amy LINDSAY, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Modification en 10/2013 par A.Lindsay : les consignes de température ne doivent plus être renseignées en degrés Celsius mais en degrés Kelvin !!! Ajout de la possibilité de calculer les besoins de froid et non pas que les besoins de chaud</p>
-<p>04/2014 A.  Lindsay : modification du gain avant intégration pour bien obtenir des kWh !</p>
+<p>Modification in 10/2013 by A.Lindsay: temperature instructions must no longer be entered in degrees Celsius but in degrees Kelvin!!! Added the possibility of calculating cold needs and not just heat needs</p>
+<p>04/2014 A. Lindsay: modification of the gain before integration to obtain kWh!</p>
 </html>"));
 end PIDPrescribedSingleMode;

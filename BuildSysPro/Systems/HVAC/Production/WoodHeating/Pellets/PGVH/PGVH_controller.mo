@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.PGVH;
+within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.PGVH;
 model PGVH_controller
 
   Modelica.Blocks.Interfaces.RealInput Tconsigne "Temperature wanted"
@@ -84,17 +84,17 @@ end if;
 <p>The control is done according to the difference between the actual romm temperature and the temperature wanted.</p>
 <p>The only output is the fraction of maximum power delivered</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - EIFER 08/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EIFER, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

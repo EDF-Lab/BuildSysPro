@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.Distribution;
+within BuildSysPro.Systems.Distribution;
 model ThreeWayValveFlow
 
   parameter Modelica.Units.SI.MassFlowRate m_flow=0.01
@@ -21,7 +21,7 @@ model ThreeWayValveFlow
       Placement(transformation(extent={{-80,-60},{-100,-40}}),
         iconTransformation(extent={{-80,-80},{-100,-60}})));
   Modelica.Blocks.Interfaces.RealInput x
-    "Ratio of valve opening (entre 0 et 1)" annotation (Placement(
+    "Ratio of valve opening (between 0 and 1)" annotation (Placement(
         transformation(
         extent={{-20,-20},{20,20}},
         rotation=270,
@@ -120,25 +120,25 @@ equation
           origin={10,0},
           rotation=180)}),
     Documentation(revisions="<html>
-<p>Hubert Blervaque 02/2013 : Première implémentation.</p>
-<p>Benoît Charrier 05/2015 : Suppression des connecteurs T &amp; m_flow.</p>
+<p>Hubert Blervaque 02/2013 : First implementation.</p>
+<p>Benoît Charrier 05/2015 : Deletion of T &amp; m_flow connectors.</p>
 </html>",
       info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Generic flow control model for a secondary hydraulic circuit including a pump.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none </p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>The input x, between 0 and 1, diverts the flow via 3-way velva. When x is greater than 0.5, it means that the secondary circuit emits too much heat and therefore the sound flow must bereduced. x:=1: no flow in the secondary circuit, everything is redirected to the secondary circuit. x=0: all the flow fixed to the pump is sent to the secondary circuit.</p>
+<p>The input x, between 0 and 1, diverts the flow via 3-way valve. When x is greater than 0.5, it means that the secondary circuit emits too much heat and therefore the sound flow must be reduced. x:=1: no flow in the secondary circuit, everything is redirected to the secondary circuit. x=0: all the flow fixed to the pump is sent to the secondary circuit.</p>
 <p>The pump is an all or nothing system which stops when there is no need in the secondary circuit (when x=1.)</p> 
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hubert BLERVAQUE, Sila FILFLI, EDF (2011)<br>
 --------------------------------------------------------------</b></p></html>"));
 end ThreeWayValveFlow;

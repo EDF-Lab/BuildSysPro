@@ -1,0 +1,4 @@
+within BuildSysPro.BaseClasses.HeatAndMassTransfer.Functions;
+package AirWallInteractionFunctions
+
+end AirWallInteractionFunctions;

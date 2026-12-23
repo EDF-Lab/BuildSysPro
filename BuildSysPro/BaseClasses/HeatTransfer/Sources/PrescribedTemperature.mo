@@ -1,10 +1,10 @@
-﻿within BuildSysPro.BaseClasses.HeatTransfer.Sources;
+within BuildSysPro.BaseClasses.HeatTransfer.Sources;
 model PrescribedTemperature "Variable temperature boundary condition in Kelvin"
 
   BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_b port annotation (Placement(
         transformation(extent={{90,-10},{110,10}}, rotation=0)));
   Modelica.Blocks.Interfaces.RealInput T
-    "Température en K à imposer au niveau du port thermique"                                      annotation (Placement(transformation(
+    "Temperature in K to be imposed at the thermal port"                                      annotation (Placement(transformation(
           extent={{-120,-20},{-80,20}},  rotation=0), iconTransformation(extent=
            {{-120,-20},{-80,20}})));
 equation
@@ -39,17 +39,17 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 This model represents a variable temperature boundary condition. The temperature in [K] is given as input signal <b>T</b> to the model. The effect is that an instance of this model acts as an infinite reservoir able to absorb or generate as much energy as required to keep the temperature at the specified value.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Initial model : <a href=\"Modelica.Thermal.HeatTransfer.Sources.PrescribedTemperature\">PrescribedTemperature</a>, Anton Haumer, Copyright © Modelica Association, Michael Tiller and DLR.<br>
 --------------------------------------------------------------</b></p>
 </html>"),

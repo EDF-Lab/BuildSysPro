@@ -1,13 +1,13 @@
-﻿within BuildSysPro.BoundaryConditions.Scenarios;
+within BuildSysPro.BoundaryConditions.Scenarios;
 block WaterVaporMozart "Water vapour generation scenario"
 
   parameter Integer ChoixScenario=1 "Scenario choice"                                      annotation(choices(
   choice=1 "Mozart 6.2 kg/day", choice=2 "User-defined"));
 
   parameter String tableName1="data1" annotation(Dialog(enable= ChoixScenario==2,group="User-defined scenario"));
-  parameter String fileName1="Nom du fichier 1" annotation(Dialog(enable= ChoixScenario==2,group="User-defined scenario"));
+  parameter String fileName1="File name 1" annotation(Dialog(enable= ChoixScenario==2,group="User-defined scenario"));
   parameter String tableName2="data2" annotation(Dialog(enable= ChoixScenario==2,group="User-defined scenario"));
-  parameter String fileName2="Nom du fichier 2" annotation(Dialog(enable= ChoixScenario==2,group="User-defined scenario"));
+  parameter String fileName2="File name 2" annotation(Dialog(enable= ChoixScenario==2,group="User-defined scenario"));
 
 protected
   parameter String tableName1_p=if (ChoixScenario==1) then "data1" else tableName1;
@@ -201,7 +201,7 @@ In terms of occupancy , one adult and 2 children are coming back home for lunch 
 <p>This flow is considered into the conservation equation (for mass balance of gases) and in the energy balance equation. This water vapour flow is assumed to be produced at the temperature zone.</p>
 <p>For faster execution, this model reads the preset values in a file, including totals per zone</p>
 <p><u><b>Bibliography</b></u></p>
-<p>For general data on water vapour production <a href=\"modelica://BuildSysPro/Resources/Images/Aeraulique/Prod_vapeur_comparaison.pdf\">see here</a></p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/Aeraulique/Prod_vapeur_comparaison.pdf\">EDF R&D (2013). <i>Production de vapeur : comparaison des scénarios</i>, Note technique Aéraulique.</a></p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Each output supplies a mass flow rate in [kg/s]. Water vapour production per room is available, as well as the total flow per zone (service and life) and the total for onezone model.</p>
 <p>Useful outputs are to be connected with the appropriate connector of the corresponding air node.</p>
@@ -212,12 +212,12 @@ In terms of occupancy , one adult and 2 children are coming back home for lunch 
 <p>Validated model  - Benoît Charrier 06/2015</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Benoît CHARRIER, EDF (2015)<br>
 --------------------------------------------------------------</b></p>
 </html>
 ",        revisions="<html>
-<p>Gilles Plessis 09/2015 : Utilisation de la fonction <code>Modelica.Utilities.Files.loadResource</code> pour le chargement de fichiers, pour une meilleure compatibilité avec le standard Modelica.</p>
+<p>Gilles Plessis 09/2015 : Use of the <code>Modelica.Utilities.Files.loadResource</code> function for loading files, for better compatibility with the Modelica standard.</p>
 </html>"));
 end WaterVaporMozart;

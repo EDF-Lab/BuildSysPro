@@ -46,7 +46,7 @@ in Costola <i>et al.</i> (2009), Persily and Ivy (2001), Swami and Chandra (1987
 <li>Andrew K. Persily and Elizabeth M. Ivy. <i><a href=\"http://ws680.nist.gov/publication/get_pdf.cfm?pub_id=860831\">Input Data for Multizone Airflow and IAQ Analysis.</a></i> NIST, NISTIR 6585. January, 2001. Gaithersburg, MD. </li>
 <li>Michael Wetter. <a href=\"modelica://BuildSysPro/IBPSA/Resources/Images/Airflow/Multizone/Wetter-airflow-2006.pdf\">Multizone Airflow Model in Modelica.</a> Proc. of the 5th International Modelica Conference, p. 431-440. Vienna, Austria, September 2006. </li>
 <li>W. S. Dols and B. J. Polidoro,2015. <i>CONTAM User Guide and Program Documentation Version 3.2</i>, National Institute of Standards and Technology, NIST TN 1887, Sep. 2015. doi: <a href=\"https://doi.org/10.6028/NIST.TN.1887\">10.6028/NIST.TN.1887</a>. </li>
-<li>M. W. Liddament, 1996, <i><a href=\"https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03%20GUIDE%20TO%20ENERGY%20EFFICIENT%20VENTILATION.pdf\">A guide to energy efficient ventilation</a></i>. AIVC Annex V. </li>
+<li>M. W. Liddament, 1996, <i><a href=\"https://www.aivc.org/sites/default/files/members_area/medias/pdf/Guides/GU03_GUIDE_TO_ENERGY_EFFICIENT_VENTILATION.pdf\">A guide to energy efficient ventilation</a></i>. AIVC Annex V. </li>
 </ul>
 <h4>Acknowledgements</h4>
 <p>

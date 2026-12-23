@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Emission.Radiator;
+within BuildSysPro.Systems.HVAC.Emission.Radiator;
 model HotWaterRadiator "Hot water radiator"
 
   import      Modelica.Units.SI;
@@ -31,7 +31,7 @@ model HotWaterRadiator "Hot water radiator"
   SI.Temperature Te_m "mean temperature of water";
   SI.TemperatureDifference DeltaT_m
     "Mean temperature difference between an element of the radiator and the room";
-  SI.EnergyFlowRate Ptot "Puissance dissipée par le radiateur à la pièce";
+  SI.EnergyFlowRate Ptot "Power dissipated by the radiator to the room";
 
 protected
   parameter Real Crecord[3,2]=[39.8,35.6;  13.8,11.1;  14.0,7.9];
@@ -228,7 +228,7 @@ end for;
         Text(
           extent={{-74,16},{74,-10}},
           lineColor={0,0,255},
-          textString="Norme NF")}),
+          textString="NF Standard")}),
     DymolaStoredErrors,
     Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
             100}})),
@@ -239,9 +239,9 @@ end for;
 <p>The radiator is discretized in horizontal slices with uniform temperature (water + metal). This discretization is detailed in document \"Type 13 Radiateur\" [EDF2000].</p>
 <p>The model is based on dissipated power calculation from French standard with a power law [NF-047]. According to this standard, radiator parameters are standardized to a rated power for which the gap between mean radiator temperature and mean air temperature is 50°K.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>Detailed modelling in note : H-E14-2011-01955-FR</p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E14-2011-01955-FR_Modelisation_OSMOSYS_assemblages_residentiel.pdf\">Filfli, S. (2011). <i>Modélisation sous OSMOSYS des assemblages de solutions techniques pour le secteur résidentiel</i>, H-E14-2011-01955-FR, EDF R&D.</a></p>
 <p>[NF-047] NF / AERAULIQUE ET THERMIQUES - Radiateurs, convecteurs et panneaux rayonnants de plafonds - Annexe n°9</p>
-<p>[EDF2000] Type 13, Radiateur, Document interne EDF sur la modélisation d'un radiateur à eau, corrigé par M. Raguin</p>
+<p>[EDF2000] Type 13, Radiator, EDF internal document on modeling a water radiator, corrected by M. Raguin</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Setting of inertia is simplified thanks to a list of correlations by radiator type (cast iron, aluminium, steel) from manufactures data.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
@@ -251,8 +251,8 @@ end for;
 <p>Validated model - Hubert Blervaque, Sila Filfli 07/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hubert BLERVAQUE, Sila FILFLI, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",

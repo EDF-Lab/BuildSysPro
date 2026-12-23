@@ -1,6 +1,5 @@
-﻿within BuildSysPro.Systems.DHW.HeatPump.Components;
-model MixedWaterTank
-  "Uniform water tank"
+within BuildSysPro.Systems.DHW.HeatPump.Components;
+model MixedWaterTank "Uniform water tank"
 
   // Initialization
   parameter Modelica.Units.SI.Temperature initialTemperature=10 + 273.15
@@ -30,6 +29,9 @@ model MixedWaterTank
     "Energy stored in the tank [J]";
   Modelica.Units.SI.Power P_loss(start=0)
     "Power losses [W]";
+  Modelica.Units.SI.Power P_aux(start=0)
+    "Power of the auxiliary heater [W]";
+
 
 protected
   Modelica.Units.SI.ThermalConductance UAcalc;
@@ -93,6 +95,7 @@ equation
   P_loss=UAcalc*(T_amb-T_tank);
   E_stored=tankVolume*rho_water*cp*(T_tank-T_en_base_tank);
   T_sensor=T_tank;
+  P_aux = sum(electricPower);
 
   annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-80,-100},
             {100,140}})),                 Icon(coordinateSystem(extent={{-80,-100},
@@ -119,17 +122,17 @@ equation
 <p>Fully mixed thermal storage tank equivalent to a RC model</p>
 <p>Used in <a href=\"BuildSysPro.Systems.DHW.HeatPump.HPWaterHeaterPoly_Uniform\"><code>HPWaterHeaterPoly_Uniform</code></a> model.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Kévin Deutz 08/2017</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Kévin DEUTZ, EDF (2017)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

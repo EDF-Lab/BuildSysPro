@@ -8,7 +8,7 @@ model ResistiveWaterHeater
   parameter Modelica.Units.SI.Power P=2500 "Max electric power"
     annotation (Dialog(group="Regulation"));
   parameter Modelica.Units.SI.Temperature T_sp=273.15 + 60
-    "Setpoint temperature" annotation (Dialog(group="Regulation"));
+    "Set point temperature" annotation (Dialog(group="Regulation"));
   parameter Modelica.Units.SI.TemperatureDifference dT=3 "Hysteresis band"
     annotation (Dialog(group="Regulation"));
   parameter Modelica.Units.SI.Length e=0.04 "Thickness"
@@ -65,7 +65,7 @@ public
   Modelica.Blocks.Interfaces.RealOutput Cons "Electric consumption in kWh"
     annotation (Placement(transformation(extent={{60,40},{80,60}}),
         iconTransformation(extent={{60,20},{80,40}})));
-  Modelica.Thermal.HeatTransfer.Interfaces.HeatPort_b T_int "Air ambiant"
+  Modelica.Thermal.HeatTransfer.Interfaces.HeatPort_b T_int "Ambient air"
     annotation (Placement(transformation(extent={{60,-10},{80,10}}),
         iconTransformation(extent={{60,-10},{80,10}})));
   Modelica.Thermal.HeatTransfer.Components.ThermalConductor deperdition(G=KS)
@@ -193,10 +193,10 @@ homogeneous"),
 <p>- The water heating power is equal to: debit.Cp.(T_tank - T_cold)</p>
 <li>tank losses through its envelope are calculated by reference [1]:</li>
 <p>- An average coefficient of outside exchange is assumed: he = 10 W / (m&sup2;.K)</p>
-<p>- With a first approximation, the loss coefficient is equal  to: KS = (1,1 +0,05/V).h.S avec 1/h = 1/he + e/lambda, S = pi.d.(H + d/2) et V = pi.d&sup2;.H/4 </p></ul>
+<p>- With a first approximation, the loss coefficient is equal to: KS = (1.1 +0.05/V).h.S with 1/h = 1/he + e/lambda, S = pi.d.(H + d/2) and V = pi.d&sup2;.H/4 </p></ul>
 <p><u><b>Bibliography</b></u></p>
-<p>[1] : E.C.S. : hot water in residential and tertiary buildings</p>
-<p>Design and computation of facilities</p>
+<p>[1]: E.C.S. : hot water in residential and tertiary buildings</p>
+<p>Design and calculation of facilities</p>
 <p>Collection of AICVF guides, pyc edition, first edition 1991</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>See example <a href=\"BuildSysPro.Systems.DHW.Examples.DHWResistiveWaterHeater\">DHWResistiveWaterHeater</a>.</p>
@@ -208,9 +208,9 @@ homogeneous"),
 <p>Validated model - Hassan Bouia 10/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Hassan BOUIA, EDF (2012)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Hassan BOUIA, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>"));
 end ResistiveWaterHeater;

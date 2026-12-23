@@ -20,8 +20,6 @@ extends Modelica.Icons.Example;
   BuildSysPro.BoundaryConditions.Scenarios.ScenarioRT scenarioRT(pth=
         Modelica.Utilities.Files.loadResource("modelica://BuildSysPro/Resources/Donnees/Scenarios/ScenarioRT2012.txt"))
     annotation (Placement(transformation(extent={{78,-60},{60,-40}})));
-  BuildSysPro.Utilities.Time.TimeInDayHourMinute tempsenJourHeureMinute
-    annotation (Placement(transformation(extent={{80,80},{100,100}})));
   BuildSysPro.Systems.HVAC.Emission.ElectricHeater.JouleHeatingPIControlled convThermPI(Pnom(
         displayUnit="W") = 1500)
     annotation (Placement(transformation(extent={{0,-20},{-20,-40}})));
@@ -126,19 +124,19 @@ equation
     experimentSetupOutput(events=false),
     Documentation(info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF<br>
 --------------------------------------------------------------</b></p>
 </html>",

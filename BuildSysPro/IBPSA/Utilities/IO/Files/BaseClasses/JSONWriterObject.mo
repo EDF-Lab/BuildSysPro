@@ -13,7 +13,7 @@ extends ExternalObject;
     external"C" jsonWriter = jsonWriterInit(instanceName, fileName, dumpAtDestruction, size(varKeys,1), varKeys)
     annotation (
       Include="#include <jsonWriterInit.c>",
-      IncludeDirectory="modelica://BuildSysPro/Resources/C-Sources");
+      IncludeDirectory="modelica://BuildSysPro/IBPSA/Resources/C-Sources");
 
     annotation(Documentation(info="<html>
 <p>
@@ -32,7 +32,7 @@ c
     input JSONWriterObject jsonWriter "Pointer to file writer object";
     external "C" jsonWriterFree(jsonWriter)
     annotation(Include=" #include <jsonWriterFree.c>",
-    IncludeDirectory="modelica://BuildSysPro/Resources/C-Sources");
+    IncludeDirectory="modelica://BuildSysPro/IBPSA/Resources/C-Sources");
   annotation(Documentation(info="<html>
 <p>
 Destructor that frees the memory of the object

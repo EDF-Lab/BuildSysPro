@@ -19,7 +19,8 @@ model PVTransmissionFactors
     annotation (Dialog(enable=not use_azimut_in));
   parameter Integer salete=0
     "0 - Clean panels, 1 - Slightly dirt panels, 2 - Intermediately dirt panels, 3 - Very dirt panels"
-    annotation (Dialog(compact=true), choices(
+    annotation (
+      choices(
       choice=0 "Clean panels",
       choice=1 "Slightly dirt panels",
       choice=2 "Intermediately dirt panels",
@@ -86,7 +87,7 @@ equation
     azimut=azimut_in_internal,
     incl=incl_in_internal,
     CosDir=G[6:8]);
-  angle_incidence = 180*acos(cosIncidence)/Modelica.Constants.pi;
+  angle_incidence = 180*acos(min(1, max(-1, cosIncidence)))/Modelica.Constants.pi;
 
   if salete == 0 then
     transmittance_rel = 1;
@@ -133,14 +134,14 @@ equation
             lineColor={0,0,255}), Text(
           extent={{-40,66},{42,-66}},
           lineColor={0,0,255},
-          textString="Transmission
-PV"),                             Text(
+          textString="PV
+Transmission"),                             Text(
           extent={{48,54},{60,26}},
           lineColor={0,0,255},
           textString="Direct"),   Text(
           extent={{48,24},{60,-4}},
           lineColor={0,0,255},
-          textString="Diffus"),   Text(
+          textString="Diffuse"),   Text(
           extent={{48,-6},{60,-34}},
           lineColor={0,0,255},
           textString="Albedo"),
@@ -231,30 +232,30 @@ PV"),                             Text(
 <p>This model is a improvement of the model developed by ASHRAE which is not valid for angles of incidence higher than 80°.</p>
 <p>- The expression of the transmittance factor for the direct incidence is given by :</p>
 <p><img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/FT_B.png\" alt=\"FT_B(theta_S)=T_dirt/T_clean*(1-(exp(-cos(theta_S)/a_r)-exp(-1/a_r))/(1-exp(-1/a_r)))\"/></p>
-<p><br><img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/theta_S.png\" alt=\"theta_S\"/> : sun rays angle of incidence on the module.</p>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/transmission_salete.png\" alt=\"T_dirt/T_clean\"/> : module relative transmittance due to its degree of dirt.</p>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/a_r.png\" alt=\"a_r\"/> : coefficient characterizing the dirt of the module (<img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/a_r.png\" alt=\"a_r\"/> values are related to the values of the relative transmittance).</p>
+<p><br>&theta;<sub>S</sub> : sun rays angle of incidence on the module.</p>
+<p><i>T</i><sub>dirt</sub> / <i>T</i><sub>clean</sub> : module relative transmittance due to its degree of dirt.</p>
+<p><i>a</i><sub>r</sub> : coefficient characterizing the dirt of the module (<i>a</i><sub>r</sub> values are related to the values of the relative transmittance).</p>
 <p><br><u>Note</u> : The formula used is not exactly the one that can be found in the literature, the multiplicative factor of relative transmittance can be included in the transmission factor as shown in equation (20.49) of the \"Handbook of Photovoltaic Science and Engineering\", P936.</p>
 <p><br>- For diffuse radiation, the expression is :</p>
 <p><img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/FT_D.png\" alt=\"FT_D(beta)=1-exp(-1/a_r*(c_1*(sin(beta)+(pi-beta*pi/180-sin(beta))/(1+cos(beta)))+c_2*(sin(beta)+(pi-beta*pi/180-sin(beta))/(1+cos(beta)))^2))\"/></p>
 <p><br>- And for albedo radiation, the expression is :</p>
 <p><img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/FT_R.png\" alt=\"FT_R(beta)=1-exp(-1/a_r*(c_1*(sin(beta)+(beta*pi/180-sin(beta))/(1-cos(beta)))+c_2*(sin(beta)+(beta*pi/180-sin(beta))/(1-cos(beta)))^2))\"/></p>
-<p><br><img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/c_1.png\" alt=\"c_1=4/(3*pi)\"/> : constant coefficient.</p>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/c_2.png\" alt=\"c_2\"/> : coefficient linearly dependent of dirt coefficient <img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/a_r.png\" alt=\"a_r\"/> (automatically calculated in the model).</p>
-<p><img src=\"modelica://BuildSysPro/Resources/Images/PV/equations/beta.png\" alt=\"beta\"/> : module tilt angle.</p>
+<p><br><i>c</i><sub>1</sub> = 4 / (3&middot;&pi;) : constant coefficient.</p>
+<p><i>c</i><sub>2</sub> : coefficient linearly dependent of dirt coefficient <i>a</i><sub>r</sub> (automatically calculated in the model).</p>
+<p>&beta; : module tilt angle.</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
 <p>Handbook of Photovoltaic Science and Engineering, Antonio Luque &amp; Steven Hegedus, Wiley, 2003, pp. 934-936</p>
 <p>Martin N., Ruiz J, Solar Energy Materials &amp; Solar Cells 70, 25-38, 2001</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>The values of the dirt parameter a_r have not been studied, validations have been made only considering a clean module.</p>
 <p><u><b>Validations</b></u></p>
-<p>Model validated by simulation - Sergeï Agapoff (stagiaire Benoît Braisaz) 08/2012</p>
+<p>Model validated by simulation - Sergeï Agapoff (intern Benoît Braisaz) 08/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Serge&iuml; AGAPOFF, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>",

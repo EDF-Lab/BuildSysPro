@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Radiation;
+within BuildSysPro.BoundaryConditions.Radiation;
 model SumDistribRad
   "Redistribution of radiative internal gains with sum of internal gains and solar gains"
 
@@ -83,20 +83,20 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This model distributes on surfaces from radiative internal gain and solar heat gain transmitted through glazing.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model (BESTEST) - Aurélie Kaemmerlen 09/2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Amy Lindsay 03/2014 : changement du FluxSolInput en RealInput pour éviter les confusions : Pint est plut&ocirc;t un apport interne radiatifs qu'un flux solaire en CLO (déjà pris en compte via CLOEntrant)</p>
+<p>Amy Lindsay 03/2014 : changed FluxSolInput to RealInput to avoid confusion : Pint is rather a radiative internal gain than a solar flux in CLO (already taken into account via CLOEntrant)</p>
 </html>"));
 end SumDistribRad;

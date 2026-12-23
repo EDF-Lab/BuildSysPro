@@ -1,9 +1,8 @@
 MeteoData
 GenericWall
 GenericSolid
+GenericPCM
 GenericBattery
-Parameters
-Variables
-SimulationOptions
-Preferences
-SimpleStudySetup
+GenericAAHeatPump
+GenericAWHeatPump
+GenericWWHeatPump

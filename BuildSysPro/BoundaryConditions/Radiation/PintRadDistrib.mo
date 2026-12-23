@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Radiation;
+within BuildSysPro.BoundaryConditions.Radiation;
 model PintRadDistrib
   "Redistribution of radiative heat flow entering a zone on each wall and window - based on surfaces only"
 
@@ -39,20 +39,20 @@ end for;
 <p>This model distributes the radiation proportionally to the surface areas.</p>
 <p>Notes: usually used to model the distribution of radiative internal gains. For solar short-wave radiation, consider the surfaces absorptances instead.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model (BESTEST) - Aurélie Kaemmerlen 09/2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Aurélie KAEMMERLEN, EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Amy Lindsay 03/2014 : changement des FluxSolInput et FluxSolOutput en RealInput et RealOutput pour éviter les confusions : ce modèle sert à la redistribution des flux radiatifs tels qu'apports internes</p>
+<p>Amy Lindsay 03/2014 : changed FluxSolInput and FluxSolOutput to RealInput and RealOutput to avoid confusion : this model is used for the redistribution of radiative fluxes such as internal gains</p>
 </html>"));
 end PintRadDistrib;

@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.Solar.PV.BasicModels;
+within BuildSysPro.Systems.Solar.PV.BasicModels;
 model PVPanelSimplified
   "Detailed physical model of photovoltaic panel (thermal capacity)"
 
@@ -9,12 +9,13 @@ model PVPanelSimplified
     "PV panel tilt relative to the horizontal (0° upward, 180° toward the ground)"
     annotation (Dialog(tab="PV panels", group="PV system"));
   parameter Modelica.Units.NonSI.Angle_deg azimut=0
-    "Azimut of the surface (orientation relative to the South : S=0°, E=-90°, O=90°, N=180°)"
+    "Azimuth of the surface (orientation relative to the South : S=0°, E=-90°, W=90°, N=180°)"
     annotation (Dialog(tab="PV panels", group="PV system"));
 
   // PV panels characteristics
   replaceable parameter BaseClasses.Thermal.ThermalRecordsPV.RecordTechnoPV
-    technoPV "Choice of PV technology" annotation (
+    technoPV constrainedby BaseClasses.Thermal.ThermalRecordsPV.RecordTechnoPV
+    "Choice of PV technology" annotation (
       choicesAllMatching=true, Dialog(
       compact=true,
       tab="PV panels",
@@ -271,7 +272,7 @@ protected
 public
   Modelica.Blocks.Sources.RealExpression realExpression(y=flux_thermique);
 
-  Modelica.Blocks.Interfaces.RealOutput prod_kWh "Elec production (kWh)"
+  Modelica.Blocks.Interfaces.RealOutput prod_kWh(start=0.0, fixed=true) "Elec production (kWh)"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=-90,
@@ -439,7 +440,7 @@ equation
 <p>A thermal model for photovoltaic systems, A.D. Jones and C.P. Underwood, Solar Energy Vol.70, pp.349-359, 2001</p>
 <p>A thermal model for photovoltaic panels under varying atmospheric conditions, S. Armstrong and W.G. Hurley, Applied Thermal Engineering Vol.30, pp.1488-1495, 2010</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>This model has the advantage of being detailed in terms of physical reality while reducing the computation time (by grouping all layers of the PV panel in a single thermal capacity).</p>
 <p><b>Warning !</b> Up to now, this model can be used only for a crystalline silicon technology. For other technologies, use  PVPanelNOCT model and read the user manual.</p>
@@ -447,11 +448,11 @@ equation
 <p>Validated model - Amy Lindsay 03/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Amy LINDSAY, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>11/2013 : changement du modèle de diffus de HDKR à isotrope car plus en accord avec les données relevées sur site</p>
+<p>11/2013 : changed diffuse model from HDKR to isotropic because it is more in line with data measured on site</p>
 </html>"));
 end PVPanelSimplified;

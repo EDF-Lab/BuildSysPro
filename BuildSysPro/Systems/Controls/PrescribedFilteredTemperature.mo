@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.Controls;
+within BuildSysPro.Systems.Controls;
 model PrescribedFilteredTemperature
 
   BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_b port
@@ -8,7 +8,7 @@ model PrescribedFilteredTemperature
   SI.Temperature Tc;
   SI.Temperature TcFiltre(start=Tcons[1]);
   parameter SI.Time t[:] "Moments (t[n] is the period)";
-  parameter SI.Temperature Tcons[size(t,1)] "Setpoint temperature";
+  parameter SI.Temperature Tcons[size(t,1)] "Set point temperature";
   parameter Real Tau=0.1 "Filter time constant";
 protected
   parameter Integer n=size(t,1) "Number of points";
@@ -57,22 +57,22 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This model defines a fixed temperature T at its port in [degC], i.e., it defines a fixed temperature as a boundary condition.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Hassan Bouia 11/2010</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Hassan BOUIA, EDF (2010)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Hassan BOUIA, EDF (2010)<br>
 --------------------------------------------------------------</b></p>
 </html>",
 revisions="<html>
-<p>Mathias Bouquerel 12/2016 : remplacement du port thermique Modelica par le port thermique BuildSysPro</p>
+<p>Mathias Bouquerel 12/2016: replacement of the Modelica thermal port with the BuildSysPro thermal port</p>
 </html>"),
     Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,-100},
             {100,100}}),

@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.Distribution;
+within BuildSysPro.Systems.Distribution;
 model ThreeWayValveAndPump "Three ways valve with water pump"
 
   parameter Modelica.Units.SI.Power Pe_cons_WP=30;
@@ -8,7 +8,7 @@ model ThreeWayValveAndPump "Three ways valve with water pump"
 parameter Real MFR_reduction=0.6
     "Percentage of water mass flow rate during compressor off function";
   parameter Modelica.Units.SI.MassFlowRate MFR_min=1e-3
-    "Débit minimal du radiateur pour empecher l'arrêt de la simulation";
+    "Minimum radiator flow rate to prevent simulation from stopping";
 Real min_pos_V3V = 1e-3;
 
   Modelica.Units.SI.MassFlowRate m_flow;
@@ -59,7 +59,7 @@ Real x_V3V;
 // mode : 7 - HEATING CIRCUIT - COMPRESSOR OFF + ELECTRIC BACKUP OFF  - WP ON REDUCED MASS FLOW RATE
 // mode : 8 - DHW CIRCUIT     - COMPRESSOR OFF + ELECTRIC BACKUP OFF  - WP ON REDUCED MASS FLOW RATE
 // mode : 9 - ALL System OFF
-// Connexions 1:Temp / 2:m_flow
+// Connections 1:Temp / 2:m_flow
 
   Modelica.Blocks.Continuous.FirstOrder firstOrder_x_V3V(T=D/10, y_start=
         MFR_min)
@@ -178,20 +178,20 @@ der(Ee_cons)=noEvent(Pe_cons);
 <li><pre><span style=\"font-family: Courier New,courier;\">mode : 9 - ALL System OFF</pre></li>
 </ul>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Alberto Tejeda 12/2015</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Alberto TEJEDA, EDF (2015)<br>
 --------------------------------------------------------------</b></p>
 </html>", revisions="<html>
-07/2018 - S. Froidurot : Récupération de Pe_cons en output du modèle, correction erreur dans la documentation
+07/2018 - S. Froidurot : Recovery of Pe_cons as model output, correction of error in the documentation
 </html>"));
 end ThreeWayValveAndPump;

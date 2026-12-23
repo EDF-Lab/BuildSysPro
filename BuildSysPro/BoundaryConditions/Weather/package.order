@@ -1,7 +1,9 @@
 Meteofile
 ColdWaterTempReader
-AnalyticText
-AnalyticIrradiance
 ZoneWind
+WithoutWindEffect
+WithWindEffect
 CombiTable1Ds_ForStepMeteo
+MeteofileIAQ
+WindEffectFacade
 Functions

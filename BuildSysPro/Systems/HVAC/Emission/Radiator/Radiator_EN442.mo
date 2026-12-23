@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Emission.Radiator;
+within BuildSysPro.Systems.HVAC.Emission.Radiator;
 model Radiator_EN442 "Radiator model based on the EN442 standard"
 
   import      Modelica.Units.SI;
@@ -8,12 +8,12 @@ model Radiator_EN442 "Radiator model based on the EN442 standard"
   // Parameters
 
   /*parameter Integer Type=2 
-    "Type de radiateur déterminant l'inertie (masse à sec et volume d'eau) par une corrélation sur la puissance nominale"
-    annotation(Dialog(group="Technologies de radiateur"), choices(
-                choice=1 "Radiateur en fonte (inertie forte)",
-                choice=2 "Radiateur en aluminium (inertie intermédiaire)",
+    "Radiator type determining inertia (dry mass and water volume) by a correlation on nominal power"
+    annotation(Dialog(group="Radiator technologies"), choices(
+                choice=1 "Cast iron radiator (high inertia)",
+                choice=2 "Aluminum radiator (intermediate inertia)",
                 choice=3 
-        "Radiateur en panneau acier (inertie légèrement inférieure à l'aluminium)"));*/
+        "Steel panel radiator (inertia slightly lower than aluminum)"));*/
 
     parameter Boolean useInertia=false "Steady state modelling of dynamics"
   annotation(Dialog(group="Options",compact=true),choices(choice=false
@@ -55,9 +55,9 @@ equation
   else
     (MediumMass*Medium.cp_const*WaterOut[1] + BodyMass*cpBody)*der(T_HWR) =
       WaterIn[2]*Medium.cp_const*(WaterIn[1] - WaterOut[1]) - radEqua.Qtot;
-  //   T_HWR= (WaterIn[1]+WaterOut[1])/2; // Assure la cohérence de puissance entre le régime statique et dynamique
-   T_HWR=WaterOut[1];   // Assure la continuité de la température de radiateur.
-   //En revanche il faut intégrer une discrétisation sinon les conditions nominales ne fournissent pas
+  //   T_HWR= (WaterIn[1]+WaterOut[1])/2; // Ensures power consistency between static and dynamic states
+   T_HWR=WaterOut[1];   // Ensures radiator temperature continuity.
+   //On the other hand, discretization must be integrated otherwise nominal conditions do not provide
   end if;
 
    // Continuity equation
@@ -196,8 +196,8 @@ equation
 <p>Simple validation based on operating point - Gilles Plessis 01/2016 </p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2016)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

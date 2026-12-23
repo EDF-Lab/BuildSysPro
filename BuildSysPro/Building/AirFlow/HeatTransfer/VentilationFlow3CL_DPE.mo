@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.AirFlow.HeatTransfer;
+within BuildSysPro.Building.AirFlow.HeatTransfer;
 model VentilationFlow3CL_DPE
   "Ventilation model with default values from 3CL DPE v1.3 method"
 
@@ -280,7 +280,7 @@ QvRenouvAir = QvInfiltration+QvVentilation;
 <p><br>QvVentilation = QvarepConv*Shab</p>
 <p>QvarepConv : conventional air change per unit of living space (m3/h/m&sup2;) (depends on the ventilation system)</p>
 <p>Shab : living space area (m&sup2;)</p>
-<p><br><b><img src=\"modelica://BuildSysPro/Resources/Images/equations/debitVentilation3CL_DPE.png\" alt=\"QvInfiltration=0.0146*Qv4Pa*(0.7*abs(Tint-Text))^0.667\"/></b></p>
+<p align=\"center\"><i>QvInfiltration</i> = 0.0146 &middot; <i>Qv4Pa</i> &middot; (0.7 &middot; |<i>T</i><sub>int</sub> - <i>T</i><sub>ext</sub>|)<sup>0.667</sup></p>
 <p>Qv4Pa : permeability of the zone at 4 Pa (m3/h)</p>
 <p>Qv4Pa = Qv4Pa_env + 0.45 * Smea_conv * Shab</p>
 <p>Qv4Pa_env : permeability of building envelope (m3/h)</p>
@@ -288,19 +288,19 @@ QvRenouvAir = QvInfiltration+QvVentilation;
 <p>Qv4Pa_env = I4Pa * Sdep</p>
 <p>I4Pa : conventional value of permeability at 4 Pa (m3/h)</p>
 <p>Sdep : Total surface of walls with heat losses (floor excluded)</p>
-<p><br><u><b>Bibliography</b></u></p>
+<p><u><b>Bibliography</b></u></p>
 <p>Annex 1 - 3CL-DPE v1.3 method</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Venting systems and infiltration configurations can be selected through drop-down menus.</p>
 <p>Extracted airflow, air inlet modules, and I4Pa values ​​can also be changed manually.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Vincent MAGNAUDEIX 04/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Vincent MAGNAUDEIX, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

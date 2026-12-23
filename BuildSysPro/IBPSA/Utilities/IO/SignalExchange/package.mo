@@ -2,7 +2,6 @@ within BuildSysPro.IBPSA.Utilities.IO;
 package SignalExchange "External Signal Exchange Package"
   extends Modelica.Icons.Package;
 
-
   annotation (Documentation(info="<html>
 <p>
 Package with blocks that can be used

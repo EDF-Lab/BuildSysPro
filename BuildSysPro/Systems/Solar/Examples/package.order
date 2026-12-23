@@ -1,3 +1,9 @@
 PVCapacitivePhysicalModel_STP185AD
-T_SolarWall
-T_SolarWall_Building
+PVCapacitivePhysicalModel_Tracking
+PVNOCTModel_FS390
+PVDetailedPhysicalModel_STP185AD
+Stand1_PVZEN_NoInverter
+Stand1_PVZEN_Inverter
+Stand1_PVZEN_Inverter_ControlledPower
+PV_T_GlassCovering
+PV_T_NoGlassCovering

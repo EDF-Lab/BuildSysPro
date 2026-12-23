@@ -104,7 +104,7 @@ For an increase of the pressure delivered by the pump, the flow rate and the pow
 At a non-rating operating point, the PLR is defined as the ratio between the actual volumetric flow rate and the operating one.
 Consumption at partial load is represented as a fraction of the rating power. At a lower flow rate, this fraction (FFLP fraction of full-load power) is determined by using a polynomial curve as a function of partial load.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>The user needs to have a characteristics of the pump at partial load (FFLP as function of PLR thus the Ci coefficients), otherwise default coefficients are used. In the case of identification of pump characteristics, the sum of coefficients (Ci) should be verified (equal to 1). 
 The efficiency of the pump can be determined as the ratio between total efficiency of the pump and the efficiency of the motor.</p>
@@ -114,8 +114,8 @@ The efficiency of the pump can be determined as the ratio between total efficien
 <p>Validated model - Sila Filfli 07/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Sila FILFLI, EDF (2011)<br>
 --------------------------------------------------------------</b></p></html>"), Diagram(graphics),
     Icon(graphics={Ellipse(extent={{-80,90},{80,-70}}, lineColor={0,0,0},

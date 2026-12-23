@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Utilities.Data.WallData.RT2005;
+within BuildSysPro.Utilities.Data.WallData.RT2005;
 record PartitionWall =
   BuildSysPro.Utilities.Icons.VerticalInternalWall (
     n=1,
@@ -9,8 +9,8 @@ record PartitionWall =
 <p>RT2005 : Parameters of partition walls for individual housing.</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Céline ILIAS, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

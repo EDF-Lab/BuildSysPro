@@ -1,4 +1,4 @@
-﻿within BuildSysPro.IBPSA.Fluid.FixedResistances.Validation.PlugFlowPipes.Data;
+within BuildSysPro.IBPSA.Fluid.FixedResistances.Validation.PlugFlowPipes.Data;
 record PipeDataULg151202
   "Experimental data from ULg's pipe test bench from December 2, 2015"
   extends

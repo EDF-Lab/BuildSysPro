@@ -1,18 +1,19 @@
-﻿within BuildSysPro.BuildingStock.CollectiveHousing.Matisse;
+within BuildSysPro.BuildingStock.CollectiveHousing.Matisse;
 model MatisseMonozone
-  import BuildSysPro;
 
   // Choice of RT (French building regulation)
   replaceable parameter
     BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataMATISSE.BuildingType
-    paraMaisonRT "French building regulation to use" annotation (
+    paraMaisonRT
+    constrainedby BuildSysPro.BuildingStock.Utilities.Records.BuildingData.CollectiveHousing.BuildingDataMATISSE.BuildingType
+    "French building regulation to use" annotation (
       choicesAllMatching=true, Dialog(group="Choice of RT"));
 
   // Orientation of the apartment
   parameter Real beta=0
     "Correction of azimuth for vertical walls such as azimuth=beta+azimuth, {beta=0 : N=180,S=0,E=-90,O=90}";
   parameter Integer EmplacementAppartement=5
-    "From 1 to 9, define the position of the apartment : 1 to 3 last floor - 4 à 6 intermediate floor - 7 à 9 : ground floor (from west to east)";
+    "From 1 to 9, define the position of the apartment : 1 to 3 last floor - 4 to 6 intermediate floor - 7 to 9 : ground floor (from west to east)";
 
   // Thermal flows
   parameter Boolean GLOEXT=false
@@ -69,7 +70,7 @@ model MatisseMonozone
     "Presence of curtains: = 0.85 if yes and = 1 if not"
     annotation (Dialog(tab="Windows",enable=useReduction,group="Parameters"));
   parameter Real ombrages=0.85
-    "Obstacles shading (vegetation, neighborhood): = 0.85 if yes et = 1 if not"
+    "Obstacles shading (vegetation, neighborhood): = 0.85 if yes and = 1 if not"
     annotation (Dialog(tab="Windows",enable=useReduction,group="Parameters"));
   parameter Real r1=paraMaisonRT.transmissionMenuiserieFenetres
     "Reduction factor for direct radiation if useReduction = false"
@@ -1057,9 +1058,9 @@ graphics={
     Documentation(info="<html>
 <p><i><b>Matisse Monozone collective housing</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Parameter <code>paraMaisonRT</code> allows the user to chose a specific French building regulation for the building, so that building envelope parameters (walls, windows, ventilation...) will be automatically filled with data from the choosen record.</p>
 <p>Detail of thermal bridge vectors :</p>
@@ -1084,13 +1085,13 @@ graphics={
 <li>TauPontsPlafond[3] and ValeursKPlafond[3] : intermediate ceiling / common wall of ceiling</li>
 </ul>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model by comparison of GV with Clim 2000 - Alexandre Hautefeuille, Gilles Plessis, Amy Lindsay 04/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Alexandre HAUTEFEUILLE, Gilles PLESSIS, Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>", revisions="<html>

@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BuildingStock.Examples;
+within BuildSysPro.BuildingStock.Examples;
 model BuildingR2GV "GV calculation of BuildingR2"
   extends Modelica.Icons.Example;
 Real GV;
@@ -92,22 +92,22 @@ annotation (Documentation(info="<html>
 <p>Example of GV calculation (heat losses of a building for a 1°C difference between inside and outside) for the <code>BuildingR2</code> model (constant interior temperature, no internal gains, no solar gains).</p>
 <p>The result can be read when the balance is reached, calculating the ratio between the power injected to the building heatport by the <code>FixedTemperature</code> model and the temperature gap between inside and outside.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Frédéric Gastiger 01/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Frédéric GASTIGER, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>",
   revisions="<html>
-<p>Gilles Plessis 06/2012 : Changement du modèle de paroi</p>
+<p>Gilles Plessis 06/2012 : Wall model change</p>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=false,extent={{-100,
             -100},{100,100}}), graphics));
 end BuildingR2GV;

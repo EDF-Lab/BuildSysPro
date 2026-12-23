@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.Zones.HeatTransfer;
+within BuildSysPro.Building.Zones.HeatTransfer;
 model ZoneNWalls "Model of zone with N walls and NF windows"
 
 //Global parameters of the model//
@@ -32,7 +32,7 @@ parameter Real albedo=0.2 "Environment albedo";
   parameter Modelica.Units.SI.Area SPlaf=1 "Ceiling surface"
     annotation (Dialog(tab="Horizontal walls", group="Ceiling"));
     parameter Real azimutPlaf=0
-    "Ceiling azimuth in relation to the South: S=0°, E=-90°, O=90°, N=180°"
+    "Ceiling azimuth in relation to the South: S=0°, E=-90°, W=90°, N=180°"
                         annotation(Dialog(tab="Horizontal walls",group="Ceiling"));
     parameter Real inclPlaf=0 "Ceiling tilt"
                              annotation(Dialog(tab="Horizontal walls",group="Ceiling"));
@@ -102,7 +102,7 @@ public
     "Solar absorption coefficient of vertical walls (departure South wall then in clockwise direction)"
      annotation(Dialog(tab="Vertical walls"));
     parameter Real[N] azimutVert={0,90,180,-90}
-    "Vertical walls azimuth in relation to the South: S=0°, E=-90°, O=90°, N=180°"
+    "Vertical walls azimuth in relation to the South: S=0°, E=-90°, W=90°, N=180°"
                                                                                     annotation(Dialog(tab="Vertical walls"));
     parameter Real[N] inclVert=fill(90,N) "Vertical walls tilt"
                                         annotation(Dialog(tab="Vertical walls"));
@@ -139,7 +139,7 @@ public
     "Glazings thermal conductivity (from South window then in clockwise direction)"
     annotation (Dialog(tab="Windows"));
     parameter Real[NF] tauFen= fill(0.5,NF)
-    "Eenergy transmission coefficients (from South window then in clockwise direction)"
+    "Energy transmission coefficients (from South window then in clockwise direction)"
                                                                                        annotation(Dialog(tab="Windows"));
     parameter Real[NF] gFen= fill(0.6,NF)
     "Solar factors (from South window then in clockwise direction)"                         annotation(Dialog(tab="Windows"));
@@ -153,7 +153,7 @@ public
     "Global surface exchange coefficient on the inner face (8.29 W/m²/K with the standard EN 410 and 67)"
     annotation (Dialog(tab="Windows"));
   parameter Modelica.Units.NonSI.Angle_deg[NF] azimutFen=zeros(NF)
-    "Azimuth of each window in direction to the South: S=0°, E=-90°, O=90°, N=180°"
+    "Azimuth of each window in direction to the South: S=0°, E=-90°, W=90°, N=180°"
     annotation (Dialog(tab="Windows"));
   parameter Modelica.Units.NonSI.Angle_deg[NF] inclFen=fill(90, NF)
     "Windows tilt (from South window then in clockwise direction)"
@@ -254,7 +254,7 @@ connect(SommeFluxSolaireInterne.y,RepartitionSolaireInterne.RayEntrant);
 <p>The distribution of SW fluxes transmitted inside through the windows is done in proportion to the surfaces. The sunshine is still considered, contrary to the Wall model.</p>
 <p>The initialisation is done in stationary condition to the temperature <code>Tp</code>.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>This single zone building model is to be connected to a weather boundary conditions model on the left (outside temperature, sunlight-related data). The right thermal port is connected to the inner volume (heat capacity) and can, if desired, be connected to any model using a thermal port.</p>
 <p>The floor and ceiling parameterization is done via the parameter caracParoi (caracPlaf, caracPlanch), however it still can be done by a wall parametrization layer by layer without creating any type of wall.</p>
@@ -275,27 +275,27 @@ connect(SommeFluxSolaireInterne.y,RepartitionSolaireInterne.RayEntrant);
 <li>Adjust the number of lines to the number of vertical walls N</li>
 <li>Fill in the fields on thickness, meshes and the number of layers in each wall, then for each material right-click + Insert function call then browse the library to specify the path of the desired type of material (in <a href=\"modelica://BuildSysPro.Utilities.Data.Solids\"><code>Utilities.Data.Solids</code></a>)</li>
 </ol>
-<p><b>Warning</b>, it is imperative that the walls order is the same in the definition of the different fields, orientation, materials, surface, thicknesses ... For example, see <a href=\"modelica://BuildSysPro.Building.Examples.TestZoneNWalls\"><code>TestZoneNWalls</code></a> validation.</p>
+<p><b>Warning</b>, it is imperative that the walls order is the same in the definition of the different fields, orientation, materials, surface, thicknesses ... For example, see <a href=\"modelica://BuildSysPro.Building.Examples.HeatTransfer.TestZoneNWalls\"><code>TestZoneNWalls</code></a> validation.</p>
 <p>By default, the zone has a south window and four vertical walls oriented in the four cardinal points.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>The solar flux distribution inside the frame is made in proportion to the surfaces. It is relatively simplistic. To consider walls radiation in long wavelength (LWR), exchange coefficients h must be <b>global exchange coefficients</b>.</p>
 <p><u><b>Validations</b></u></p>
 <p>Validation in free evolution by comparison to the assembly model - Gilles Plessis 10/2011</p>
-<p>Validation in <a href=\"modelica://BuildSysPro.Building.Examples.TestZoneNWalls\"><code>TestZoneNWalls</code></a></p>
+<p>Validation in <a href=\"modelica://BuildSysPro.Building.Examples.HeatTransfer.TestZoneNWalls\"><code>TestZoneNWalls</code></a></p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Gilles PLESSIS, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>",
   revisions="<html>
-<p>Gilles Plessis 03/2011 : Ajout d&apos;une liste d&eacute;roulante pour le choix des mat&eacute;riaux via l&apos;annotation annotation(choicesAllMatching=true).</p>
-<p>Gilles Plessis 02/2012 : Modification du mod&egrave;le de renouvellement d&apos;air.</p>
+<p>Gilles Plessis 03/2011 : Added a dropdown list for the choice of materials via the annotation annotation(choicesAllMatching=true).</p>
+<p>Gilles Plessis 02/2012 : Modification of the air renewal model.</p>
 <p>Gilles Plessis 06/2012 : </p>
 <ul>
-<li>Int&eacute;gration du changement de param&eacute;trage des parois. Voir les r&eacute;visions apport&eacute;es au mod&egrave;le de parois</li>
-<li>Protection de composants pour &eacute;viter le grand nombre de variables dans la fen&ecirc;tre des r&eacute;sultats.</li>
+<li>Integration of the wall parameterization change. See the revisions made to the wall model</li>
+<li>Component protection to avoid the large number of variables in the results window.</li>
 </ul>
 </html>"), Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,
             -100},{100,100}})),

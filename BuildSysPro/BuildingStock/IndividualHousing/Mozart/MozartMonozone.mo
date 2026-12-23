@@ -1,11 +1,12 @@
-﻿within BuildSysPro.BuildingStock.IndividualHousing.Mozart;
+within BuildSysPro.BuildingStock.IndividualHousing.Mozart;
 model MozartMonozone
-  import BuildSysPro;
 
   // Choice of RT (French building regulation)
   replaceable parameter
     BuildSysPro.BuildingStock.Utilities.Records.BuildingData.IndividualHousing.BuildingDataMOZART.BuildingType
-    paraMaisonRT "French building regulation to use" annotation (
+    paraMaisonRT
+    constrainedby BuildSysPro.BuildingStock.Utilities.Records.BuildingData.IndividualHousing.BuildingDataMOZART.BuildingType
+    "French building regulation to use" annotation (
       choicesAllMatching=true, Dialog(group="Choice of RT"));
 
 protected
@@ -90,7 +91,7 @@ public
     "Presence of curtains: = 0.85 if yes and = 1 if not"
     annotation (Dialog(tab="Windows",enable=useReduction,group="Parameters"));
   parameter Real ombrages=0.85
-    "Obstacles shading (vegetation, neighborhood): = 0.85 if yes et = 1 if not"
+    "Obstacles shading (vegetation, neighborhood): = 0.85 if yes and = 1 if not"
     annotation (Dialog(tab="Windows",enable=useReduction,group="Parameters"));
   parameter Real r1=paraMaisonRT.transmissionMenuiserieFenetres
     "Reduction factor for direct radiation if useReduction = false"
@@ -135,7 +136,7 @@ public
     "Presence of curtains: = 0.85 if yes and = 1 if not"
     annotation (Dialog(tab="French windows",enable=useReduction1,group="Parameters"));
   parameter Real ombrages1=0.85
-    "Obstacles shading (vegetation, neighborhood): = 0.85 if yes et = 1 if not"
+    "Obstacles shading (vegetation, neighborhood): = 0.85 if yes and = 1 if not"
     annotation (Dialog(tab="French windows",enable=useReduction1,group="Parameters"));
   parameter Real r11=paraMaisonRT.transmissionMenuiseriePortesFenetres
     "Reduction factor for direct radiation if useReduction = false"
@@ -480,7 +481,7 @@ protected
 
 // Components for LW/SW radiations
 public
-  BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a T_sky                     if GLOEXT==true
+  BuildSysPro.BaseClasses.HeatTransfer.Interfaces.HeatPort_a T_sky if                     GLOEXT==true
     annotation (Placement(transformation(extent={{-100,0},{-80,20}}),
         iconTransformation(extent={{20,100},{40,120}})));
   BuildSysPro.BoundaryConditions.Radiation.PintRadDistrib PintdistriRad(
@@ -497,7 +498,7 @@ public
         BuildSysPro.BuildingStock.Utilities.Records.Geometry.IndividualHousing.SettingsMozart.Surf_MurEst,
         BuildSysPro.BuildingStock.Utilities.Records.Geometry.IndividualHousing.SettingsMozart.Surf_MurOuest,
         BuildSysPro.BuildingStock.Utilities.Records.Geometry.IndividualHousing.SettingsMozart.Surf_PlancherBas,
-        BuildSysPro.BuildingStock.Utilities.Records.Geometry.IndividualHousing.SettingsMozart.Surf_MurLNC3})      if not CLOintPlancher
+        BuildSysPro.BuildingStock.Utilities.Records.Geometry.IndividualHousing.SettingsMozart.Surf_MurLNC3}) if      not CLOintPlancher
     annotation (Placement(transformation(extent={{-2,-92},{18,-72}})));
 
 // Base components
@@ -529,7 +530,7 @@ public
         extent={{11,-11},{-11,11}},
         rotation=270,
         origin={71,-49})));
-Modelica.Blocks.Interfaces.RealInput RenouvAir         if QVin==true "[m3/h]"
+Modelica.Blocks.Interfaces.RealInput RenouvAir if         QVin==true "[m3/h]"
     annotation (Placement(transformation(extent={{120,-98},{80,-58}}),
         iconTransformation(extent={{140,-20},{100,20}})));
 
@@ -545,8 +546,8 @@ Modelica.Blocks.Interfaces.RealInput RenouvAir         if QVin==true "[m3/h]"
     "Closing of north, south, east, west shutters (0 = open , 1 = closed)"
     annotation (Placement(transformation(extent={{-120,-100},{-80,-60}}),
         iconTransformation(extent={{8,-14},{-14,8}})));
-  BuildSysPro.BoundaryConditions.Weather.ZoneWind vENTzone(beta=beta)
-                                                               if useOuverture or useOuverturePF
+  BuildSysPro.BoundaryConditions.Weather.ZoneWind vENTzone(beta=beta) if
+                                                                  useOuverture or useOuverturePF
     annotation (Placement(transformation(extent={{-92,-26},{-72,-6}})));
 equation
   if CLOintPlancher==false then
@@ -1112,9 +1113,9 @@ graphics={
     Documentation(info="<html>
 <p><i><b>Mozart Monozone individual housing</b></i></p>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Parameter <span style=\"font-family: Courier New;\">paraMaisonRT</span> allows the user to chose a specific French building regulation for the building, so that building envelope parameters (walls, windows, ventilation...) will be automatically filled with data from the choosen record.</p>
 <p>Parameters <span style=\"font-family: Courier New;\">renoPlafond</span>, <span style=\"font-family: Courier New;\">renoPlancher</span>, <span style=\"font-family: Courier New;\">renoFenetre</span>, and <span style=\"font-family: Courier New;\">renoMurExt</span> allow to specify which element of the building have been renovated according to the RT Existing (French building regulation for renovation by element).</p>
@@ -1136,12 +1137,12 @@ graphics={
 <p>Validated model by comparison of GV with Clim 2000 - Alexandre Hautefeuille, Gilles Plessis, Amy Lindsay 04/2014</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Alexandre HAUTEFEUILLE, Gilles PLESSIS, Amy LINDSAY, EDF (2014)<br>
 --------------------------------------------------------------</b></p>
 </html>", revisions="<html>
-<p>Béatrice Suplice, Frédéric Gastiger 04/2016 : Possibilité de réaliser des rénovations de différents éléments indépendamment les uns des autres</p>
+<p>Béatrice Suplice, Frédéric Gastiger 04/2016 : Possibility to carry out renovations of different elements independently of each other</p>
 <p>Stéphanie Froidurot - 10/2020 : Add internal doors</p>
 </html>"));
 end MozartMonozone;

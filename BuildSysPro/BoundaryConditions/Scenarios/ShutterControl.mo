@@ -1,4 +1,4 @@
-﻿within BuildSysPro.BoundaryConditions.Scenarios;
+within BuildSysPro.BoundaryConditions.Scenarios;
 model ShutterControl
   "Shutters control for closure and occultancy during night in the cooling period - comfort objective"
 
@@ -165,22 +165,22 @@ equation
 <p>- closure during night (between closing time and opening time)</p>
 <p>- occultation during summer with a hysteresis depending on the indoor temperature when the housing is occupied </p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Non-validated model - Vincent Magnaudeix 06/2013</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Vincent MAGNAUDEIX, EDF (2013)<br>
 --------------------------------------------------------------</b></p>
 </html>",                                                                    revisions="<html>
-<p>Amy Lindsay 03/2014 : suppression des Real to Boolean et Boolean to Real qui consomment énormément de temps de calcul</p>
-<p>Amy Lindsay 04/2014 : sortie Taux de fermeture des volets (et non taux d'ouverture !) pour cohérence avec modèles de vitrage</p>
+<p>Amy Lindsay 03/2014 : removal of Real to Boolean and Boolean to Real blocks which consume a huge amount of computation time</p>
+<p>Amy Lindsay 04/2014 : shutter closure rate output (and not opening rate!) for consistency with glazing models</p>
 </html>"),
     Diagram(coordinateSystem(extent={{-100,-100},{100,100}},
           preserveAspectRatio=false),

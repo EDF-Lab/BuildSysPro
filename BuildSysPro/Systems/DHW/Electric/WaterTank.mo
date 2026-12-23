@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.DHW.Electric;
+within BuildSysPro.Systems.DHW.Electric;
 model WaterTank
 
   //import SI=Modelica.SIunits;
@@ -18,7 +18,7 @@ model WaterTank
     "Tank capacity"
     annotation (Dialog(group="Thermodynamic tank characteristics"));
   parameter Modelica.Units.SI.Length Hauteur=1.8 "Tank height"
-    annotation (Dialog(group="Caractéristiques du ballon thermodynamique"));
+    annotation (Dialog(group="Characteristics of the thermodynamic balloon"));
   parameter Modelica.Units.SI.Power Pmax=1500 "Electrical resistance power"
     annotation (Dialog(group="Thermodynamic tank characteristics"));
   parameter Boolean type_T_cold=false "Prescribed or fixed cold water temperature"   annotation(Evaluate=true,HideResult=true,Dialog(group="Thermodynamic tank characteristics"),choices(choice=true
@@ -26,7 +26,7 @@ model WaterTank
   parameter Modelica.Units.SI.Temperature T_cold_fixed=283.15
     "Cold water temperature" annotation (Dialog(group=
           "Thermodynamic tank characteristics", enable=not type_T_cold));
-  parameter Modelica.Units.SI.Temperature T_sp=337.15 "Setpoint temperature"
+  parameter Modelica.Units.SI.Temperature T_sp=337.15 "Set point temperature"
     annotation (Dialog(group="Thermodynamic tank characteristics"));
 
   parameter Modelica.Units.SI.TemperatureDifference BP=3
@@ -243,10 +243,10 @@ equation
           thickness=0.5,
           smooth=Smooth.None)}),
     Documentation(revisions="<html>
-<p>Hubert Blervaque 06/2012 : Suppresion des variables propres au modèle de ballon thermodynamique modélisé initialement <code>ECS_Thermo_M324</code> par Hassan Bouia. Variables devenues dimensionnelles.</p>
-<p>Hubert Blervaque 07/2012 : Correction du signe de la chaleur solaire récupérée et rajout du connecteur donnant la consommation.</p>
-<p>Hubert Blervaque 09/2012 : Correction <code>dv</code> et <code>diametre</code> où le volume était divisé par erreur par 1000.</p>
-<p>Benoît Charrier 01/2018 : Added <code>T_out</code> (output water temperature). Added choice between prescribed or fixed for the cold water temperature.</p>
+<p>Hubert Blervaque 06/2012: Deletion of variables specific to the thermodynamic balloon model initially modeled <code>ECS_Thermo_M324</code> by Hassan Bouia. Variables become dimensional.</p>
+<p>Hubert Blervaque 07/2012: Correction of the sign of recovered solar heat and addition of the connector giving the consumption.</p>
+<p>Hubert Blervaque 09/2012: Correction <code>dv</code> And <code>diameter</code> where the volume was mistakenly divided by 1000.</p>
+<p>Benoît Charrier 01/2018: Added <code>All</code> (output water temperature). Added choice between prescribed or fixed for the cold water temperature.</p>
 </html>",
         info="<html>
 <p>Electric hot water tank allowing a connection with a solar thermal collector.</p>
@@ -254,17 +254,17 @@ equation
 <p>This model allows solar heat gains (from thermal collector) to be injected in the low part of the water tank.</p>
 <p>The tank is modelled considering horizontal layers discretization. It is possible to indicate in which layer the solar heat gains from the thermal collector are injected.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
 <p>Take care to respect the units of inputs such as the drawing scenario rate in kg/h.</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Hubert Blervaque, Hassan Bouia 06/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hubert BLERVAQUE, Hassan BOUIA, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

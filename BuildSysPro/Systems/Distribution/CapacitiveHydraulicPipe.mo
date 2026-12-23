@@ -1,12 +1,12 @@
-﻿within BuildSysPro.Systems.Distribution;
+within BuildSysPro.Systems.Distribution;
 model CapacitiveHydraulicPipe
 
   Modelica.Blocks.Interfaces.RealInput WaterIn[2]
-    "Vecteur contenant 1-la témperature du fluide (K), 2-le débit (kg/s)"                             annotation (
+    "Vector containing 1-fluid temperature (K), 2-flow rate (kg/s)"                             annotation (
       Placement(transformation(extent={{-100,-10},{-80,10}}),
         iconTransformation(extent={{-100,-10},{-80,10}})));
   Modelica.Blocks.Interfaces.RealOutput WaterOut[2]
-    "Vecteur contenant 1-la témperature du fluide (K), 2-le débit (kg/s)"                             annotation (
+    "Vector containing 1-fluid temperature (K), 2-flow rate (kg/s)"                             annotation (
      Placement(transformation(extent={{80,-10},{100,10}}),
         iconTransformation(extent={{80,-10},{100,10}})));
 
@@ -57,25 +57,25 @@ equation
           lineColor={255,255,255},
           textString="C")}),
     Documentation(revisions="<html>
-<p>Benoît Charrier 05/2015 : Suppression des connecteurs T &amp; m_flow.</p>
+<p>Benoît Charrier 05/2015 : Deletion of T &amp; m_flow connectors.</p>
 </html>",
       info="<html>
-<p><h4>Capacitive pipe (non deparditive) of a hydraulic network</h4></p>
+<p><h4>Capacitive pipe (non-dissipative) of a hydraulic network</h4></p>
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This model is based on an addition of a hydraulic port on the basic model for the need of heated floor study.</p>
 <p>The model distributes the water flow according to the mode of operation dictated by the regulation.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>Based on the model of Nasma SAHBANI, internship report (&quot;Optimisation du système de régulation de la PAC hybride&quot;) </p>
+<p>Based on the model of Nasma SAHBANI, internship report (&quot;Optimization of the hybrid heat pump control system&quot;) </p>
 <p><u><b>Instructions for use</b></u></p>
 <p>Link <a href=\"modelica://BuildSysPro.Systems.Distribution.DistributionPipe\">DistributionPipe</a>.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Hubert BLERVAQUE, Sila FILFLI, EDF (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>"));

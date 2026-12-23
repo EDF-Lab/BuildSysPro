@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Utilities.Records;
+within BuildSysPro.Utilities.Records;
 record GenericWall "Walls generic structure - from outdoor to indoor"
 
 parameter Integer n=3 "Number of layers";
@@ -16,26 +16,26 @@ parameter Integer[n] m=fill(1,n) "Number of meshes per layer";
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>This <i>record </i>describes:</p>
 <ul>
-<li>n : number of layers of materials,</li>
-<li>m : vector describing the number of meshes per layer of materials,</li>
-<li>e : vecteur décrivant l'épaisseur de chaque couche de matériaux,</li>
-<li>mat : vector describing the thickness of each layer of materials,</li>
-<li>positionIsolant : vector identifying the location of insulating layers in the wall.</li>
+<li>n: number of layers of materials,</li>
+<li>m: vector describing the number of meshes per layer of materials,</li>
+<li>e: vector describing the thickness of each layer of materials,</li>
+<li>mat: vector describing the materials of each layer of the wall,</li>
+<li>positionIsolant: vector identifying the location of insulating layers in the wall.</li>
 </ul>
 <p>This last vector allows functions to identify the insulating layers and so to parameterize a building according to its average thermal transmission coefficient (Ubat, W/K.m²).</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Aurélie Kaemmerlen, Gilles Plessis 06/2012</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
-Author : Aurélie KAEMMERLEN, Gilles PLESSIS, EDF (2012)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Aurélie KAEMMERLEN, Gilles PLESSIS, EDF (2012)<br>
 --------------------------------------------------------------</b></p>
 </html>"),                                                                    Icon(graphics));
 end GenericWall;

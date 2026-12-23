@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.PGS;
+within BuildSysPro.Systems.HVAC.Production.WoodHeating.Pellets.PGS;
 model PGS
 
   Modelica.Blocks.Interfaces.RealInput T_consigne
@@ -487,17 +487,17 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Complete model for PGS wood pellet stove. Maximum combustion power of PGS is 6,5 kW.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - EIFER 08/2011</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EIFER  (2011)<br>
 --------------------------------------------------------------</b></p>
 </html>

@@ -2,11 +2,13 @@ within BuildSysPro.Utilities.Data.Solids;
 record GypsumPlastering = BuildSysPro.Utilities.Records.GenericSolid (
     lambda=0.410,
     rho=1100,
-    c=920) "Gypsum plastering (HE-12/96/015)"                                   annotation (Documentation(info="<html>
+    c=920) "Gypsum plastering (<a href=\"modelica://BuildSysPro/Resources/Documentation/H-E13-2014-07623-FR_Etude_des_gisements_d_efficacite_energetique_active.pdf\">H-E13-2014-07623-FR</a>)"                                   annotation (Documentation(info="<html>
+<p><u><b>Bibliography</b></u></p>
+<p><a href=\"modelica://BuildSysPro/Resources/Documentation/H-E13-2014-07623-FR_Etude_des_gisements_d_efficacite_energetique_active.pdf\">Gastiger, F. (2015). <i>Étude des gisements d'efficacité énergétique active: Potentiel de gains des solutions de gestion d'énergie dans le résidentiel</i>, H-E13-2014-07623-FR, EDF R&D.</a></p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF<br>
 --------------------------------------------------------------</b></p>
 </html>"));

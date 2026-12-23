@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Systems.Controls;
+within BuildSysPro.Systems.Controls;
 model PIDSingleOrDualMode
   "Heating and cooling regulation with constant or prescribed setpoints"
 
@@ -24,12 +24,12 @@ model PIDSingleOrDualMode
 
   parameter Modelica.Units.NonSI.Temperature_degC T_heat_sp_degC=20
     "Heating setpoint temperature [degC]" annotation (Dialog(group=
-          "Heating and cooling system parameters", enable=not use_T_input and
-          activated_mode <> 3));
+          "Heating and cooling system parameters", enable=not use_T_input));// and
+          //activated_mode <> 3));
   parameter Modelica.Units.NonSI.Temperature_degC T_cool_sp_degC=25
     "Cooling setpoint temperature [degC]" annotation (Dialog(group=
-          "Heating and cooling system parameters", enable=not use_T_input and
-          activated_mode <> 2));
+          "Heating and cooling system parameters", enable=not use_T_input));// and
+          //activated_mode <> 2));
 
   parameter Real k(min=0) = 1e5 "Gain of controller"
     annotation(Dialog(group="PID parameters"));
@@ -237,26 +237,26 @@ equation
 <p><u><b>Hypothesis and equations</b></u></p>
 <p>Simple model based on PIDs for the calculation of heating and/or cooling energy needs, with fixed or prescribed temperature setpoints.</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>The temperature setpoints can be defined either :</p>
+<p>The temperature setpoints can be defined either:</p>
 <ul>
 <li>for <i>heating</i> if <code>heating_mode=true</code></li>
 <li>for <i>cooling</i> if <span style=\"font-family: Courier New;\">cooling_mode=true</span></li>
-<li>as fixed parameters if <span style=\"font-family: Courier New;\">use_T_input=false</span> (by default) : respectively <span style=\"font-family: Courier New;\">T_heat_sp_degC</span> and/or <span style=\"font-family: Courier New;\">T_cool_sp_degC</span></li>
+<li>as fixed parameters if <span style=\"font-family: Courier New;\">use_T_input=false</span> (by default): respectively <span style=\"font-family: Courier New;\">T_heat_sp_degC</span> and/or <span style=\"font-family: Courier New;\">T_cool_sp_degC</span></li>
 <li>as RealInput if <span style=\"font-family: Courier New;\">use_T_input=true</span> : the connectors <span style=\"font-family: Courier New;\">T_heat_input_degC</span> and/or <span style=\"font-family: Courier New;\">T_cool_input_degC</span> shall be connected to blocks that generate the signal for respectively heating and cooling temperature setpoint</li>
 </ul>
 <p>These temperature setpoints are stated in degree Celsius.</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>Of course, this model should not be used if <span style=\"font-family: Courier New;\">T_heat_sp</span> &gt; <span style=\"font-family: Courier New;\">T_cool_sp</span> or <span style=\"font-family: Courier New;\">T_heat_sp_input</span> &gt; <span style=\"font-family: Courier New;\">T_cool_sp_input</span>.</p>
+<p>Of course, this model should not be used if <span style=\"font-family: Courier New;\">T_heat_sp</span> &gt; <span style=\"font-family: Courier New;\">T_cool_sp</span> gold <span style=\"font-family: Courier New;\">T_heat_sp_input</span> &gt; <span style=\"font-family: Courier New;\">T_cool_sp_input</span>.</p>
 <p>Safeguards should be added to prevent bug.</p>
 <p><u><b>Validations</b></u></p>
-<p>Validations through comparaison with PIDFixedDualMode and PIDPrescribedSingleMode and simulations within the ANR MERUBBI project - Mathias Bouquerel 05/2019</p>
+<p>Validations through comparison with PIDFixedDualMode and PIDPrescribedSingleMode and simulations within the ANR MERUBBI project - Mathias Bouquerel 05/2019</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright © EDF 2009 - 2019<br>
-BuildSysPro version 3.7.0<br>
-Author : Mathias BOUQUEREL, EDF (2019)<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
+Author: Mathias BOUQUEREL, EDF (2019)<br>
 --------------------------------------------------------------</b></p>
 </html>",
   revisions="<html>

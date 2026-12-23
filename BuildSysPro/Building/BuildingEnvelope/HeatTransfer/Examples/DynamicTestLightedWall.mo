@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Examples;
+within BuildSysPro.Building.BuildingEnvelope.HeatTransfer.Examples;
 model DynamicTestLightedWall
   "Computation of the heat flow passing through a wall"
 extends Modelica.Icons.Example;
@@ -45,25 +45,25 @@ equation
             -100},{100,100}}), graphics), Icon(coordinateSystem(
           preserveAspectRatio=true, extent={{-100,-100},{100,100}})),
     Documentation(revisions="<html>
-<p>Aurélie Kaemmerlen 03/2011 : Remplacement des modèles de ParoiEclairee et FenetreSimple par ParoiRad et FenetreRad avec externalisation du calcul des flux solaires incidents</p>
-<p>Gilles Plessis 06/2012 : Changement du modèle de parois avec paramétrage par composition de parois types.</p>
-<p>Gilles Plessis 03/2013 : Modification de la consigne de 20K à 20&deg;C et des paramètres de simulation : simulation sur 1 semaine avec pas de temps de 600s.</p>
+<p>Aurélie Kaemmerlen 03/2011: Replacement of the ParoiEclairee and FenetreSimple models by ParoiRad and FenetreRad with outsourcing of the calculation of incident solar fluxes</p>
+<p>Gilles Plessis 06/2012: Change of the wall model with configuration by composition of standard walls.</p>
+<p>Gilles Plessis 03/2013: Modification of the setpoint from 20K to 20&deg;C and the simulation parameters: simulation over 1 week with time steps of 600s.</p>
 </html>",
         info="<html>
 <p><u><b>Hypothesis and equations</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Bibliography</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : EDF<br>
 --------------------------------------------------------------</b></p>
 </html>"),

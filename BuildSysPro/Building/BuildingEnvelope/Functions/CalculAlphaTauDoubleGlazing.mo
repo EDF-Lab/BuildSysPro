@@ -1,4 +1,4 @@
-﻿within BuildSysPro.Building.BuildingEnvelope.Functions;
+within BuildSysPro.Building.BuildingEnvelope.Functions;
 function CalculAlphaTauDoubleGlazing
   "Calculation of absorption and transmission coefficients of a double glazing window"
 
@@ -64,15 +64,15 @@ algorithm
 <p>Standard EN 410 for calculation of equivalent coefficients for direct solar flux on normal incidence.</p>
 <p>Method Th-S from RT for calculation of equivalent coefficients for diffuse solar flux.</p>
 <p><u><b>Instructions for use</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Known limits / Use precautions</b></u></p>
-<p>none</p>
+<p>None</p>
 <p><u><b>Validations</b></u></p>
 <p>Validated model - Benoît Charrier 02/2016</p>
 <p><b>--------------------------------------------------------------<br>
 Licensed by EDF under a 3-clause BSD-license<br>
-Copyright &copy; EDF2009 - 2024<br>
-BuildSysPro version 3.7.0<br>
+Copyright &copy; EDF 2009 - 2026<br>
+BuildSysPro version 4.0.0<br>
 Author : Benoît CHARRIER, EDF (2016)<br>
 --------------------------------------------------------------</b></p>
 </html>", revisions="<html>
