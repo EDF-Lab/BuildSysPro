@@ -11,7 +11,7 @@ BuildSysPro has been designed for building energy performance evaluation, HVAC t
 ## Current release and Compatibilities
 
 Current release of BuildSysPro is [![GitHub Release](https://img.shields.io/github/v/release/EDF-Lab/BuildSysPro)](https://github.com/EDF-Lab/BuildSysPro/releases). \
-It is developed on Dymola and is also compatible with OpenModelica.
+It is developed on Dymola and is also mostly compatible with OpenModelica.
 
 The library is compatible with models from the Modelica Standard Library, in particular with `Modelica.Thermal.HeatTransfer`, `Modelica.Fluid`, and `Modelica.Media`.
 
