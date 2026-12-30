@@ -33,7 +33,7 @@ model RadiatorEN442_Test "Example to test the HotWaterRadiator model"
     annotation (Placement(transformation(extent={{-74,-6},{-54,14}})));
     Real DTAM;
 Real m_flow;
-  Modelica.Blocks.Sources.RealExpression Qradiator(y=m_flow*Radiator.Medium.cp_const*(Tinlet-Toutlet))
+  Modelica.Blocks.Sources.RealExpression Qradiator(y=m_flow*Modelica.Media.Water.ConstantPropertyLiquidWater.cp_const*(Tinlet-Toutlet))
     annotation (Placement(transformation(extent={{-60,-40},{-40,-20}})));
   Modelica.Blocks.Sources.Step InletT(
     offset=273.15 + 75,
@@ -42,7 +42,7 @@ Real m_flow;
     annotation (Placement(transformation(extent={{-78,24},{-58,44}})));
 equation
   DTAM=(Tinlet+Toutlet)/2-Tconv.T;
-  m_flow=Pnom/(Radiator.Medium.cp_const*(Tinlet
+  m_flow=Pnom/(Modelica.Media.Water.ConstantPropertyLiquidWater.cp_const*(Tinlet
          - Toutlet));
   Tinlet=Radiator.WaterIn[1];
   Toutlet=Radiator.WaterOut[1];

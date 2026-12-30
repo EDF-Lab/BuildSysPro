@@ -77,7 +77,7 @@ extends Modelica.Icons.Example;
   Modelica.Blocks.Sources.RealExpression Temps_s(y=time) "Time in hours"
     annotation (Placement(transformation(extent={{62,132},{82,152}})));
   Modelica.Blocks.Sources.BooleanTable booleanTable(startValue=true, table(
-        displayUnit="d") = {10368000,23328000})
+        each displayUnit="d") = {10368000,23328000})
     annotation (Placement(transformation(extent={{60,20},{80,40}})));
   Modelica.Blocks.Sources.RealExpression DebitEntreeEau(y=0)
     annotation (Placement(transformation(extent={{110,-102},{68,-78}})));

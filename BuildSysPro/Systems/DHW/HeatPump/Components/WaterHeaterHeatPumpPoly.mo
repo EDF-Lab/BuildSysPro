@@ -68,8 +68,8 @@ equation
 
   Pe_fan=if (OnOff) then Pe_fan_ref*(Pe_max/Pe_max_ref) else 0;
   Pe_tot=Pe_comp/n_inverter+Pe_fan;
-  COP_comp=sum(-Pq_cond)/noEvent(max(Pe_comp,1e-4));
-  COP_tot=sum(-Pq_cond)/noEvent(max(Pe_tot,1e-4));
+  COP_comp=(-Pq_cond)/noEvent(max(Pe_comp,1e-4));
+  COP_tot=(-Pq_cond)/noEvent(max(Pe_tot,1e-4));
   annotation (Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-100,
             -100},{100,100}}), graphics={
         Rectangle(

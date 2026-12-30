@@ -68,7 +68,7 @@ extends Modelica.Icons.Example;
     chaudiereSurReseau(Pchaudnom100=4000)
     annotation (Placement(transformation(extent={{-60,-96},{60,4}})));
   Modelica.Blocks.Sources.BooleanTable booleanTable(startValue=true, table(
-        displayUnit="d") = {10368000,23328000})
+        each displayUnit="d") = {10368000,23328000})
     annotation (Placement(transformation(extent={{-140,-80},{-120,-60}})));
   Modelica.Blocks.Math.MultiSum PuissanceTotale(nu=2)
     annotation (Placement(transformation(extent={{160,-58},{180,-38}})));
