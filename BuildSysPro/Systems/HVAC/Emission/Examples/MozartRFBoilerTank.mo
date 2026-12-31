@@ -68,7 +68,7 @@ extends Modelica.Icons.Example;
     annotation (Placement(transformation(extent={{-200,40},{-160,80}})));
 public
   Modelica.Blocks.Sources.BooleanTable booleanTable(startValue=true, table(
-        displayUnit="d") = {12096000,23673600})
+        each displayUnit="d") = {12096000,23673600})
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=0,
         origin={-174,-116})));

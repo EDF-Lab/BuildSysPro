@@ -20,7 +20,7 @@ partial model BasedCharacteristicEquation
     "Km coefficient (sometimes refers as KS or UA coefficient) used in the Characteristic equation";
 
     // Variables
-  outer SI.Temperature   T_HWR(start=273.15+60)
+  outer SI.Temperature   T_HWR
     "Temperature of the hot water radiator";
 
 SI.EnergyFlowRate  Qtot "Heating power output from the radiator";

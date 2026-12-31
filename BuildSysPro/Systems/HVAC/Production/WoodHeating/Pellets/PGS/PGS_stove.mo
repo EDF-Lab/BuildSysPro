@@ -107,7 +107,7 @@ SI.Power Pcmbstp " Mean of Pcmb over the last minutes (as defined below) ";
 parameter SI.Frequency f=1/120
     " frequency for mean calculation: here it is 50 seconds ";
 protected
-  discrete SI.Time t0 "Start time of simulation";
+  parameter SI.Time t0(fixed=false) "Start time of simulation";
   Real x(start=0) "Integrator state";
 
 //------------------------------------------------------------------------------------
@@ -147,6 +147,8 @@ public
     annotation (Placement(transformation(extent={{-120,60},{-80,100}}),
         iconTransformation(extent={{-100,60},{-80,80}})));
 
+initial equation
+  t0=time;
 equation
   Toutd=Tsens.T+5;
   Tlqi=Tsens.T;
@@ -301,9 +303,6 @@ PowerOut.Q_flow=-(Pamb+Pliq);
 
 //---------------------------------------------
 // Calculation of Pcmb mean value over the last 50 seconds to know Pcmbstp
-when initial() then
-  t0=time;
-end when;
 der(x)=Pcmb;
 when sample(t0+1/f,1/f) then
   Pcmbstp=f*x;

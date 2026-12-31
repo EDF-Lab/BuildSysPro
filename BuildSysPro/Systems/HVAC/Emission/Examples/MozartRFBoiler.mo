@@ -70,7 +70,7 @@ extends Modelica.Icons.Example;
             120}})));
   Modelica.Blocks.Sources.BooleanTable booleanTable(
     startValue=true,                                                 table(
-        displayUnit="d") = {12096000,23673600},
+        each displayUnit="d") = {12096000,23673600},
     shiftTime(displayUnit="d"))
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=0,
